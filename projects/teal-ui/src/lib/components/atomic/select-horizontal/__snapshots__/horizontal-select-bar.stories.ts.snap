@@ -8,10 +8,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                          class="button-group-border-ghost space-2 tealui-button-group"
     >
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -22,10 +22,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="1"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -36,10 +36,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="2"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -50,10 +50,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="3"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: true]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -64,10 +64,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="4"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -78,10 +78,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="5"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -92,10 +92,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="6"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -106,10 +106,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="7"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -120,10 +120,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="8"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -134,10 +134,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="9"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -148,10 +148,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="10"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -162,10 +162,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="11"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -176,10 +176,10 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
                      name="12"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="[Input Signal: false]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"

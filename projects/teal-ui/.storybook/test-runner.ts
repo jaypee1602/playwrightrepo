@@ -2,8 +2,6 @@ import { waitForPageReady, type TestRunnerConfig } from '@storybook/test-runner'
 
 const config: TestRunnerConfig = {
   async postVisit(page, context) {
-    await waitForPageReady(page);
-
     await page.waitForTimeout(1000);
 
     const elementHandler = await page.$('#storybook-root');

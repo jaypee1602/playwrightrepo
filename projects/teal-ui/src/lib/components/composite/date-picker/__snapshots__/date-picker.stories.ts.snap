@@ -6,9 +6,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
     <tealui-date-picker-header class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-2 pt-2">
       <tealui-button ghost="true"
                      icon="monoChevronLeft"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -32,9 +32,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -45,9 +45,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -59,9 +59,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="monoChevronRight"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -115,9 +115,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         <tealui-button disabled="true"
                        ghost="true"
                        class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
-                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: undefined]"
+                       type="[Input Signal: button]"
                        aria-disabled="true"
                        role="button"
         >
@@ -125,9 +125,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             1
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -137,9 +137,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             30
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -149,9 +149,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             31
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -161,9 +161,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             1
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -173,9 +173,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             2
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -185,9 +185,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             3
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -197,9 +197,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             4
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -212,9 +212,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         <tealui-button disabled="true"
                        ghost="true"
                        class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
-                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: undefined]"
+                       type="[Input Signal: button]"
                        aria-disabled="true"
                        role="button"
         >
@@ -222,9 +222,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             2
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -234,9 +234,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             6
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -246,9 +246,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             7
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -258,9 +258,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             8
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -270,9 +270,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             9
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -282,9 +282,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             10
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -294,9 +294,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             11
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -309,9 +309,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         <tealui-button disabled="true"
                        ghost="true"
                        class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
-                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: undefined]"
+                       type="[Input Signal: button]"
                        aria-disabled="true"
                        role="button"
         >
@@ -319,9 +319,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             3
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -331,9 +331,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             13
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -343,9 +343,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             14
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -355,9 +355,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             15
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -367,9 +367,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             16
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -379,9 +379,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             17
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -391,9 +391,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             18
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -406,9 +406,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         <tealui-button disabled="true"
                        ghost="true"
                        class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
-                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: undefined]"
+                       type="[Input Signal: button]"
                        aria-disabled="true"
                        role="button"
         >
@@ -416,9 +416,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             4
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -428,9 +428,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             20
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -440,9 +440,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             21
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -452,9 +452,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             22
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -464,9 +464,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             23
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -476,9 +476,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             24
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -488,9 +488,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             25
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -503,9 +503,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         <tealui-button disabled="true"
                        ghost="true"
                        class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
-                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: undefined]"
+                       type="[Input Signal: button]"
                        aria-disabled="true"
                        role="button"
         >
@@ -513,9 +513,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             5
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -525,9 +525,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             27
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -537,9 +537,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             28
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -549,9 +549,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             29
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -561,9 +561,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             30
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -573,9 +573,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             31
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -585,9 +585,9 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
             1
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -609,9 +609,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
     <tealui-date-picker-header class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-2 pt-2">
       <tealui-button ghost="true"
                      icon="monoChevronLeft"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -635,9 +635,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -648,9 +648,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -662,9 +662,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="monoChevronRight"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -713,9 +713,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
         <span class="tw-text-center">
           S
         </span>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -725,9 +725,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             30
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -737,9 +737,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             31
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -749,9 +749,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             1
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -761,9 +761,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             2
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -773,9 +773,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             3
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -785,9 +785,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             4
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -797,9 +797,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             5
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -809,9 +809,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             6
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -821,9 +821,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             7
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -833,9 +833,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             8
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -845,9 +845,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             9
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -857,9 +857,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             10
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -869,9 +869,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             11
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -881,9 +881,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             12
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -893,9 +893,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             13
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -905,9 +905,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             14
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -917,9 +917,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             15
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -929,9 +929,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             16
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -941,9 +941,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             17
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -953,9 +953,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             18
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -965,9 +965,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             19
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -977,9 +977,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             20
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -989,9 +989,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             21
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1001,9 +1001,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             22
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1013,9 +1013,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             23
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1025,9 +1025,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             24
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1037,9 +1037,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             25
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1049,9 +1049,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             26
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1061,9 +1061,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             27
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1073,9 +1073,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             28
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1085,9 +1085,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             29
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1097,9 +1097,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             30
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1109,9 +1109,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             31
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1121,9 +1121,9 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
             1
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1145,9 +1145,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
     <tealui-date-picker-header class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-2 pt-2">
       <tealui-button ghost="true"
                      icon="monoChevronLeft"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1171,9 +1171,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1185,9 +1185,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="monoChevronRight"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1213,9 +1213,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
     </tealui-date-picker-header>
     <div class="tw-flex-1 tw-flex tw-justify-stretch tw-items-stretch">
       <tealui-date-picker-months class="tw-flex-1 tw-grid tw-items-center tw-justify-items-stretch tw-grid-cols-3 tw-grid-rows-4 tw-px-2">
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1225,9 +1225,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             Januar
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1237,9 +1237,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             Februar
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1249,9 +1249,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             März
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1261,9 +1261,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             April
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1273,9 +1273,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             Mai
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1285,9 +1285,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             Juni
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1297,9 +1297,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             Juli
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1309,9 +1309,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             August
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1321,9 +1321,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             September
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1333,9 +1333,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             Oktober
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1345,9 +1345,9 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
             November
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1369,9 +1369,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
     <tealui-date-picker-header class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-2 pt-2">
       <tealui-button ghost="true"
                      icon="monoChevronLeft"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1395,9 +1395,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
         </div>
       </tealui-button>
       <tealui-button ghost="true"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1409,9 +1409,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="monoChevronRight"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1437,9 +1437,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
     </tealui-date-picker-header>
     <div class="tw-flex-1 tw-flex tw-justify-stretch tw-items-stretch">
       <tealui-date-picker-months class="tw-flex-1 tw-grid tw-items-center tw-justify-items-stretch tw-grid-cols-3 tw-grid-rows-4 tw-px-2">
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1449,9 +1449,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             Januar
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1461,9 +1461,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             Februar
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1473,9 +1473,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             März
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1485,9 +1485,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             April
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1497,9 +1497,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             Mai
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1509,9 +1509,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             Juni
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1521,9 +1521,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             Juli
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1533,9 +1533,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             August
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1545,9 +1545,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             September
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1557,9 +1557,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             Oktober
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1569,9 +1569,9 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
             November
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1593,9 +1593,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
     <tealui-date-picker-header class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-2 pt-2">
       <tealui-button ghost="true"
                      icon="monoChevronLeft"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1620,9 +1620,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="monoChevronRight"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1648,9 +1648,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
     </tealui-date-picker-header>
     <div class="tw-flex-1 tw-flex tw-justify-stretch tw-items-stretch">
       <tealui-date-picker-years class="tw-flex-1 tw-grid tw-items-center tw-justify-items-stretch tw-grid-cols-3 tw-grid-rows-4 tw-px-2">
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1660,9 +1660,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2016
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1672,9 +1672,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2017
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1684,9 +1684,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2018
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1696,9 +1696,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2019
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1708,9 +1708,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2020
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1720,9 +1720,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2021
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1732,9 +1732,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2022
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1744,9 +1744,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2023
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1756,9 +1756,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2024
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1768,9 +1768,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2025
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1780,9 +1780,9 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
             2026
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1804,9 +1804,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
     <tealui-date-picker-header class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-2 pt-2">
       <tealui-button ghost="true"
                      icon="monoChevronLeft"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1831,9 +1831,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="monoChevronRight"
-                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     aria-label="[Input Signal: undefined]"
+                     active="[Input Signal: undefined]"
+                     type="[Input Signal: button]"
                      disabled="true"
                      aria-disabled="true"
                      role="button"
@@ -1859,9 +1859,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
     </tealui-date-picker-header>
     <div class="tw-flex-1 tw-flex tw-justify-stretch tw-items-stretch">
       <tealui-date-picker-years class="tw-flex-1 tw-grid tw-items-center tw-justify-items-stretch tw-grid-cols-3 tw-grid-rows-4 tw-px-2">
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1871,9 +1871,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2016
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1883,9 +1883,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2017
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1895,9 +1895,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2018
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1907,9 +1907,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2019
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1919,9 +1919,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2020
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1931,9 +1931,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2021
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1943,9 +1943,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2022
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1955,9 +1955,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2023
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1967,9 +1967,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2024
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1979,9 +1979,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2025
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"
@@ -1991,9 +1991,9 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
             2026
           </div>
         </tealui-button>
-        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+        <tealui-button aria-label="[Input Signal: undefined]"
+                       active="[Input Signal: false]"
+                       type="[Input Signal: button]"
                        disabled="true"
                        aria-disabled="true"
                        role="button"

@@ -17,9 +17,9 @@ exports[`Services/Modal Default smoke-test 1`] = `
 exports[`Services/Modal Form smoke-test 1`] = `
 <storybook-root>
   <tealui-storybook-form-modal-button>
-    <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+    <tealui-button aria-label="[Input Signal: undefined]"
+                   active="[Input Signal: undefined]"
+                   type="[Input Signal: button]"
                    disabled="true"
                    aria-disabled="true"
                    role="button"
