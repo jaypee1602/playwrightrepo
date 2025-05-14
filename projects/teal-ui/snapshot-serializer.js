@@ -11,7 +11,8 @@ module.exports = {
       .replace(/\b(ng(-?)[a-zA-Z0-9\-_]+=["'][^"']*["']|_ng[a-zA-Z0-9\-_]+=["'][^"']*["'])/g, '') // remove Angular attributes
       .replace(/"aria-\d+(\.\d+)?"/g, '"mocked_id"') // replace dynamic IDs
       .replace(/_nghost-ng-c\d+\b/g, '_nghost-ng-mock') // remove dynamic host
-      .replace(/-:[^:]+:/g, ""); // remove dynamic IDs with :ID:
+      .replace(/-:[^:]+:/g, "") // remove dynamic IDs with :ID:
+      .replace(/ng\-animating/g, ""); // remove ng-animating
     return jestSerializerHtml.print(withFixedIds);
   },
   test(val) {

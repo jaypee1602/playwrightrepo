@@ -4,7 +4,7 @@ exports[`Services/Toasts Default play-test 1`] = `
 <storybook-root>
   <div>
     <tealui-toast-notifications>
-      <tealui-toast class="ng-tns-c2869240225-0 ng-trigger ng-trigger-enterLeaveAnimation toast toast-info ng-star-inserted ng-animating"
+      <tealui-toast class="ng-tns-c2869240225-0 ng-trigger ng-trigger-enterLeaveAnimation toast toast-info ng-star-inserted"
                     role="alert"
       >
         <div class="toast-header ng-tns-c2869240225-0">
