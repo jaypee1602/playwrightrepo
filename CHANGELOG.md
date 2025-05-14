@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: SuSa Tab: Use GraphQL Endpoint Instead of REST [WEB-1513]
 
+### Fixed 
+- fix: Partner Default Booking Accounts: Default Booking Accounts get overwritten by Speedflow Accounts [WEB-1511]
+
 ## [3.60.1] - 2025-05-07
 ### Added 
 - feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
