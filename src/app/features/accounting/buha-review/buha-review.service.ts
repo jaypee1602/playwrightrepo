@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { GET_SUSA } from '@app/features/accounting/buha-review/buha-review.queries';
+import { GET_PARTNER_ACCOUNTING, GET_SUSA } from '@app/features/accounting/buha-review/buha-review.queries';
 import { SusaModel } from '@app/shared/models/buha.model';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
@@ -21,5 +21,23 @@ export class BuhaReviewService {
         },
       })
       .valueChanges.pipe(map((result) => result.data.susa));
+  }
+
+  getPartnerAccounting(
+    unitId: number | string,
+    year: number | string,
+    creditor: boolean,
+  ): Observable<SusaModel> {
+    return this.apollo
+      .watchQuery<{ partnerAccounting: SusaModel }>({
+        query: GET_PARTNER_ACCOUNTING,
+        fetchPolicy: 'no-cache',
+        variables: {
+          unitId,
+          year,
+          creditor,
+        },
+      })
+      .valueChanges.pipe(map((result) => result.data.partnerAccounting));
   }
 }
