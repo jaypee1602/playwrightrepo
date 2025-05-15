@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, InputSignal, InputSignalWithTransform, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  InputSignalWithTransform,
+  output,
+} from '@angular/core';
 import { TealUISelectComponent, TealUISelectOption } from '../../form/select/select.component';
 
 @Component({
@@ -27,10 +34,10 @@ export class TealUILimitSelectComponent {
   /**
    * The current limit.
    */
-  limit: InputSignalWithTransform<string, unknown | undefined> = input("10", {
+  limit: InputSignalWithTransform<string, unknown | undefined> = input('10', {
     transform: (value) => {
       if (value === undefined || value === null) {
-        return "10";
+        return '10';
       }
 
       if (typeof value === 'number') {
@@ -40,7 +47,7 @@ export class TealUILimitSelectComponent {
       const v = Number(value);
 
       if (isNaN(v) || v < 0) {
-        return "10";
+        return '10';
       }
 
       return v.toString();

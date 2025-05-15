@@ -4,13 +4,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   ElementRef,
   EventEmitter,
   forwardRef,
   inject,
   input,
-  model,
+  OnChanges,
   OnInit,
   output,
   Provider,
@@ -22,6 +21,13 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { provideIcons } from '../../../common/provide-icons';
+import { TealUIButtonComponent } from '../../atomic/button/button.component';
+import {
+  POPOVER_DATA,
+  PopoverData,
+  PopoverPanelProps,
+  TealUIPopoverComponent,
+} from '../../atomic/popover/popover.component';
 import { TealUISkeletonComponent } from '../../atomic/skeleton/skeleton.component';
 import {
   clearVariance,
@@ -31,13 +37,6 @@ import {
   labelVariance,
   SelectProps,
 } from './select.variance';
-import {
-  POPOVER_DATA,
-  PopoverData,
-  PopoverPanelProps,
-  TealUIPopoverComponent,
-} from '../../atomic/popover/popover.component';
-import { TealUIButtonComponent } from '../../atomic/button/button.component';
 
 export interface TealUISelectOption {
   // The value of the option, used for binding and selection.
@@ -253,7 +252,7 @@ class TealUISelectPopoverComponent {
     class: 'tw-relative tw-flex tw-flex-col tw-bg-inherit',
   },
 })
-export class TealUISelectComponent implements ControlValueAccessor, OnInit, AfterViewInit {
+export class TealUISelectComponent implements ControlValueAccessor, OnInit, AfterViewInit, OnChanges {
   contentClass = TealUISelectPopoverComponent;
 
   @ViewChild('inputEl') inputRef: ElementRef<HTMLInputElement>;

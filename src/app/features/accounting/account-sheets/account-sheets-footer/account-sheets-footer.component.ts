@@ -44,7 +44,7 @@ export class AccountSheetsFooterComponent {
       Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'sortDirection'>
     >,
     private translateService: TranslateService,
-  ) { }
+  ) {}
 
   handleLimitChange(limit: number) {
     this.queryParameter.setParams({
