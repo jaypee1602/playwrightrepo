@@ -8,6 +8,7 @@ import { map, Observable, of } from 'rxjs';
 import { AccountSheetParams } from '../account-sheets.interface';
 import { defaultParams } from '../default-parameters';
 import { TranslateService } from '@ngx-translate/core';
+import { numberParameter } from '../utils';
 
 @UntilDestroy()
 @Component({
@@ -25,7 +26,7 @@ export class AccountSheetsFooterComponent {
 
   limit$ = this.queryParameter.listen('limit').pipe(
     untilDestroyed(this),
-    map((value) => Number(value.limit ?? defaultParams.limit)),
+    map((params) => numberParameter(params.limit, defaultParams.limit)),
   );
 
   order$ = this.queryParameter.listen('sortDirection').pipe(
@@ -43,7 +44,7 @@ export class AccountSheetsFooterComponent {
       Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'sortDirection'>
     >,
     private translateService: TranslateService,
-  ) {}
+  ) { }
 
   handleLimitChange(limit: number) {
     this.queryParameter.setParams({
