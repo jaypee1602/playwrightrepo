@@ -4,23 +4,30 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   ElementRef,
   EventEmitter,
   forwardRef,
   inject,
   input,
-  model,
+  OnChanges,
   OnInit,
   output,
   Provider,
   Signal,
   signal,
+  SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { NgIcon } from '@ng-icons/core';
 import { provideIcons } from '../../../common/provide-icons';
+import { TealUIButtonComponent } from '../../atomic/button/button.component';
+import {
+  POPOVER_DATA,
+  PopoverData,
+  PopoverPanelProps,
+  TealUIPopoverComponent,
+} from '../../atomic/popover/popover.component';
 import { TealUISkeletonComponent } from '../../atomic/skeleton/skeleton.component';
 import {
   clearVariance,
@@ -30,13 +37,6 @@ import {
   labelVariance,
   SelectProps,
 } from './select.variance';
-import {
-  POPOVER_DATA,
-  PopoverData,
-  PopoverPanelProps,
-  TealUIPopoverComponent,
-} from '../../atomic/popover/popover.component';
-import { TealUIButtonComponent } from '../../atomic/button/button.component';
 
 export interface TealUISelectOption {
   // The value of the option, used for binding and selection.
@@ -252,7 +252,7 @@ class TealUISelectPopoverComponent {
     class: 'tw-relative tw-flex tw-flex-col tw-bg-inherit',
   },
 })
-export class TealUISelectComponent implements ControlValueAccessor, OnInit, AfterViewInit {
+export class TealUISelectComponent implements ControlValueAccessor, OnInit, AfterViewInit, OnChanges {
   contentClass = TealUISelectPopoverComponent;
 
   @ViewChild('inputEl') inputRef: ElementRef<HTMLInputElement>;
@@ -267,7 +267,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   placeholder = input<string | undefined>(undefined);
 
   /** The current selected value (bound to the model). */
-  value = model<TealUISelectOption['value'] | TealUISelectOption['value'][]>();
+  value = input<TealUISelectOption['value'] | TealUISelectOption['value'][]>();
 
   /** Marks the input as required. */
   required = input<boolean>(false);
@@ -347,45 +347,33 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   /** Emits when the input value changes. */
   changed = output<TealUISelectOption['value'][]>();
 
-  private _init = false;
-  private _selected = signal<TealUISelectOption['value'][]>([]);
   private _disabled = false;
   private _touched = false;
   protected canClear = signal(false);
   protected _onTouched = new EventEmitter();
 
-  constructor() {
-    effect(
-      () => {
-        if (this._init === false && this.options() && this.value()) {
-          this._init = true;
-          const _value = this.value() ?? [];
-          this.setSelected(Array.isArray(_value) ? _value : [_value]);
-        }
-      },
-      {
-        allowSignalWrites: true,
-      },
-    );
-  }
+  private _selected = signal<TealUISelectOption['value'][]>(null);
 
   ngAfterViewInit(): void {
     this.checkClearable();
+    this.updateSelected(this.value());
   }
 
   ngOnInit() {
-    // update the selected value when the input changes
-    this.value.subscribe((value) => {
-      // reset touched state
-      this._touched = false;
-
-      const _value = value ?? [];
-      this.setSelected(Array.isArray(_value) ? _value : [_value]);
-    });
-
     this._onTouched.subscribe(() => {
       this._touched = true;
     });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const keys = Object.keys(changes);
+    if (keys.includes('options') || keys.includes('value')) {
+      this.updateSelected(keys.includes('value') ? changes.value?.currentValue : this.value());
+    }
+  }
+
+  updateSelected(value: TealUISelectOption['value'] | TealUISelectOption['value'][]) {
+    this.setSelected(Array.isArray(value) ? value : [value]);
   }
 
   setSelected(value: TealUISelectOption['value'][]) {
@@ -501,7 +489,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   // Reactive Forms
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   writeValue(obj: any): void {
-    this.value.set(obj);
+    this.setSelected(obj);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
