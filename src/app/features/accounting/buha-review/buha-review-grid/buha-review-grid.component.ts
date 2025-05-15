@@ -110,7 +110,7 @@ export class BuhaReviewGridComponent {
 
       // Skip first (month OB) and last (month EB)
       for (let i = 1; i < values.length - 1; i++) {
-        if (values[i].balance > 0) {
+        if (values[i].balance !== 0) {
           lastMonth = Math.max(lastMonth, values[i].month);
         }
       }

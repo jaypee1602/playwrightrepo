@@ -126,6 +126,10 @@ export class BuhaReviewComponent implements OnInit {
           this.fetchBpaData();
         } else if (this.activeRouteParam === routesList.susa) {
           this.fetchSusaData();
+        } else if (this.activeRouteParam === routesList.debitors) {
+          this.fetchPartnerAccounting(false);
+        } else if (this.activeRouteParam === routesList.creditors) {
+          this.fetchPartnerAccounting(true);
         } else {
           this.createDatesList();
         }
@@ -163,6 +167,10 @@ export class BuhaReviewComponent implements OnInit {
       this.fetchBpaData();
     } else if (this.activeRouteParam === routesList.susa) {
       this.fetchSusaData();
+    } else if (this.activeRouteParam === routesList.debitors) {
+      this.fetchPartnerAccounting(false);
+    } else if (this.activeRouteParam === routesList.creditors) {
+      this.fetchPartnerAccounting(true);
     } else {
       this.fetchTotalsForDateList();
     }
@@ -184,6 +192,20 @@ export class BuhaReviewComponent implements OnInit {
   private fetchSusaData(): void {
     this.buhaReviewService
       .getSusa(this.selectedRefObjectId, this.activeYear)
+      .pipe(untilDestroyed(this))
+      .subscribe({
+        next: (value) => {
+          this.susaData.set(value);
+        },
+        error: () => {
+          this.susaData.set(undefined);
+        },
+      });
+  }
+
+  private fetchPartnerAccounting(creditor = true): void {
+    this.buhaReviewService
+      .getPartnerAccounting(this.selectedRefObjectId, this.activeYear, creditor)
       .pipe(untilDestroyed(this))
       .subscribe({
         next: (value) => {
@@ -236,7 +258,10 @@ export class BuhaReviewComponent implements OnInit {
 
   private calculateDatesRange() {
     this.startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
-    const isSusa = this.activeRouteParam === routesList.susa;
+    const isSusa =
+      this.activeRouteParam === routesList.susa ||
+      this.activeRouteParam === routesList.creditors ||
+      this.activeRouteParam === routesList.debitors;
     const isCurrentYear = this.activeYear === this.currentYear;
     // for susa tab we show all month with value
     if (isSusa || !isCurrentYear) {
