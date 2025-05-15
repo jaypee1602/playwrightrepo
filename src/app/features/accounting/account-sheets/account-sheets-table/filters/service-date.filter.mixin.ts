@@ -7,7 +7,7 @@ import { defaultParams } from '../../default-parameters';
 import { dateParameter } from '../../utils';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 
-type F = Pick<AccountSheetParams, 'minServiceDate' | 'maxServiceDate'>;
+type F = Pick<AccountSheetParams, 'minServiceDate' | 'maxServiceDate' | 'cursor' | 'pageType'>;
 
 export const ServiceDateFilterConfig = (
   translate: TranslateService,
@@ -45,6 +45,8 @@ export class ServiceDateFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minServiceDate: defaultParams.minServiceDate,
         maxServiceDate: defaultParams.maxServiceDate,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
       return;
     }
@@ -53,21 +55,30 @@ export class ServiceDateFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minServiceDate: formatISO(value, { representation: 'date' }),
         maxServiceDate: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value instanceof Date && !isValid(value)) {
       this.queryParameter.setParams({
         minServiceDate: undefined,
         maxServiceDate: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (Array.isArray(value) && value.length >= 2) {
       this.queryParameter.setParams({
         minServiceDate: isValid(value[0]) ? formatISO(value[0], { representation: 'date' }) : undefined,
         maxServiceDate: isValid(value[1]) ? formatISO(value[1], { representation: 'date' }) : undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
   }
 }

@@ -7,7 +7,7 @@ import { defaultParams } from '../../default-parameters';
 import { dateParameter } from '../../utils';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 
-type F = Pick<AccountSheetParams, 'minDocumentDate' | 'maxDocumentDate'>;
+type F = Pick<AccountSheetParams, 'minDocumentDate' | 'maxDocumentDate' | 'cursor' | 'pageType'>;
 
 export const DocumentDateFilterConfig = (
   translate: TranslateService,
@@ -52,6 +52,7 @@ export class DocumentDateFilter extends CanUseQueryParameter<F> {
         cursor: defaultParams.cursor,
         pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value instanceof Date && !isValid(value)) {
@@ -61,6 +62,7 @@ export class DocumentDateFilter extends CanUseQueryParameter<F> {
         cursor: defaultParams.cursor,
         pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (Array.isArray(value) && value.length >= 2) {
@@ -70,6 +72,7 @@ export class DocumentDateFilter extends CanUseQueryParameter<F> {
         cursor: defaultParams.cursor,
         pageType: defaultParams.pageType,
       });
+      return;
     }
   }
 }

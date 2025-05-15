@@ -5,7 +5,7 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { AccountSheetParams } from '../../account-sheets.interface';
 import { defaultParams } from '../../default-parameters';
 
-type F = Pick<AccountSheetParams, 'minTaxQuota' | 'maxTaxQuota'>;
+type F = Pick<AccountSheetParams, 'minTaxQuota' | 'maxTaxQuota' | 'cursor' | 'pageType'>;
 
 export const TaxQuotaFilterConfig = (translate: TranslateService, queryParameter: QueryParameterService<F>) =>
   new NumberFilterMenuConfig({
@@ -35,16 +35,29 @@ export class TaxQuotaFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minTaxQuota: value[0],
         maxTaxQuota: value[1],
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value.length === 1) {
-      this.queryParameter.setParam('maxTaxQuota', value[0]);
+      this.queryParameter.setParams({
+        minTaxQuota: value[0],
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
+      });
+      return;
     }
 
     if (value.length === 0) {
-      this.queryParameter.setParam('minTaxQuota', undefined);
-      this.queryParameter.setParam('maxTaxQuota', undefined);
+      this.queryParameter.setParams({
+        minTaxQuota: undefined,
+        maxTaxQuota: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
+      });
+      return;
     }
   }
 }

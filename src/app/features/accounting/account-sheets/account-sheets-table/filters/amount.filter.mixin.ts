@@ -37,6 +37,7 @@ export class AmountFilter extends CanUseQueryParameter<F> {
         cursor: defaultParams.cursor,
         pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value.length === 1) {
@@ -45,6 +46,7 @@ export class AmountFilter extends CanUseQueryParameter<F> {
         cursor: defaultParams.cursor,
         pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value.length === 0) {
@@ -54,6 +56,7 @@ export class AmountFilter extends CanUseQueryParameter<F> {
         cursor: defaultParams.cursor,
         pageType: defaultParams.pageType,
       });
+      return;
     }
   }
 }
