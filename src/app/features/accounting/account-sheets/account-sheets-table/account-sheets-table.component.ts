@@ -198,6 +198,8 @@ export class AccountSheetsTableComponent implements OnInit {
     this.queryParameter.setParams({
       sortBy: value,
       sortDirection: direction === TealUISort.Ascending ? PageOrder.Ascending : PageOrder.Descending,
+      cursor: defaultParams.cursor,
+      pageType: defaultParams.pageType,
     });
   }
 }

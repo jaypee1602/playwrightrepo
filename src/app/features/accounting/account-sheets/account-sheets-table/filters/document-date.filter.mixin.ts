@@ -7,7 +7,7 @@ import { defaultParams } from '../../default-parameters';
 import { dateParameter } from '../../utils';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 
-type F = Pick<AccountSheetParams, 'minDocumentDate' | 'maxDocumentDate'>;
+type F = Pick<AccountSheetParams, 'minDocumentDate' | 'maxDocumentDate' | 'cursor' | 'pageType'>;
 
 export const DocumentDateFilterConfig = (
   translate: TranslateService,
@@ -39,6 +39,8 @@ export class DocumentDateFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minDocumentDate: defaultParams.minDocumentDate,
         maxDocumentDate: defaultParams.maxDocumentDate,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
       return;
     }
@@ -47,21 +49,30 @@ export class DocumentDateFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minDocumentDate: formatISO(value, { representation: 'date' }),
         maxDocumentDate: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value instanceof Date && !isValid(value)) {
       this.queryParameter.setParams({
         minDocumentDate: undefined,
         maxDocumentDate: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (Array.isArray(value) && value.length >= 2) {
       this.queryParameter.setParams({
         minDocumentDate: isValid(value[0]) ? formatISO(value[0], { representation: 'date' }) : undefined,
         maxDocumentDate: isValid(value[1]) ? formatISO(value[1], { representation: 'date' }) : undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
   }
 }

@@ -7,7 +7,7 @@ import { defaultParams } from '../../default-parameters';
 import { dateParameter } from '../../utils';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 
-type F = Pick<AccountSheetParams, 'minUstvaDate' | 'maxUstvaDate'>;
+type F = Pick<AccountSheetParams, 'minUstvaDate' | 'maxUstvaDate' | 'cursor' | 'pageType'>;
 
 export const UstvaDateFilterConfig = (
   translate: TranslateService,
@@ -45,6 +45,8 @@ export class UstvaDateFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minUstvaDate: defaultParams.minUstvaDate,
         maxUstvaDate: defaultParams.maxUstvaDate,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
       return;
     }
@@ -53,21 +55,30 @@ export class UstvaDateFilter extends CanUseQueryParameter<F> {
       this.queryParameter.setParams({
         minUstvaDate: formatISO(value, { representation: 'date' }),
         maxUstvaDate: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (value instanceof Date && !isValid(value)) {
       this.queryParameter.setParams({
         minUstvaDate: undefined,
         maxUstvaDate: undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
 
     if (Array.isArray(value) && value.length >= 2) {
       this.queryParameter.setParams({
         minUstvaDate: isValid(value[0]) ? formatISO(value[0], { representation: 'date' }) : undefined,
         maxUstvaDate: isValid(value[1]) ? formatISO(value[1], { representation: 'date' }) : undefined,
+        cursor: defaultParams.cursor,
+        pageType: defaultParams.pageType,
       });
+      return;
     }
   }
 }

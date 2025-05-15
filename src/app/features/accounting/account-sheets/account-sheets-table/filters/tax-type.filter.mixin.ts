@@ -6,7 +6,7 @@ import { defaultParams } from '../../default-parameters';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 import { signal } from '@angular/core';
 
-type F = Pick<AccountSheetParams, 'taxType'>;
+type F = Pick<AccountSheetParams, 'taxType' | 'cursor' | 'pageType'>;
 
 const options: TealUISelectOption[] = [
   { value: 'NONE', text: 'keine' },
@@ -37,10 +37,10 @@ export class TaxTypeFilter extends CanUseQueryParameter<F> {
   }
 
   updateTaxType(value: string[]) {
-    if (value.length > 0) {
-      this.queryParameter.setParam('taxType', value);
-    } else {
-      this.queryParameter.setParam('taxType', undefined);
-    }
+    this.queryParameter.setParams({
+      taxType: value.length > 0 ? value : undefined,
+      cursor: defaultParams.cursor,
+      pageType: defaultParams.pageType,
+    });
   }
 }
