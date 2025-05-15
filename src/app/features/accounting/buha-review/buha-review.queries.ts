@@ -16,3 +16,20 @@ export const GET_SUSA = gql`
     }
   }
 `;
+
+export const GET_PARTNER_ACCOUNTING = gql`
+  query partnerAccounting($unitId: ID!, $year: Int!, $creditor: Boolean!) {
+    partnerAccounting(unitId: $unitId, year: $year, creditor: $creditor) {
+      unitId
+      year
+      accounts {
+        accountNumber
+        accountName
+        values {
+          month
+          balance
+        }
+      }
+    }
+  }
+`;
