@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed 
 - fix: Partner Default Booking Accounts: Default Booking Accounts get overwritten by Speedflow Accounts [WEB-1511]
+- fix: TX Assign Tab: Month Tabs not working [WEB-1547]
 
 ## [3.60.1] - 2025-05-07
 ### Added 

@@ -22,7 +22,8 @@ export const getFilteredTransaction = (filter) =>
   createSelector(getTransactionAssignsAll, (transactionAssign) => {
     return transactionAssign.filter(
       (item) =>
-        `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === filter.month &&
+        `${new Date(item.transaction.valueDate).getFullYear()}-${new Date(item.transaction.valueDate).getMonth() + 1}` ===
+          filter.month &&
         item.journalEntry.refObjectId === filter.refObjectId &&
         (filter.bankAccountId ? item.transaction.accountId === filter.bankAccountId : true),
     );
