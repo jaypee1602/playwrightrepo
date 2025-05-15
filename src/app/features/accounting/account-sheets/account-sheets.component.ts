@@ -6,12 +6,14 @@ import { LocalStoreService, RefObjectService } from '@app/shared/services/local'
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
+import { endOfMonth, endOfYear, formatISO, startOfMonth, startOfYear } from 'date-fns';
 import {
   BehaviorSubject,
   catchError,
   combineLatest,
   distinctUntilChanged,
   filter,
+  firstValueFrom,
   map,
   of,
   shareReplay,
@@ -19,6 +21,7 @@ import {
   tap,
 } from 'rxjs';
 import {
+  AccountSheetFetchParams,
   AccountSheetParams,
   JournalEntryOrderBy,
   MonthsParams,
@@ -26,7 +29,12 @@ import {
 } from './account-sheets.interface';
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
-import { numberParameter, stringParameter } from './utils';
+import { dateParameter, numberParameter, stringParameter } from './utils';
+
+const formater = (func: (Date) => Date) => (date: Date) => {
+  const d = func(date);
+  return formatISO(d, { representation: 'date' });
+};
 
 @UntilDestroy()
 @Component({
@@ -36,7 +44,7 @@ import { numberParameter, stringParameter } from './utils';
 })
 export class AccountSheetsComponent {
   // build orderby items, these are static
-  orderBys = [
+  sortBys = [
     {
       value: JournalEntryOrderBy.INVOICE_DATE,
       text: this.translate.instant('views.accountSheets.dateTypes.invoiceDate'),
@@ -95,21 +103,82 @@ export class AccountSheetsComponent {
     untilDestroyed(this),
     map((value) => numberParameter(value.unitId, 0)),
   );
+
   accountNumber$ = this.queryParameter.listen('accountNumber').pipe(
     untilDestroyed(this),
     map((value) => numberParameter(value.accountNumber)),
   );
-  orderBy$ = this.queryParameter.listen('orderBy').pipe(
+
+  sortBy$ = this.queryParameter.listen('sortBy').pipe(
     untilDestroyed(this),
-    map((value) => stringParameter(value.orderBy, defaultParams.orderBy)),
+    map((value) => {
+      const sortBy = stringParameter(value.sortBy, defaultParams.sortBy);
+
+      let field = JournalEntryOrderBy.INVOICE_DATE;
+
+      if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+        field = JournalEntryOrderBy.SERVICE_DATE;
+      } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+        field = JournalEntryOrderBy.USTVA_DATE;
+      }
+
+      return field;
+    }),
+    shareReplay(1),
   );
-  year$ = this.queryParameter.listen('year').pipe(
+
+  year$ = this.queryParameter.listen('sortBy', 'minDocumentDate', 'minServiceDate', 'minUstvaDate').pipe(
     untilDestroyed(this),
-    map((value) => numberParameter(value.year, defaultParams.year)),
+    map((params) => {
+      const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+      let minDocumentDate = dateParameter(params.minDocumentDate);
+      const minServiceDate = dateParameter(params.minServiceDate);
+      const minUstvaDate = dateParameter(params.minUstvaDate);
+
+      if (!minDocumentDate && !minServiceDate && !minUstvaDate) {
+        minDocumentDate = dateParameter(defaultParams.minDocumentDate);
+      }
+
+      let usedDate = minDocumentDate;
+
+      if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+        usedDate = minServiceDate;
+      } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+        usedDate = minUstvaDate;
+      }
+
+      const year = usedDate?.getFullYear() ?? new Date().getFullYear();
+
+      return year;
+    }),
+    shareReplay(1),
   );
-  month$ = this.queryParameter.listen('month').pipe(
+
+  month$ = this.queryParameter.listen('sortBy', 'minDocumentDate', 'minServiceDate', 'minUstvaDate').pipe(
     untilDestroyed(this),
-    map((value) => numberParameter(value.month, defaultParams.month)),
+    map((params) => {
+      const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+      let minDocumentDate = dateParameter(params.minDocumentDate);
+      const minServiceDate = dateParameter(params.minServiceDate);
+      const minUstvaDate = dateParameter(params.minUstvaDate);
+
+      if (!minDocumentDate && !minServiceDate && !minUstvaDate) {
+        minDocumentDate = dateParameter(defaultParams.minDocumentDate);
+      }
+
+      let usedDate = minDocumentDate;
+
+      if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+        usedDate = minServiceDate;
+      } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+        usedDate = minUstvaDate;
+      }
+
+      const month = usedDate?.getMonth() ?? new Date().getMonth();
+
+      return month;
+    }),
+    shareReplay(1),
   );
 
   // prepare all unit items
@@ -131,21 +200,28 @@ export class AccountSheetsComponent {
     }),
   );
 
-  // prepare all year items
-  years$ = this.queryParameter.listen('unitId', 'orderBy').pipe(
+  // // prepare all year items
+  years$ = this.queryParameter.listen('unitId', 'sortBy').pipe(
     untilDestroyed(this),
     distinctUntilChanged(),
     map((params) => {
       const unitId = numberParameter(params.unitId, 0);
-      const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-      return { unitId, orderBy };
+      const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+      return { unitId, sortBy };
     }),
     filter((params) => params.unitId > 0),
     tap(() => this.loadingYears$.next(true)),
-    switchMap(({ unitId, orderBy }) => {
+    switchMap(({ unitId, sortBy }) => {
+      let field = JournalEntryOrderBy.INVOICE_DATE;
+      if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+        field = JournalEntryOrderBy.SERVICE_DATE;
+      } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+        field = JournalEntryOrderBy.USTVA_DATE;
+      }
+
       const fetchParams = {
         unitId,
-        field: orderBy,
+        field,
         status: ['CREATED', 'REVIEWED', 'EXPORTED'],
       } as YearsParams;
 
@@ -156,21 +232,22 @@ export class AccountSheetsComponent {
   );
 
   // prepare all months items
-  months$ = this.queryParameter.listen('unitId', 'orderBy', 'year').pipe(
+  months$ = combineLatest([this.queryParameter.listen('unitId'), this.sortBy$, this.year$]).pipe(
     untilDestroyed(this),
     distinctUntilChanged(),
-    map((params) => {
-      const unitId = numberParameter(params.unitId, 0);
-      const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-      const year = numberParameter(params.year, defaultParams.year);
-      return { unitId, orderBy, year };
+    map(([params, sortBy, year]) => {
+      return {
+        unitId: numberParameter(params.unitId, 0),
+        sortBy,
+        year,
+      };
     }),
     filter((params) => params.unitId > 0),
     tap(() => this.loadingMonths$.next(true)),
-    switchMap(({ unitId, orderBy, year }) => {
+    switchMap(({ unitId, sortBy, year }) => {
       const fetchParams = {
         unitId,
-        field: orderBy,
+        field: sortBy,
         year,
         status: ['CREATED', 'REVIEWED', 'EXPORTED'],
       } as MonthsParams;
@@ -238,17 +315,19 @@ export class AccountSheetsComponent {
       'cursor',
       'pageType',
       'limit',
-      'orderBy',
-      'order',
-      'year',
-      'month',
       'taxType',
+      'credit',
+      'invoiceName',
       'minAmount',
       'maxAmount',
       'minTaxQuota',
       'maxTaxQuota',
-      'credit',
-      'invoiceName',
+      'minDocumentDate',
+      'maxDocumentDate',
+      'minServiceDate',
+      'maxServiceDate',
+      'minUstvaDate',
+      'maxUstvaDate',
       'sortBy',
       'sortDirection',
     )
@@ -258,17 +337,11 @@ export class AccountSheetsComponent {
       map((params) => {
         const unitId = numberParameter(params.unitId, 0);
         const accountNumber = numberParameter(params.accountNumber, 0);
-        const year = numberParameter(params.year, defaultParams.year);
-        const month = numberParameter(params.month, defaultParams.month);
+
         const cursor = stringParameter(params.cursor, defaultParams.cursor);
         const pageType = stringParameter(params.pageType, defaultParams.pageType);
+
         const limit = numberParameter(params.limit, defaultParams.limit);
-        const _orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-        const order = stringParameter(params.order, defaultParams.order);
-
-        const orderBy = Array.isArray(_orderBy) ? _orderBy[0] : _orderBy;
-
-        // TODO: Edit this, when moving date filters to the filter menu
         const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
         const sortDirection = stringParameter(params.sortDirection, defaultParams.sortDirection);
 
@@ -280,6 +353,25 @@ export class AccountSheetsComponent {
         const minTaxQuota = numberParameter(params.minTaxQuota);
         const maxTaxQuota = numberParameter(params.maxTaxQuota);
         const invoiceName = stringParameter(params.invoiceName);
+
+        let minDocumentDate = dateParameter(params.minDocumentDate);
+        let maxDocumentDate = dateParameter(params.maxDocumentDate);
+        const minServiceDate = dateParameter(params.minServiceDate);
+        const maxServiceDate = dateParameter(params.maxServiceDate);
+        const minUstvaDate = dateParameter(params.minUstvaDate);
+        const maxUstvaDate = dateParameter(params.maxUstvaDate);
+
+        if (
+          !minDocumentDate &&
+          !maxDocumentDate &&
+          !minServiceDate &&
+          !maxServiceDate &&
+          !minUstvaDate &&
+          !maxUstvaDate
+        ) {
+          minDocumentDate = dateParameter(defaultParams.minDocumentDate);
+          maxDocumentDate = dateParameter(defaultParams.maxDocumentDate);
+        }
 
         const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
 
@@ -330,13 +422,9 @@ export class AccountSheetsComponent {
         return {
           unitId,
           accountNumber,
-          year,
-          month,
           cursor,
           pageType,
           limit,
-          orderBy,
-          order,
           parametersMissing,
           //
           sortBy,
@@ -350,6 +438,13 @@ export class AccountSheetsComponent {
           maxTaxQuota,
           credit,
           invoiceName,
+          //
+          minDocumentDate,
+          maxDocumentDate,
+          minServiceDate,
+          maxServiceDate,
+          minUstvaDate,
+          maxUstvaDate,
         };
       }),
       tap(({ parametersMissing }) => {
@@ -358,7 +453,7 @@ export class AccountSheetsComponent {
       filter(({ parametersMissing }) => !parametersMissing),
       tap(() => this.loading$.next(true)),
       switchMap((params) => {
-        const fetchParams = params as AccountSheetParams;
+        const fetchParams = params as AccountSheetFetchParams;
         return this.service.fetchData(fetchParams);
       }),
       map(({ data, errors, hasError }) => {
@@ -386,6 +481,64 @@ export class AccountSheetsComponent {
   // this is do-accounts-select
   selectAccount(account: Account) {
     this.updateQueryParameter('accountNumber', account.value);
+  }
+
+  selectSortBy([sortBy]: JournalEntryOrderBy[]) {
+    this.selectYearOrMonth(null, null, sortBy);
+  }
+
+  selectYear(year: number) {
+    this.selectYearOrMonth(year, null, null);
+  }
+
+  selectMonth(month: number) {
+    this.selectYearOrMonth(null, month, null);
+  }
+
+  /**
+   * Sets the query parameter for the date filters according to the selected year, month and sortBy
+   * Resets the date filters that are not used
+   * @param _year
+   * @param _month
+   * @param _sortBy
+   */
+  private async selectYearOrMonth(_year: number, _month: number, _sortBy: JournalEntryOrderBy) {
+    const year = _year !== null ? _year : await firstValueFrom(this.year$);
+    const month = _month !== null ? _month : await firstValueFrom(this.month$);
+    const sortBy = _sortBy !== null ? _sortBy : await firstValueFrom(this.sortBy$);
+
+    const params = {
+      minDocumentDate: null,
+      maxDocumentDate: null,
+      minServiceDate: null,
+      maxServiceDate: null,
+      minUstvaDate: null,
+      maxUstvaDate: null,
+      sortBy,
+      cursor: defaultParams.cursor,
+      pageType: defaultParams.pageType,
+    };
+
+    // we are using 0 as total year
+    const _startOf = month !== 0 ? formater(startOfMonth) : formater(startOfYear);
+    const _endOf = month !== 0 ? formater(endOfMonth) : formater(endOfYear);
+
+    if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+      params.minServiceDate = _startOf(new Date(year, month, 1));
+      params.maxServiceDate = _endOf(new Date(year, month, 1));
+    } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+      params.minUstvaDate = _startOf(new Date(year, month, 1));
+      params.maxUstvaDate = _endOf(new Date(year, month, 1));
+    } else if (sortBy === JournalEntryOrderBy.INVOICE_DATE) {
+      params.minDocumentDate = _startOf(new Date(year, month, 1));
+      params.maxDocumentDate = _endOf(new Date(year, month, 1));
+    } else {
+      params.sortBy = JournalEntryOrderBy.INVOICE_DATE;
+      params.minDocumentDate = _startOf(new Date(year, month, 1));
+      params.maxDocumentDate = _endOf(new Date(year, month, 1));
+    }
+
+    this.queryParameter.setParams(params);
   }
 
   // updates an query paramter in the url
