@@ -5,7 +5,7 @@ import { defaultParams } from '../../default-parameters';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 import { AccountSheetParams } from '../../account-sheets.interface';
 
-type F = Pick<AccountSheetParams, 'invoiceName'>;
+type F = Pick<AccountSheetParams, 'invoiceName' | 'cursor' | 'pageType'>;
 
 export const InvoiceNameFilterConfig = (
   translate: TranslateService,
@@ -27,10 +27,10 @@ export class InvoiceNameFilter extends CanUseQueryParameter<F> {
   }
 
   updateInvoiceName(value: string) {
-    if (value.length > 0) {
-      this.queryParameter.setParam('invoiceName', value);
-    } else {
-      this.queryParameter.setParam('invoiceName', undefined);
-    }
+    this.queryParameter.setParams({
+      invoiceName: value.length > 0 ? value : undefined,
+      cursor: defaultParams.cursor,
+      pageType: defaultParams.pageType,
+    });
   }
 }
