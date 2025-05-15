@@ -66,7 +66,7 @@ export class MatchingFacadeService {
       .select(getTransactionAssignsAll)
       .pipe(
         map((transactions: TransactionAssign[]) =>
-          transactions?.map((transaction) => new Date(transaction?.created)),
+          transactions?.map((transaction) => new Date(transaction?.transaction.valueDate)),
         ),
       );
   }
