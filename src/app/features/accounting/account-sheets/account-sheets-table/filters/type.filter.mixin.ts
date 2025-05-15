@@ -30,7 +30,7 @@ export class TypeFilter extends CanUseQueryParameter<F> {
 
   updateType(value: string[]) {
     this.queryParameter.setParams({
-      credit: value && value.includes("CREDIT"),
+      credit: value && value.includes('CREDIT'),
       cursor: defaultParams.cursor,
       pageType: defaultParams.pageType,
     });
