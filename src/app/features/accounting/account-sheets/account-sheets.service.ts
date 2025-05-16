@@ -263,7 +263,7 @@ export class AccountSheetsService {
           input: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateType: DateTypeMapSummary[params.sortBy],
+            dateType: DateTypeMapSummary[params.filterBy],
             year: params.year ? params.year : undefined,
             month: params.month ? params.month : undefined,
             journalEntryPositionIds:

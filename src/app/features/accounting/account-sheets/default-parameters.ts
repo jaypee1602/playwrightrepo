@@ -7,9 +7,10 @@ export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'>
   cursor: null,
   pageType: PageType.Next,
   //
-  limit: 20,
+  filterBy: JournalEntryOrderBy.INVOICE_DATE,
   sortBy: JournalEntryOrderBy.INVOICE_DATE,
   sortDirection: PageOrder.Ascending,
+  limit: 20,
   //
   taxType: null,
   minAmount: null,

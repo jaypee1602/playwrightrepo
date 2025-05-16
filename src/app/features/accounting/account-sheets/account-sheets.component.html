@@ -41,13 +41,13 @@
     <div class="filter-row-spacer"></div>
     <tealui-select
       class="filter-row-col filter-row-col-4"
-      name="sortBy"
+      name="filterBy"
       width="full"
       searchable="false"
       clearable="false"
-      [options]="sortBys"
-      [value]="sortBy$ | async"
-      (changed)="selectSortBy($event)"
+      [options]="filterBys"
+      [value]="filterBy$ | async"
+      (changed)="selectFilterBy($event)"
     />
     <tealui-select
       class="filter-row-col filter-row-col-5"
