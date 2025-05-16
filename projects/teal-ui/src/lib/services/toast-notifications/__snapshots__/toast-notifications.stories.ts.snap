@@ -4,12 +4,12 @@ exports[`Services/Toasts Default play-test 1`] = `
 <storybook-root>
   <div>
     <tealui-toast-notifications>
-      <tealui-toast class="ng-tns-c2869240225-0 ng-trigger ng-trigger-enterLeaveAnimation toast toast-info ng-star-inserted"
+      <tealui-toast class="ng-tns-c468665179-0 ng-trigger ng-trigger-enterLeaveAnimation toast toast-info ng-star-inserted"
                     role="alert"
       >
-        <div class="toast-header ng-tns-c2869240225-0">
+        <div class="toast-header ng-tns-c468665179-0">
           <ng-icon role="img"
-                   class="toast-icon ng-tns-c2869240225-0"
+                   class="toast-icon ng-tns-c468665179-0"
                    aria-hidden="true"
           >
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -20,12 +20,12 @@ exports[`Services/Toasts Default play-test 1`] = `
               </path>
             </svg>
           </ng-icon>
-          <span class="toast-title ng-tns-c2869240225-0">
+          <span class="toast-title ng-tns-c468665179-0">
             Toast Title
           </span>
           <tealui-button ghost="true"
                          icon="matClose"
-                         class="close-button ng-tns-c2869240225-0 ghost medium primary tealui-button icon-only"
+                         class="close-button ng-tns-c468665179-0 ghost medium primary tealui-button icon-only"
                          aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                          active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                          type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -50,7 +50,9 @@ exports[`Services/Toasts Default play-test 1`] = `
             </div>
           </tealui-button>
         </div>
-        <div class="toast-body ng-tns-c2869240225-0">
+        <div class="toast-body ng-tns-c468665179-0 ng-star-inserted"
+             style
+        >
           Toast Message
         </div>
       </tealui-toast>

@@ -53,7 +53,7 @@ const iconMap: Record<ToastProps['type'], string> = {
 export class TealUIToastComponent {
   @HostBinding('@enterLeaveAnimation') animate = true;
 
-  @Input() message = '';
+  @Input() message? = '';
 
   @Input() title = '';
 

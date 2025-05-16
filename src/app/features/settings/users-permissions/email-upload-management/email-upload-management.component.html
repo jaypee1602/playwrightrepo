@@ -1,0 +1,125 @@
+<div class="tw-bg-white tw-rounded-tr-md tw-rounded-bl-md tw-rounded-br-md tw-w-full tw-p-6">
+  <h1 class="tw-text-teal-900 tw-text-[20px] tw-font-medium tw-leading-[28px] tw-tracking-[0.1px] tw-mb-4">
+    {{ 'views.emailUpload.pageTitle' | translate }}
+  </h1>
+
+  <p class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-5 tw-tracking-[0.1px] tw-mb-4">
+    {{ 'views.emailUpload.pageDescription' | translate }}
+  </p>
+  <tealui-button icon="matPlus" size="large" (click)="openEmailUpload()">
+    {{ 'views.emailUpload.addSender' | translate }}
+  </tealui-button>
+
+  <h2 class="tw-text-teal-900 tw-text-base tw-font-medium tw-leading-6 tw-tracking-[0.1px] tw-my-4">
+    {{ 'views.emailUpload.approvedEmailAddresses' | translate }}
+  </h2>
+
+  @if (dataSource().length && !isLoading()) {
+    <div class="tw-flex tw-overflow-auto tw-flex-col">
+      <table mat-table [dataSource]="dataSource()" class="tw-mb-6 tw-flex-1" aria-label="Emails List">
+        <ng-container matColumnDef="email">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="tw-font-medium tw-text-sm tw-leading-5 tw-tracking-[0.1px] tw-mb-0 tw-text-teal-grey-800 tw-w-1/2"
+          >
+            <div class="tw-w-fit">
+              <tealui-sort
+                [active]="orderBy() === emailPageSortProperties.EMAIL"
+                [sortDirection]="sortDirection()"
+                (sortChanged)="setOrderBy(emailPageSortProperties.EMAIL, $event)"
+              >
+                <span>{{ 'views.emailUpload.email' | translate }}</span>
+              </tealui-sort>
+            </div>
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="tw-font-normal tw-text-sm tw-leading-5 tw-tracking-[0.1px] tw-text-teal-900 tw-w-1/2 tw-font-sans"
+          >
+            {{ element.email }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="tw-font-medium tw-text-sm tw-leading-5 tw-tracking-[0.1px] tw-mb-0 tw-text-teal-grey-800 tw-w-1/2 tw-text-center"
+          >
+            <div class="tw-w-fit">
+              <tealui-sort
+                [active]="orderBy() === emailPageSortProperties.DATE"
+                [sortDirection]="sortDirection()"
+                (sortChanged)="setOrderBy(emailPageSortProperties.DATE, $event)"
+              >
+                <span> {{ 'views.emailUpload.createdAt' | translate }}</span>
+              </tealui-sort>
+            </div>
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="tw-font-normal tw-text-sm tw-leading-5 tw-tracking-[0.1px] tw-text-teal-900 tw-w-1/2 tw-text-center tw-font-sans"
+          >
+            {{ element.createdAt | date: 'dd.MM.yyyy' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="!tw-text-center tw-font-medium tw-text-sm tw-leading-5 tw-tracking-[0.1px] tw-mb-0 tw-text-teal-grey-800"
+          >
+            {{ 'actions.action' | translate }}
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="tw-font-normal tw-text-sm tw-leading-5 tw-tracking-[0.1px] tw-text-teal-900"
+          >
+            <tealui-button-group color="ghost" spacing="medium" class="tw-justify-end">
+              <tealui-button
+                [ghost]="true"
+                icon="monoCircleInformation"
+                size="medium"
+                (click)="openEmailView()"
+              >
+              </tealui-button>
+
+              <tealui-button
+                [ghost]="true"
+                icon="monoDelete"
+                size="medium"
+                (click)="openRemoveConfirmation(element.email)"
+              >
+              </tealui-button>
+            </tealui-button-group>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      <div class="tw-flex tw-items-center tw-justify-between tw-gap-5 tw-pl-4 tw-sticky tw-left-0">
+        <!-- ALEX H updated this component, will need upate after combining those changes -->
+        <tealui-limit-select [limit]="pageSize()" (onLimitChange)="handlePageSizeChange($event)" />
+
+        <tealui-cursor-paginator [pageInfo]="pageInfo()" (onPageChange)="handlePageChanged($event)" />
+      </div>
+    </div>
+  } @else if (isLoading()) {
+    <div class="tw-flex tw-items-center tw-justify-center tw-w-full">
+      <tealui-spinner />
+    </div>
+    <!-- empty state -->
+  } @else if (!dataSource().length && !this.isLoading()) {
+    <tealui-error
+      image="assets/images/email-upload/empty-state.svg"
+      [message]="'Noch keine E-Mail-Adressen hinzugefügt'"
+    />
+  }
+</div>

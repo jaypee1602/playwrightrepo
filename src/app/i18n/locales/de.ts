@@ -178,6 +178,7 @@ export const de = {
     reporting: 'Reporting',
     depot: 'Depotübersicht',
     wealth: 'Vermögen',
+    uploadManagement: 'Uploadverwaltung',
   },
   infoUnit: {
     positions: 'Positionen',
@@ -418,7 +419,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       exemption: ' USt-Befreiungsgrund',
       emptyTitle: 'E-Rechnung kann nicht angezeigt werden',
       emptyDescription:
-        'Diese E-Rechnung konnte nicht verarbeitet und angezeigt werden. Bitte überprüfen Sie die Datei auf mögliche Probleme.',
+        'Diese E-Rechnung konnte nicht verarbeitet und angezeigt werden. Bitte überprüfen Sie die Datei auf mögliche Probleme.',
     },
     permissions: {
       general: 'General',
@@ -443,6 +444,46 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       userAdmin: 'Nutzeradministrator',
       refObjectAdmin: 'Einheitenadministrator',
       workspaceAdmin: 'Workspaceadministrator',
+    },
+    emailUpload: {
+      pageTitle: 'Vertrauenswürdige E-Mail-Absender festlegen',
+      pageDescription: `Nur freigegebene Absender dürfen an Ihre persönliche do24-E-Mail-Adresse senden.
+        So stellen wir sicher, dass nur gewünschte Rechnungen bei Ihnen ankommen.`,
+      addSender: 'Absender hinzufügen',
+      approvedEmailAddresses: 'Zugelassene E-Mail-Adressen',
+      email: 'E-Mail-Adresse',
+      createdAt: 'Hinzugefügt am',
+      saveAsVcard: 'Als vCard speichern',
+      done: 'Fertig',
+      deleteEmailTitle: 'E-Mail löschen?',
+      deleteEmailDescription: 'Möchten Sie diese E-Mail-Adresse wirklich aus der Liste entfernen?',
+      inputLabel: 'E-Mail-Adresse des Absenders',
+      errorMessages: {
+        alreadyExists: 'Diese E-Mail-Adresse ist bereits zur Liste hinzugefügt.',
+        invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+        required: 'Bitte geben Sie eine E-Mail-Adresse ein',
+        vcardDownload: 'vCard konnte nicht heruntergeladen werden',
+      },
+      successNotifications: {
+        copied: 'E-Mail-Adresse kopiert',
+        created: 'E-Mail wurde zur Whitelist hinzugefügt',
+        removed: 'E-Mail wurde entfernt',
+        downloaded: 'vCard wurde heruntergeladen',
+      },
+      addTrustedSenderModal: {
+        createStepTitle: 'Vertrauenswürdigen Absender hinzufügen',
+        createStepDescription1: `Damit Ihre Rechnungen sicher im System ankommen, geben Sie hier die E Mail-Adresse eines Absenders an, dem Sie vertrauen - z. B. rechnung@amazon.de.`,
+        createStepDescription2: `Im nächsten Schritt erhalten Sie Ihre persönliche Upload-Adresse.`,
+
+        downloadStepTitle: 'Ihre persönliche Upload-Adresse',
+        downloadStepDescription: `Bitte geben Sie diese Adresse nur an freigegebene Absender weiter.
+E-Mails von anderen Absendern werden automatisch abgelehnt, um Missbrauch zu vermeiden.`,
+
+        viewStepTitle: 'Ihre persönliche Upload-Adresse',
+        viewStepDescription1: `Diese Adresse kann nur von freigegebenen Absendern verwendet werden.
+E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu schützen.`,
+        viewStepDescription2: `Wenn Sie die Absenderadresse ändern möchten, löschen Sie den bestehenden Eintrag in der Whitelist und fügen Sie ihn neu hinzu.`,
+      },
     },
     dashBoard: {
       costs: 'Kosten',

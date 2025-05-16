@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: SuSa Tab: Use GraphQL Endpoint Instead of REST [WEB-1513]
 - feat: Account Sheet: Implement Datepicker (year and month) [WEB-1440]
+- Email Upload: UI for Whitelist & Workspace Email [WEB-1424]
 
 ### Fixed 
 - fix: Partner Default Booking Accounts: Default Booking Accounts get overwritten by Speedflow Accounts [WEB-1511]

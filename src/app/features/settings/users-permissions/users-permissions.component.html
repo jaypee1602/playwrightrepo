@@ -12,7 +12,13 @@
       [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
       routerLinkActive="active"
     >
-      <span translate="">userRights.rightsManagement</span>
+      <span translate>userRights.rightsManagement</span>
+    </li>
+    <li
+      [routerLink]="['/', routesList.settings, routesList.permissions, routesList.emailUploadManagement]"
+      routerLinkActive="active"
+    >
+      <span translate>navigation.uploadManagement</span>
     </li>
   </ul>
 
