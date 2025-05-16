@@ -58,7 +58,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
       this.queryParameter.listen(
         'unitId',
         'accountNumber',
-        'sortBy',
+        'filterBy',
         'minDocumentDate',
         'maxDocumentDate',
         'minServiceDate',
@@ -79,7 +79,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
         map(([journalEntryPositionIds, params]) => {
           const unitId = numberParameter(params.unitId, 0);
           const accountNumber = numberParameter(params.accountNumber, 0);
-          const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+          const filterBy = stringParameter(params.filterBy, defaultParams.filterBy);
 
           let minDocumentDate = dateParameter(params.minDocumentDate);
           const minServiceDate = dateParameter(params.minServiceDate);
@@ -93,7 +93,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
             unitId,
             accountNumber,
             journalEntryPositionIds,
-            sortBy,
+            filterBy,
             minDocumentDate,
             minServiceDate,
             minUstvaDate,
@@ -104,7 +104,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
             unitId,
             accountNumber,
             journalEntryPositionIds,
-            sortBy,
+            filterBy,
             minDocumentDate,
             minServiceDate,
             minUstvaDate,
@@ -121,9 +121,9 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
 
             let usedDate = minDocumentDate;
 
-            if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+            if (filterBy === JournalEntryOrderBy.SERVICE_DATE) {
               usedDate = minServiceDate;
-            } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+            } else if (filterBy === JournalEntryOrderBy.USTVA_DATE) {
               usedDate = minUstvaDate;
             }
 
@@ -134,7 +134,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
               unitId,
               accountNumber,
               journalEntryPositionIds,
-              sortBy,
+              filterBy,
               year,
               month,
             } as AccountSheetSummaryFetchParams;

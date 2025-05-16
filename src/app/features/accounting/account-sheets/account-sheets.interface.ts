@@ -26,6 +26,8 @@ export type AccountSheetParams = {
   accountNumber: number;
   limit: number;
   //
+  filterBy: JournalEntryOrderBy;
+  //
   sortBy: JournalEntryOrderBy;
   sortDirection: PageOrder;
   //
@@ -69,7 +71,7 @@ export type AccountSheetFetchParams = {
   maxUstvaDate?: Date | null;
 } & PageChangedEvent;
 
-export type AccountSheetSummaryParams = Pick<AccountSheetParams, 'unitId' | 'accountNumber' | 'sortBy'> & {
+export type AccountSheetSummaryParams = Pick<AccountSheetParams, 'unitId' | 'accountNumber' | 'filterBy'> & {
   journalEntryPositionIds: string[];
   minDocumentDate?: string | null;
   maxDocumentDate?: string | null;
@@ -81,7 +83,7 @@ export type AccountSheetSummaryParams = Pick<AccountSheetParams, 'unitId' | 'acc
 
 export type AccountSheetSummaryFetchParams = Pick<
   AccountSheetParams,
-  'unitId' | 'accountNumber' | 'sortBy'
+  'unitId' | 'accountNumber' | 'filterBy'
 > & {
   journalEntryPositionIds: string[];
   year: number;

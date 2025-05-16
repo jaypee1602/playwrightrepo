@@ -33,7 +33,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
       .listen(
         'unitId',
         'accountNumber',
-        'sortBy',
+        'filterBy',
         'minDocumentDate',
         'maxDocumentDate',
         'minServiceDate',
@@ -49,7 +49,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
         map((params) => {
           const unitId = numberParameter(params.unitId);
           const accountNumber = numberParameter(params.accountNumber);
-          const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+          const filterBy = stringParameter(params.filterBy, defaultParams.filterBy);
 
           let minDocumentDate = dateParameter(params.minDocumentDate);
           const minServiceDate = dateParameter(params.minServiceDate);
@@ -59,9 +59,9 @@ export class AccountSheetsSummaryComponent implements OnInit {
             minDocumentDate = dateParameter(defaultParams.minDocumentDate);
           }
 
-          return { unitId, accountNumber, sortBy, minDocumentDate, minServiceDate, minUstvaDate };
+          return { unitId, accountNumber, filterBy, minDocumentDate, minServiceDate, minUstvaDate };
         }),
-        switchMap(({ unitId, accountNumber, sortBy, minDocumentDate, minServiceDate, minUstvaDate }) => {
+        switchMap(({ unitId, accountNumber, filterBy, minDocumentDate, minServiceDate, minUstvaDate }) => {
           // only fetch data if unit and sheet are set
           const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
           if (parametersMissing) {
@@ -74,9 +74,9 @@ export class AccountSheetsSummaryComponent implements OnInit {
 
           let usedDate = minDocumentDate;
 
-          if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+          if (filterBy === JournalEntryOrderBy.SERVICE_DATE) {
             usedDate = minServiceDate;
-          } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+          } else if (filterBy === JournalEntryOrderBy.USTVA_DATE) {
             usedDate = minUstvaDate;
           }
 
@@ -85,7 +85,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
           const fetchParams = {
             unitId,
             accountNumber,
-            sortBy,
+            filterBy,
             year,
           } as AccountSheetSummaryFetchParams;
 
