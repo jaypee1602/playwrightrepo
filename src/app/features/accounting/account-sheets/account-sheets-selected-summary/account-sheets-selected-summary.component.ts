@@ -128,7 +128,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
             }
 
             const year = usedDate?.getFullYear() ?? new Date().getFullYear();
-            const month = usedDate?.getMonth() ?? new Date().getMonth();
+            const month = usedDate ? usedDate.getMonth() + 1 : new Date().getMonth();
 
             const fetchParams = {
               unitId,
