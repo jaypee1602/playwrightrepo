@@ -19,6 +19,7 @@ import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { UstvaDateFilter, UstvaDateFilterConfig } from './filters/ustva-date.filter.mixin';
 import { applyMixins } from './utils/mix';
 import { positionToLineItem } from './utils/position-to-line-item';
+import { FilterMenuConfig } from 'projects/teal-ui/src/lib/components/composite/filter-menu/filter-menu.interface';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
@@ -112,18 +113,18 @@ export class AccountSheetsTableComponent implements OnInit {
     );
   }
 
-  filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
-  filterTaxType = TaxTypeFilterConfig(this.translate, this.queryParameter);
-  filterTaxQuota = TaxQuotaFilterConfig(this.translate, this.queryParameter);
-  filterType = TypeFilterConfig(this.translate, this.queryParameter);
-  filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
-  filterDocumentDate = DocumentDateFilterConfig(this.translate, this.queryParameter);
-  filterServiceDate = ServiceDateFilterConfig(this.translate, this.queryParameter);
-  filterUstvaDate = UstvaDateFilterConfig(this.translate, this.queryParameter);
-
   // setQueryParameter is required for the mixin to work
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any
   setQueryParameter(_: QueryParameterService<any>) {}
+
+  protected filterAmount: FilterMenuConfig;
+  protected filterTaxType: FilterMenuConfig;
+  protected filterTaxQuota: FilterMenuConfig;
+  protected filterType: FilterMenuConfig;
+  protected filterInvoiceName: FilterMenuConfig;
+  protected filterDocumentDate: FilterMenuConfig;
+  protected filterServiceDate: FilterMenuConfig;
+  protected filterUstvaDate: FilterMenuConfig;
 
   ngOnInit(): void {
     this.data
@@ -135,6 +136,16 @@ export class AccountSheetsTableComponent implements OnInit {
         this.dataSource.data = data;
         this.emptyData$.next(data.length === 0);
       });
+
+    // Filter
+    this.filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
+    this.filterTaxType = TaxTypeFilterConfig(this.translate, this.queryParameter);
+    this.filterTaxQuota = TaxQuotaFilterConfig(this.translate, this.queryParameter);
+    this.filterType = TypeFilterConfig(this.translate, this.queryParameter);
+    this.filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
+    this.filterDocumentDate = DocumentDateFilterConfig(this.translate, this.queryParameter);
+    this.filterServiceDate = ServiceDateFilterConfig(this.translate, this.queryParameter);
+    this.filterUstvaDate = UstvaDateFilterConfig(this.translate, this.queryParameter);
   }
 
   isSelected(e: LineItem) {

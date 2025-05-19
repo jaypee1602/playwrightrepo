@@ -14,6 +14,7 @@ export const DocumentDateFilterConfig = (
   queryParameter: QueryParameterService<F>,
 ) =>
   new DateFilterMenuConfig({
+    locale: translate.currentLang,
     resetLabel: translate.instant('views.accountSheets.reset'),
     submitLabel: translate.instant('views.accountSheets.submit'),
     range: true,
