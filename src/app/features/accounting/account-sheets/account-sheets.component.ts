@@ -6,7 +6,7 @@ import { LocalStoreService, RefObjectService } from '@app/shared/services/local'
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { endOfMonth, endOfYear, formatISO, startOfMonth, startOfYear } from 'date-fns';
+import { endOfDay, endOfMonth, endOfYear, formatISO, startOfDay, startOfMonth, startOfYear } from 'date-fns';
 import {
   BehaviorSubject,
   catchError,
@@ -61,7 +61,7 @@ export class AccountSheetsComponent {
 
   // build months for filter, these are static
   months = Array.from({ length: 13 }, (_, i) => ({
-    value: i,
+    value: i - 1,
     text: this.translate.instant(`months.${i === 0 ? 'total' : i}`),
   }));
 
@@ -154,32 +154,81 @@ export class AccountSheetsComponent {
     shareReplay(1),
   );
 
-  month$ = this.queryParameter.listen('filterBy', 'minDocumentDate', 'minServiceDate', 'minUstvaDate').pipe(
-    untilDestroyed(this),
-    map((params) => {
-      const filterBy = stringParameter(params.filterBy, defaultParams.filterBy);
-      let minDocumentDate = dateParameter(params.minDocumentDate);
-      const minServiceDate = dateParameter(params.minServiceDate);
-      const minUstvaDate = dateParameter(params.minUstvaDate);
+  month$ = this.queryParameter
+    .listen(
+      'filterBy',
+      'minDocumentDate',
+      'minServiceDate',
+      'minUstvaDate',
+      'maxDocumentDate',
+      'maxServiceDate',
+      'maxUstvaDate',
+    )
+    .pipe(
+      untilDestroyed(this),
+      map((params) => {
+        const filterBy = stringParameter(params.filterBy, defaultParams.filterBy);
 
-      if (!minDocumentDate && !minServiceDate && !minUstvaDate) {
-        minDocumentDate = dateParameter(defaultParams.minDocumentDate);
-      }
+        let minDocumentDate = dateParameter(params.minDocumentDate);
+        let maxDocumentDate = dateParameter(params.maxDocumentDate);
 
-      let usedDate = minDocumentDate;
+        const minServiceDate = dateParameter(params.minServiceDate);
+        const maxServiceDate = dateParameter(params.maxServiceDate);
 
-      if (filterBy === JournalEntryOrderBy.SERVICE_DATE) {
-        usedDate = minServiceDate;
-      } else if (filterBy === JournalEntryOrderBy.USTVA_DATE) {
-        usedDate = minUstvaDate;
-      }
+        const minUstvaDate = dateParameter(params.minUstvaDate);
+        const maxUstvaDate = dateParameter(params.maxUstvaDate);
 
-      const month = usedDate?.getMonth() ?? new Date().getMonth();
+        if (!minDocumentDate && !minServiceDate && !minUstvaDate) {
+          minDocumentDate = dateParameter(defaultParams.minDocumentDate);
+        }
 
-      return month;
-    }),
-    shareReplay(1),
-  );
+        if (!maxDocumentDate && !maxServiceDate && !maxUstvaDate) {
+          maxDocumentDate = dateParameter(defaultParams.maxDocumentDate);
+        }
+
+        let usedDateMin = minDocumentDate;
+        let usedDateMax = maxDocumentDate;
+
+        if (filterBy === JournalEntryOrderBy.SERVICE_DATE) {
+          usedDateMin = minServiceDate;
+          usedDateMax = maxServiceDate;
+        } else if (filterBy === JournalEntryOrderBy.USTVA_DATE) {
+          usedDateMin = minUstvaDate;
+          usedDateMax = maxUstvaDate;
+        }
+
+        // check if usedDateMin and usedDateMax are exact one month
+        if (usedDateMin && usedDateMax) {
+          const startMonth = startOfMonth(usedDateMin);
+          const endMonth = endOfMonth(usedDateMax);
+
+          if (
+            usedDateMin.getMonth() === usedDateMax.getMonth() &&
+            startOfDay(startMonth).getTime() === startOfDay(usedDateMin).getTime() &&
+            endOfDay(endMonth).getTime() === endOfDay(usedDateMax).getTime()
+          ) {
+            return usedDateMin.getMonth();
+          }
+        }
+
+        // check if usedDateMin and usedDateMax are exact one year
+        if (usedDateMin && usedDateMax) {
+          const startYear = startOfYear(usedDateMin);
+          const endYear = endOfYear(usedDateMax);
+
+          if (
+            usedDateMin.getFullYear() === usedDateMax.getFullYear() &&
+            startOfDay(startYear).getTime() === startOfDay(usedDateMin).getTime() &&
+            endOfDay(endYear).getTime() === endOfDay(usedDateMax).getTime()
+          ) {
+            return -1;
+          }
+        }
+
+        return -2;
+      }),
+      shareReplay(1),
+    );
 
   // prepare all unit items
   units$ = this.refObjectService.refObjects$.pipe(
@@ -521,25 +570,31 @@ export class AccountSheetsComponent {
     };
 
     // we are using 0 as total year
-    const _startOf = month !== 0 ? formater(startOfMonth) : formater(startOfYear);
-    const _endOf = month !== 0 ? formater(endOfMonth) : formater(endOfYear);
+    const _startOf = month > -1 ? formater(startOfMonth) : formater(startOfYear);
+    const _endOf = month > -1 ? formater(endOfMonth) : formater(endOfYear);
+
+    // We are using -1 as totla year, so we need to set the month to 0
+    const cmonth = Math.max(0, month);
 
     if (filterBy === JournalEntryOrderBy.SERVICE_DATE) {
-      params.minServiceDate = _startOf(new Date(year, month, 1));
-      params.maxServiceDate = _endOf(new Date(year, month, 1));
+      params.minServiceDate = _startOf(new Date(year, cmonth, 1));
+      params.maxServiceDate = _endOf(new Date(year, cmonth, 1));
     } else if (filterBy === JournalEntryOrderBy.USTVA_DATE) {
-      params.minUstvaDate = _startOf(new Date(year, month, 1));
-      params.maxUstvaDate = _endOf(new Date(year, month, 1));
+      params.minUstvaDate = _startOf(new Date(year, cmonth, 1));
+      params.maxUstvaDate = _endOf(new Date(year, cmonth, 1));
     } else if (filterBy === JournalEntryOrderBy.INVOICE_DATE) {
-      params.minDocumentDate = _startOf(new Date(year, month, 1));
-      params.maxDocumentDate = _endOf(new Date(year, month, 1));
+      params.minDocumentDate = _startOf(new Date(year, cmonth, 1));
+      params.maxDocumentDate = _endOf(new Date(year, cmonth, 1));
     } else {
       params.filterBy = JournalEntryOrderBy.INVOICE_DATE;
-      params.minDocumentDate = _startOf(new Date(year, month, 1));
-      params.maxDocumentDate = _endOf(new Date(year, month, 1));
+      params.minDocumentDate = _startOf(new Date(year, cmonth, 1));
+      params.maxDocumentDate = _endOf(new Date(year, cmonth, 1));
     }
 
     this.queryParameter.setParams(params);
+
+    // reset user selection
+    this.selection$.next([]);
   }
 
   // updates an query paramter in the url
