@@ -20,8 +20,8 @@ export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'>
   credit: null,
   invoiceName: null,
   //
-  minDocumentDate: formatISO(startOfYear(new Date()), { representation: 'date' }),
-  maxDocumentDate: formatISO(endOfYear(new Date()), { representation: 'date' }),
+  minDocumentDate: formatISO(startOfYear(new Date())),
+  maxDocumentDate: formatISO(endOfYear(new Date())),
   minServiceDate: null,
   maxServiceDate: null,
   minUstvaDate: null,
