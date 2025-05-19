@@ -12,6 +12,8 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
   type = 'date';
   searchable = false;
 
+  locale: string;
+
   maxGranularity: DatePickerGranularity;
   range: boolean;
   minDate: Date;
@@ -25,6 +27,7 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
     submitLabel,
     resetLabel,
     onReset,
+    locale,
   }: Partial<
     Omit<
       {
@@ -38,8 +41,8 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
     this.range = range;
     this.minDate = minDate;
     this.maxDate = maxDate;
+    this.locale = locale ?? 'de-DE';
   }
-  ƒ;
 }
 
 @Component({
@@ -54,7 +57,7 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
           [maxGranularity]="config.maxGranularity"
           [minDate]="config.minDate"
           [maxDate]="config.maxDate"
-          [locale]="'de-DE'"
+          [locale]="config.locale"
           [range]="config.range"
           [value]="data"
           (changed)="onChange($event)"
