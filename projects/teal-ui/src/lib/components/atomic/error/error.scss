@@ -6,10 +6,20 @@ $medium-error-factor: 1;
 $large-error-factor: 1.25;
 
 @mixin error-size($size, $factor) {
-  &.#{$size}, &.#{$size} p {
+
+  &.#{$size},
+  &.#{$size} p {
     padding: calc(2rem * $factor);
     gap: calc(1rem * $factor);
-    font-size: calc(1.75rem * $factor);
+
+    &.message {
+      font-size: calc(1.75rem * $factor);
+    }
+
+    &.description {
+      font-size: calc(1rem * $factor);
+    }
+
   }
 }
 
@@ -50,7 +60,7 @@ $large-error-factor: 1.25;
   @include error-variant('danger', colors.$tomato-700);
   @include error-variant('warning', colors.$banana-600);
 
-  p {
+  p.message {
     padding: 1rem;
     margin: 0;
 
@@ -60,6 +70,20 @@ $large-error-factor: 1.25;
     text-align: center;
 
     color: inherit;
+  }
+
+  p.description {
+    padding: 1rem;
+    margin: 0;
+
+    font-family: variables.$font-family;
+    font-style: normal;
+    font-weight: 500;
+    text-align: center;
+
+    color: inherit;
+
+    max-width: 80%;
   }
 
   image {

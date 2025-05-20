@@ -38,11 +38,13 @@ type Return = unknown;
         <h2 id="modal-title" class="tw-text-base tw-mt-1 !tw-font-medium">{{ (options$ | async)?.title }}</h2>
         <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
       </div>
-      @if ((options$ | async)?.description) {
-        <p class="tw-text-sm tw-font-normal">{{ (options$ | async)?.description }}</p>
-      } @else {
-        <ng-template #modalContent></ng-template>
-      }
+      <div class="tw-max-h-[80%] tw-overflow-y-auto tw-pt-1">
+        @if ((options$ | async)?.description) {
+          <p class="tw-text-sm tw-font-normal">{{ (options$ | async)?.description }}</p>
+        } @else {
+          <ng-template #modalContent></ng-template>
+        }
+      </div>
       <div class="tw-mt-6 tw-flex tw-justify-end tw-gap-2">
         <tealui-button
           color="secondary"

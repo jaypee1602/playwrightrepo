@@ -12,7 +12,7 @@ const meta: Meta<TealUIButtonGroupComponent> = {
   ],
   argTypes: {
     borderColor: {
-      options: ['primary', 'danger', 'warning', 'ghost'],
+      options: ['primary', 'danger', 'warning', 'ghost', 'grey'],
       control: { type: 'select' },
       defaultValue: 'ghost',
       description: 'Color of the button group border',
@@ -23,8 +23,18 @@ const meta: Meta<TealUIButtonGroupComponent> = {
       defaultValue: 'none',
       description: 'Spacing between buttons',
     },
+    padding: {
+      options: ['none', 'small', 'medium', 'large'],
+      control: { type: 'select' },
+      defaultValue: 'none',
+      description: 'Padding around the button group',
+    },
   },
-  args: {},
+  args: {
+    padding: 'none',
+    spacing: 'none',
+    borderColor: 'ghost',
+  },
   render: (args) => ({
     props: args,
     template: `

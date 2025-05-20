@@ -23,7 +23,7 @@ exports[`Form/Input Background smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -71,7 +71,7 @@ exports[`Form/Input Clearable play-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                       class="ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -119,7 +119,7 @@ exports[`Form/Input Currency play-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="ghost primary small tealui-button icon-only"
+                       class="ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -151,7 +151,7 @@ exports[`Form/Input Default smoke-test 1`] = `
 <storybook-root>
   <tealui-input class="tw-relative tw-flex tw-flex-col">
     <div tabindex="0"
-         class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
+         class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-mt-2 tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
     >
       <input role="input"
              tabindex="0"
@@ -171,7 +171,7 @@ exports[`Form/Input Default smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="ghost primary small tealui-button icon-only"
+                       class="ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -247,7 +247,7 @@ exports[`Form/Input Disabled play-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -295,7 +295,7 @@ exports[`Form/Input Ghost smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -343,7 +343,7 @@ exports[`Form/Input Hint smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -414,7 +414,7 @@ exports[`Form/Input IBAN play-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="ghost primary small tealui-button icon-only"
+                       class="ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -443,7 +443,7 @@ exports[`Form/Input Label smoke-test 1`] = `
 <storybook-root>
   <tealui-input class="tw-relative tw-flex tw-flex-col">
     <div tabindex="0"
-         class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
+         class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-mt-2 tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
     >
       <input role="input"
              tabindex="0"
@@ -462,7 +462,7 @@ exports[`Form/Input Label smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -527,7 +527,7 @@ exports[`Form/Input LeadingIcon smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -578,7 +578,7 @@ exports[`Form/Input LeadingText smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -626,7 +626,7 @@ exports[`Form/Input LocaleNumber smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -675,7 +675,7 @@ exports[`Form/Input Placeholder smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -733,7 +733,7 @@ exports[`Form/Input ReactiveForms smoke-test 1`] = `
                              disabled="true"
                              aria-disabled="true"
                              role="button"
-                             class="ghost primary small tealui-button icon-only"
+                             class="ghost horizontal primary small tealui-button"
               >
                 <ng-icon role="img"
                          class="icon leading-icon"
@@ -793,7 +793,7 @@ exports[`Form/Input ReactiveForms smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="medium primary tealui-button"
+                       class="horizontal medium primary tealui-button"
         >
           <div class="content">
             Set Greeting
@@ -826,7 +826,7 @@ exports[`Form/Input ReactiveForms smoke-test 1`] = `
                              disabled="true"
                              aria-disabled="true"
                              role="button"
-                             class="ghost primary small tealui-button icon-only"
+                             class="ghost horizontal primary small tealui-button"
               >
                 <ng-icon role="img"
                          class="icon leading-icon"
@@ -867,7 +867,7 @@ exports[`Form/Input ReactiveForms smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="medium primary tealui-button"
+                       class="horizontal medium primary tealui-button"
         >
           <div class="content">
             Set Value
@@ -902,7 +902,7 @@ exports[`Form/Input TrailingIcon smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -964,7 +964,7 @@ exports[`Form/Input TrailingText smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                       class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"

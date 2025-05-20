@@ -5,6 +5,7 @@ import {
   ElementRef,
   HostBinding,
   input,
+  OnChanges,
   output,
   signal,
   ViewChild,
@@ -54,11 +55,16 @@ const button = cva(['tealui-button'], {
       true: ['icon-only'],
       false: null,
     },
+    orientation: {
+      horizontal: ['horizontal'],
+      vertical: ['vertical'],
+    },
   },
   defaultVariants: {
     color: 'primary',
     size: 'medium',
     disabled: false,
+    orientation: 'horizontal',
   },
 });
 
@@ -79,7 +85,7 @@ export type ButtonProps = VariantProps<typeof button>;
   imports: [CommonModule, NgIcon],
   viewProviders: [provideIcons()],
 })
-export class TealUIButtonComponent implements AfterViewInit {
+export class TealUIButtonComponent implements AfterViewInit, OnChanges {
   @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
 
   /**
@@ -87,6 +93,12 @@ export class TealUIButtonComponent implements AfterViewInit {
    * @optional
    */
   ghost = input<boolean>(false);
+
+  /**
+   * The orientation of the button.
+   * @optional
+   */
+  orientation = input<'horizontal' | 'vertical'>('horizontal');
 
   /**
    * The role of the button.
@@ -174,13 +186,18 @@ export class TealUIButtonComponent implements AfterViewInit {
   class = input<string>();
 
   private iconOnly = signal<boolean>(false);
+
   private checkIconOnly() {
-    const hasText = (this.content?.nativeElement?.innerText ?? '').trim() === '';
-    const hasChildren = (this.content?.nativeElement?.childElementCount ?? 0) > 0;
-    this.iconOnly.set(hasText || hasChildren);
+    const textEmpty = (this.content?.nativeElement?.innerText ?? '').trim() === '';
+    const childrenEmpty = (this.content?.nativeElement?.childElementCount ?? 0) > 0;
+    this.iconOnly.set(textEmpty && childrenEmpty);
   }
 
   ngAfterViewInit(): void {
+    this.checkIconOnly();
+  }
+
+  ngOnChanges(): void {
     this.checkIconOnly();
   }
 
@@ -200,6 +217,7 @@ export class TealUIButtonComponent implements AfterViewInit {
         active: this.active(),
         selected: this.selected(),
         iconOnly: this.iconOnly(),
+        orientation: this.orientation(),
       }),
     ].join(' ');
   }

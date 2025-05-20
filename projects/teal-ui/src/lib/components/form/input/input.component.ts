@@ -92,7 +92,7 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
       @if (trailingIcon()) {
         <ng-icon class="tw-mr-2 tw-pr-1 tw-select-none" [name]="trailingIcon()" />
       }
-      @if (label() && !ghost()) {
+      @if (hasLabel()) {
         <label [class]="labelClasses()">{{ label() }}{{ required() ? ' *' : '' }}</label>
       }
     </div>
@@ -284,6 +284,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       error: this.hasError() ?? false,
       ghost: this.ghost() ?? false,
       disabled: this.attrDisabled() ?? false,
+      label: this.hasLabel() ?? false,
     }),
   );
 
@@ -315,6 +316,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   attrAriaDisabled = computed(() => (this.disabled() || this._disabled ? true : null));
   attrAriaInvalid = computed(() => (this.hasError() ? true : null));
   attrAriaErrorMessage = computed(() => (this.hasError() ? this.errorMessage() : null));
+
+  // Label
+  hasLabel = computed(() => {
+    return this.label() && !this.ghost();
+  });
 
   // Clearable
   checkClearable() {

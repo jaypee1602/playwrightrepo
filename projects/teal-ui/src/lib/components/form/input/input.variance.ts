@@ -31,6 +31,11 @@ export const hostVariance = cva(
         grey: ['tw-bg-teal-grey-100'],
         blue: ['tw-bg-blueberry-100'],
       },
+      label: {
+        null: [],
+        false: [],
+        true: ['tw-mt-2'],
+      },
     },
     compoundVariants: [
       {

@@ -35,7 +35,7 @@ exports[`Composite/Limit Select Limit smoke-test 1`] = `
                              disabled="true"
                              aria-disabled="true"
                              role="button"
-                             class="!pointer-events-none !tw-cursor-default !tw-hidden !tw-opacity-0 ghost primary small tealui-button icon-only"
+                             class="!pointer-events-none !tw-cursor-default !tw-hidden !tw-opacity-0 ghost horizontal primary small tealui-button"
               >
                 <ng-icon role="img"
                          class="icon leading-icon"

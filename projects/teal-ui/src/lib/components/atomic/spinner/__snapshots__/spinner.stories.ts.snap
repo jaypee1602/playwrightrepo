@@ -1,20 +1,381 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Atomic/Spinner Animated smoke-test 1`] = `
+exports[`Atomic/Spinner Progress smoke-test 1`] = `
 <storybook-root>
-  <tealui-spinner class="spinner tealui-spinner">
-    <div>
-      <svg width="24"
+  <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-8">
+    <tealui-spinner progress="0"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit tw-animate-spin"
+           width="24"
            height="24"
            viewbox="0 0 24 24"
-           xmlns="http://www.w3.org/2000/svg"
+           data-failed="false"
+           data-complete="false"
       >
-        <path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"
-              class="spinner_aj0A"
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="5"
+                cx="12"
+                cy="12"
+                r="12"
         >
-        </path>
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="5"
+                stroke-dasharray="75.39822368615503"
+                stroke-dashoffset="25.63539605329271"
+                cx="12"
+                cy="12"
+                r="12"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.6; transform: translate(0px, 0px);"
+        >
+        </g>
       </svg>
-    </div>
+    </tealui-spinner>
+    <tealui-spinner progress="0.5"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="24"
+           height="24"
+           viewbox="0 0 24 24"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="5"
+                cx="12"
+                cy="12"
+                r="12"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="5"
+                stroke-dasharray="75.39822368615503"
+                stroke-dashoffset="37.69911184307752"
+                cx="12"
+                cy="12"
+                r="12"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.6; transform: translate(0px, 0px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+    <tealui-spinner progress="1.0"
+                    class="tealui-spinner tw-text-kiwi-700"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="24"
+           height="24"
+           viewbox="0 0 24 24"
+           data-failed="false"
+           data-complete="true"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="5"
+                cx="12"
+                cy="12"
+                r="12"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="5"
+                stroke-dasharray="75.39822368615503"
+                stroke-dashoffset="0"
+                cx="12"
+                cy="12"
+                r="12"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.6; transform: translate(0px, 0px);"
+        >
+          <path stroke-linecap="round"
+                d="M20.664 5.253a1 1 0 0 1 .083 1.411l-10.666 12a1 1 0 0 1-1.495 0l-5.333-6a1 1 0 0 1 1.494-1.328l4.586 5.159 9.92-11.16a1 1 0 0 1 1.411-.082z"
+                class="tw-text-inherit tw-fill-current"
+                stroke-width="5"
+          >
+          </path>
+        </g>
+      </svg>
+    </tealui-spinner>
+    <tealui-spinner progress="1.0"
+                    failed="true"
+                    class="!tw-text-tomato-700 tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="24"
+           height="24"
+           viewbox="0 0 24 24"
+           data-failed="true"
+           data-complete="true"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="5"
+                cx="12"
+                cy="12"
+                r="12"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="5"
+                stroke-dasharray="75.39822368615503"
+                stroke-dashoffset="0"
+                cx="12"
+                cy="12"
+                r="12"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.6; transform: translate(0px, 0px);"
+        >
+          <path stroke-linecap="round"
+                d="M12 14a1 1 0 0 1-1-1V7a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1zm-1.5 2.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0z"
+                class="tw-text-inherit tw-fill-current"
+                stroke-width="5"
+          >
+          </path>
+        </g>
+      </svg>
+    </tealui-spinner>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/Spinner Sizes smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-8">
+    <tealui-spinner size="4"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="16"
+           height="16"
+           viewbox="0 0 16 16"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="2"
+                cx="8"
+                cy="8"
+                r="8"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="2"
+                stroke-dasharray="50.26548245743669"
+                stroke-dashoffset="17.09026403552847"
+                cx="8"
+                cy="8"
+                r="8"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.4; transform: translate(-4px, -3px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+    <tealui-spinner size="5"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="20"
+           height="20"
+           viewbox="0 0 20 20"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="3"
+                cx="10"
+                cy="10"
+                r="10"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="3"
+                stroke-dasharray="62.83185307179586"
+                stroke-dashoffset="21.362830044410593"
+                cx="10"
+                cy="10"
+                r="10"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.5; transform: translate(-2px, -1px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+    <tealui-spinner size="6"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="24"
+           height="24"
+           viewbox="0 0 24 24"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="5"
+                cx="12"
+                cy="12"
+                r="12"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="5"
+                stroke-dasharray="75.39822368615503"
+                stroke-dashoffset="25.63539605329271"
+                cx="12"
+                cy="12"
+                r="12"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.6; transform: translate(0px, 0px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+    <tealui-spinner size="7"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="32"
+           height="32"
+           viewbox="0 0 32 32"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="7"
+                cx="16"
+                cy="16"
+                r="16"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="7"
+                stroke-dasharray="100.53096491487338"
+                stroke-dashoffset="34.18052807105694"
+                cx="16"
+                cy="16"
+                r="16"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.7; transform: translate(4px, 4px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+    <tealui-spinner size="16"
+                    class="tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit"
+           width="64"
+           height="64"
+           viewbox="0 0 64 64"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="10"
+                cx="32"
+                cy="32"
+                r="32"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="10"
+                stroke-dasharray="201.06192982974676"
+                stroke-dashoffset="68.36105614211388"
+                cx="32"
+                cy="32"
+                r="32"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 2; transform: translate(20px, 20px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/Spinner Spinner smoke-test 1`] = `
+<storybook-root>
+  <tealui-spinner class="tealui-spinner tw-text-teal-900">
+    <svg fill="none"
+         class="tw-block tw-rounded-full tw-text-inherit"
+         width="24"
+         height="24"
+         viewbox="0 0 24 24"
+         data-failed="false"
+         data-complete="false"
+    >
+      <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+              stroke-width="5"
+              cx="12"
+              cy="12"
+              r="12"
+      >
+      </circle>
+      <circle stroke-linecap="round"
+              class="tw-text-inherit tw-stroke-current tw-transition-all"
+              stroke-width="5"
+              stroke-dasharray="75.39822368615503"
+              stroke-dashoffset="25.63539605329271"
+              cx="12"
+              cy="12"
+              r="12"
+              style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+      >
+      </circle>
+      <g class="tw-origin-center"
+         style="scale: 0.6; transform: translate(0px, 0px);"
+      >
+      </g>
+    </svg>
   </tealui-spinner>
 </storybook-root>
 `;

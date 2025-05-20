@@ -18,6 +18,8 @@
   display: flex;
   flex-direction: row;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: stretch;
 
   background: transparent;
 
@@ -26,11 +28,23 @@
   @include border-variant('primary', colors.$teal-850);
   @include border-variant('danger', colors.$tomato-700);
   @include border-variant('warning', colors.$banana-600);
+  @include border-variant('grey', colors.$teal-grey-500);
   @include border-variant('ghost', transparent);
 
   @include spacing('space-0');
   @include spacing('space-1', 0.25rem);
   @include spacing('space-2', 0.5rem);
   @include spacing('space-3', 1rem);
+
+  ::ng-deep .tealui-button {
+    flex: 1;
+    max-width: 100%;
+    .content {
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+  }
+
+  max-width: 100%;
 
 }

@@ -157,6 +157,23 @@ export const Icon: Story = {
   }),
 };
 
+export const Vertical: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    icon: 'matPlus',
+    orientation: 'vertical',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-button ${argsToTemplate(args)}>
+        Test
+      </tealui-button>
+    `,
+  }),
+};
+
 export const Disabled: Story = {
   args: {
     color: 'primary',

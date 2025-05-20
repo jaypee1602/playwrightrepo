@@ -2,7 +2,7 @@
 
 exports[`Form/Date Input Background smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -23,7 +23,7 @@ exports[`Form/Date Input Background smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -51,13 +51,13 @@ exports[`Form/Date Input Background smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Clearable play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -78,7 +78,7 @@ exports[`Form/Date Input Clearable play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -106,13 +106,13 @@ exports[`Form/Date Input Clearable play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Day play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -133,7 +133,7 @@ exports[`Form/Date Input Day play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -161,13 +161,13 @@ exports[`Form/Date Input Day play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input DayRange play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -188,7 +188,7 @@ exports[`Form/Date Input DayRange play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -216,13 +216,13 @@ exports[`Form/Date Input DayRange play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Disabled smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -245,7 +245,7 @@ exports[`Form/Date Input Disabled smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -273,13 +273,13 @@ exports[`Form/Date Input Disabled smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Ghost smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -300,7 +300,7 @@ exports[`Form/Date Input Ghost smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -328,13 +328,13 @@ exports[`Form/Date Input Ghost smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Hint smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -355,7 +355,7 @@ exports[`Form/Date Input Hint smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -406,13 +406,13 @@ exports[`Form/Date Input Hint smoke-test 1`] = `
         This is a hint
       </span>
     </div>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Label smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -433,7 +433,7 @@ exports[`Form/Date Input Label smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -464,13 +464,13 @@ exports[`Form/Date Input Label smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input LeadingIcon smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -505,7 +505,7 @@ exports[`Form/Date Input LeadingIcon smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -533,13 +533,13 @@ exports[`Form/Date Input LeadingIcon smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input LeadingText smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -563,7 +563,7 @@ exports[`Form/Date Input LeadingText smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -591,13 +591,13 @@ exports[`Form/Date Input LeadingText smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Locale smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -618,7 +618,7 @@ exports[`Form/Date Input Locale smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -646,13 +646,13 @@ exports[`Form/Date Input Locale smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Month play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -673,7 +673,7 @@ exports[`Form/Date Input Month play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -701,13 +701,13 @@ exports[`Form/Date Input Month play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input MonthRange play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -728,7 +728,7 @@ exports[`Form/Date Input MonthRange play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -756,13 +756,13 @@ exports[`Form/Date Input MonthRange play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Placeholder smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -784,7 +784,7 @@ exports[`Form/Date Input Placeholder smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -812,7 +812,7 @@ exports[`Form/Date Input Placeholder smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
@@ -826,80 +826,7 @@ exports[`Form/Date Input ReactiveForms smoke-test 1`] = `
         <tealui-input type="text"
                       formcontrolname="greeting"
                       hint="Greeting"
-                      class="tw-relative tw-flex tw-flex-col ng-untouched ng-pristine ng-valid"
         >
-          <tealui-popover width="md"
-                          height="md"
-                          class="tw-bg-inherit"
-          >
-            <div tabindex="0"
-                 class="popover-trigger tw-bg-inherit"
-            >
-              <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
-                <input role="input"
-                       tabindex="0"
-                       type="text"
-                       class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
-                       formcontrolname="greeting"
-                >
-                <div class="tw-inline">
-                  <tealui-button name="clear"
-                                 tabindex="0"
-                                 size="small"
-                                 icon="monoClose"
-                                 ghost="true"
-                                 aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                                 class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
-                                 active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                                 type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                                 disabled="true"
-                                 aria-disabled="true"
-                                 role="button"
-                  >
-                    <ng-icon role="img"
-                             class="icon leading-icon"
-                             aria-hidden="true"
-                    >
-                      <svg viewbox="0 0 24 24"
-                           fill="none"
-                           xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M5.293 5.293a1 1 0 0 1 1.414 0L12 10.586l5.293-5.293a1 1 0 1 1 1.414 1.414L13.414 12l5.293 5.293a1 1 0 0 1-1.414 1.414L12 13.414l-5.293 5.293a1 1 0 0 1-1.414-1.414L10.586 12 5.293 6.707a1 1 0 0 1 0-1.414z"
-                              fill="currentColor"
-                        >
-                        </path>
-                      </svg>
-                    </ng-icon>
-                    <div class="content">
-                    </div>
-                  </tealui-button>
-                </div>
-              </div>
-            </div>
-          </tealui-popover>
-          <div class="tw-flex tw-flex-row tw-gap-1 tw-items-center tw-justify-start tw-min-h-4 tw-pt-0.5 tw-px-2 tw-select-none tw-text-teal-grey-900 tw-text-xs">
-            <ng-icon role="img"
-                     name="monoCircleInformation"
-                     aria-hidden="true"
-            >
-              <svg viewbox="0 0 24 24"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z"
-                      fill="currentColor"
-                >
-                </path>
-                <path d="M12 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm1.5-2.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"
-                      fill="currentColor"
-                >
-                </path>
-              </svg>
-            </ng-icon>
-            <span>
-              Greeting
-            </span>
-          </div>
         </tealui-input>
         <span>
           Value: Hey
@@ -916,7 +843,7 @@ exports[`Form/Date Input ReactiveForms smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="medium primary tealui-button"
+                       class="horizontal medium primary tealui-button"
         >
           <div class="content">
             Set Greeting
@@ -926,61 +853,7 @@ exports[`Form/Date Input ReactiveForms smoke-test 1`] = `
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-2">
         <tealui-input type="number"
                       formcontrolname="num"
-                      class="tw-relative tw-flex tw-flex-col ng-untouched ng-pristine ng-valid"
         >
-          <tealui-popover width="md"
-                          height="md"
-                          class="tw-bg-inherit"
-          >
-            <div tabindex="0"
-                 class="popover-trigger tw-bg-inherit"
-            >
-              <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
-                <input role="input"
-                       tabindex="0"
-                       type="text"
-                       class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
-                       formcontrolname="num"
-                >
-                <div class="tw-inline">
-                  <tealui-button name="clear"
-                                 tabindex="0"
-                                 size="small"
-                                 icon="monoClose"
-                                 ghost="true"
-                                 aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                                 class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
-                                 active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                                 type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                                 disabled="true"
-                                 aria-disabled="true"
-                                 role="button"
-                  >
-                    <ng-icon role="img"
-                             class="icon leading-icon"
-                             aria-hidden="true"
-                    >
-                      <svg viewbox="0 0 24 24"
-                           fill="none"
-                           xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M5.293 5.293a1 1 0 0 1 1.414 0L12 10.586l5.293-5.293a1 1 0 1 1 1.414 1.414L13.414 12l5.293 5.293a1 1 0 0 1-1.414 1.414L12 13.414l-5.293 5.293a1 1 0 0 1-1.414-1.414L10.586 12 5.293 6.707a1 1 0 0 1 0-1.414z"
-                              fill="currentColor"
-                        >
-                        </path>
-                      </svg>
-                    </ng-icon>
-                    <div class="content">
-                    </div>
-                  </tealui-button>
-                </div>
-              </div>
-            </div>
-          </tealui-popover>
-          <div class="tw-flex tw-flex-row tw-gap-1 tw-items-center tw-justify-start tw-min-h-4 tw-pt-0.5 tw-px-2 tw-select-none tw-text-teal-grey-900 tw-text-xs">
-            <span>
-            </span>
-          </div>
         </tealui-input>
         <span>
           Value: 1251
@@ -997,7 +870,7 @@ exports[`Form/Date Input ReactiveForms smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="medium primary tealui-button"
+                       class="horizontal medium primary tealui-button"
         >
           <div class="content">
             Set Value
@@ -1011,7 +884,7 @@ exports[`Form/Date Input ReactiveForms smoke-test 1`] = `
 
 exports[`Form/Date Input TrailingIcon smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -1032,7 +905,7 @@ exports[`Form/Date Input TrailingIcon smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -1074,13 +947,13 @@ exports[`Form/Date Input TrailingIcon smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input TrailingText smoke-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -1101,7 +974,7 @@ exports[`Form/Date Input TrailingText smoke-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="tw-z-40 tw-relative !pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -1132,13 +1005,13 @@ exports[`Form/Date Input TrailingText smoke-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input Year play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -1159,7 +1032,7 @@ exports[`Form/Date Input Year play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -1187,13 +1060,13 @@ exports[`Form/Date Input Year play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;
 
 exports[`Form/Date Input YearRange play-test 1`] = `
 <storybook-root>
-  <tealui-input class="tw-relative tw-flex tw-flex-col">
+  <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
                     class="tw-bg-inherit"
@@ -1214,7 +1087,7 @@ exports[`Form/Date Input YearRange play-test 1`] = `
                            icon="monoClose"
                            ghost="true"
                            aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
-                           class="tw-z-40 tw-relative ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="tw-z-40 tw-relative ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
                            active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                            disabled="true"
@@ -1242,6 +1115,6 @@ exports[`Form/Date Input YearRange play-test 1`] = `
         </div>
       </div>
     </tealui-popover>
-  </tealui-input>
+  </tealui-date-input>
 </storybook-root>
 `;

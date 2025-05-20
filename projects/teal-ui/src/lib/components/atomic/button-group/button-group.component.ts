@@ -9,12 +9,19 @@ const buttonGroup = cva(['tealui-button-group'], {
       danger: ['button-group-border-danger'],
       warning: ['button-group-border-warning'],
       ghost: ['button-group-border-ghost'],
+      grey: ['button-group-border-grey'],
     },
     spacing: {
       none: ['space-0'],
       small: ['space-1'],
       medium: ['space-2'],
       large: ['space-3'],
+    },
+    padding: {
+      none: [],
+      small: ['tw-p-1'],
+      medium: ['tw-p-2'],
+      large: ['tw-p-4'],
     },
   },
   defaultVariants: {
@@ -50,12 +57,21 @@ export class TealUIButtonGroupComponent {
   spacing: ButtonGroupProps['spacing'] = 'none';
 
   /**
+   * The padding to the buttons.
+   * @required
+   * @default "padding"
+   */
+  @Input()
+  padding: ButtonGroupProps['padding'] = 'none';
+
+  /**
    * Gets the classes for the button.
    */
   @HostBinding('class') get classes(): string {
     return buttonGroup({
       borderColor: this.borderColor,
       spacing: this.spacing,
+      padding: this.padding,
     });
   }
 }

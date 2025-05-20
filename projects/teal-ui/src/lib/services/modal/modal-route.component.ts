@@ -46,7 +46,8 @@ export class ModalRouteComponent<ContentComponent extends TealUIModalContentComp
     this.hasOpened = true;
 
     this.modalService.open(component, modalData).finally(() => {
-      this.router.navigate(['../'], { relativeTo: this.route });
+      const queryParams = this.route.snapshot.queryParams;
+      this.router.navigate(['../'], { relativeTo: this.route, queryParams });
     });
   }
 

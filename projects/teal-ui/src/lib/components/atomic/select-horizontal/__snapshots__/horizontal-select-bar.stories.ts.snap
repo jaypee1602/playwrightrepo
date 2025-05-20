@@ -15,7 +15,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           All
@@ -29,7 +29,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           January
@@ -43,7 +43,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           February
@@ -57,7 +57,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="active ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="active ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           March
@@ -71,7 +71,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           April
@@ -85,7 +85,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="disabled ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           May
@@ -99,7 +99,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="disabled ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           June
@@ -113,7 +113,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           July
@@ -127,7 +127,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           August
@@ -141,7 +141,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           September
@@ -155,7 +155,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           October
@@ -169,7 +169,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           November
@@ -183,7 +183,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button tealui-horizontal-select-bar-item"
       >
         <div class="content">
           December

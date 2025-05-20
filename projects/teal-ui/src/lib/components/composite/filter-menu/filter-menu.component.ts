@@ -36,8 +36,8 @@ export interface FilterPopoverData<
         size="small"
         [active]="active()"
         [color]="color"
-        ghost="true"
-        icon="monoFilterAlt"
+        [ghost]="ghost()"
+        [icon]="icon()"
       />
     </tealui-popover>
   `,
@@ -46,6 +46,9 @@ export class TealUIFilterMenuComponent<
   C extends FilterMenuConfig,
   T = string | string[] | number[] | boolean[] | Date[] | string[],
 > {
+  icon = input<string>('monoFilterAlt');
+  ghost = input<boolean>(true);
+
   filter = input<C>();
   value = input<T | undefined>();
 
