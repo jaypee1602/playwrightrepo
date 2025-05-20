@@ -8,7 +8,7 @@ import {
   TotalsDescriptor,
 } from '@app/shared/models';
 import { BpaMonths } from '@app/shared/models/bpa.model';
-import { BuhaAccountTypes, SusaModel } from '@app/shared/models/buha.model';
+import { BalanceSheet, BuhaAccountTypes, SusaModel } from '@app/shared/models/buha.model';
 import { BpaGraphqlService } from '@app/shared/services/graphql/bpa.graphql.service';
 import { UtilsService } from '@app/shared/services/local';
 import {
@@ -37,11 +37,11 @@ import { BuhaReviewService } from '@app/features/accounting/buha-review/buha-rev
 export class BuhaReviewComponent implements OnInit {
   displayedAccountCategoriesGuv: TotalsDescriptor[];
 
-  displayedAccountCategoriesBalance: TotalsDescriptor[];
+  displayedAccountCategoriesBalance: BalanceSheet[];
 
   accountCategoriesGuv: Dictionary<TotalsDescriptor[]> = {};
 
-  accountCategoriesBalance: Dictionary<TotalsDescriptor[]> = {};
+  accountCategoriesBalance: Dictionary<any[]> = {};
 
   accountTotals: Dictionary<AccountTotalsDescriptor[]> = {};
 
@@ -171,6 +171,8 @@ export class BuhaReviewComponent implements OnInit {
       this.fetchPartnerAccounting(false);
     } else if (this.activeRouteParam === routesList.creditors) {
       this.fetchPartnerAccounting(true);
+    } else if (this.activeRouteParam === routesList.balanceSheet) {
+      this.fetchBalanceSheet();
     } else {
       this.fetchTotalsForDateList();
     }
@@ -189,6 +191,16 @@ export class BuhaReviewComponent implements OnInit {
         },
       });
   }
+  private fetchBalanceSheet() {
+    this.buhaReviewService
+      .getBalanceSheet(this.selectedRefObjectId, this.activeYear)
+      .pipe(untilDestroyed(this))
+      .subscribe((data) => {
+        this.utilsService.sortCategoryAccounts(data?.categories);
+        this.accountCategoriesBalance[this.selectedRefObjectId] = data?.categories;
+      });
+  }
+
   private fetchSusaData(): void {
     this.buhaReviewService
       .getSusa(this.selectedRefObjectId, this.activeYear)
@@ -226,6 +238,7 @@ export class BuhaReviewComponent implements OnInit {
 
     if (this.activeRouteParam === routesList.guv || this.activeRouteParam === routesList.balanceSheet) {
       this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
+      this.fetchBalanceSheet();
     } else {
       this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
     }
@@ -254,6 +267,7 @@ export class BuhaReviewComponent implements OnInit {
     this.accountCategoriesBalance[refObjectId] = accountCategories[refObjectId].filter(
       (account) => account.categoryName.toLowerCase() !== BuhaAccountTypes.GUV.toLowerCase(),
     );
+    console.warn('balance sheet', accountCategories[refObjectId]);
   }
 
   private calculateDatesRange() {
@@ -292,13 +306,16 @@ export class BuhaReviewComponent implements OnInit {
     if (!this.subscribedToRefObject.includes(refObjectId)) {
       this.subscribedToRefObject.push(refObjectId);
 
+      this.fetchBalanceSheet();
+
       this.store
         .select(getBalanceSheetTotalsByRefObjectId(refObjectId))
         .pipe(untilDestroyed(this))
         .pipe(filter((x) => !!x))
         .subscribe((data) => {
-          this.utilsService.sortCategoryAccounts(data);
-          this.setAccountCategoriesValues(data, refObjectId);
+          // console.warn('data', data);
+          // this.utilsService.sortCategoryAccounts(data);
+          // this.setAccountCategoriesValues(data, refObjectId);
         });
 
       this.store

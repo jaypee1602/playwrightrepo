@@ -17,7 +17,7 @@
                   </mat-icon>
                 </button>
                 <div class="node-value" #nodeValue>
-                  <span class="node-name">{{ node.categoryName }}</span>
+                  <span class="node-name">{{ node.displayName }}</span>
                 </div>
               </div>
               <div [class.tree-invisible]="!treeControl.isExpanded(node)" role="group">
@@ -33,7 +33,7 @@
               <div class="value-container">
                 <!-- No button for leaf nodes -->
                 <div class="node-value" #nodeValue>
-                  <span class="node-name">{{ node.categoryName }}</span>
+                  <span class="node-name">{{ node.displayName }}</span>
                 </div>
               </div>
             </li>

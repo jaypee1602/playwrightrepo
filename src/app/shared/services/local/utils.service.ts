@@ -443,7 +443,7 @@ export class UtilsService {
 
   sortCategoryAccounts(arr): unknown[] {
     return [...arr]
-      .sort((a, b) => a.position - b.position)
+      .sort((a, b) => a.category.position - b.category.position)
       .map((item) => {
         if (item?.children?.length) {
           this.sortCategoryAccounts(item.children);

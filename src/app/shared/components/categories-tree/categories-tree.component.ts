@@ -2,9 +2,10 @@ import { TotalsDescriptor } from '@app/shared/models';
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { MatTreeNestedDataSource } from '@angular/material/tree';
 import { NestedTreeControl } from '@angular/cdk/tree';
+import { BalanceSheet } from '@app/shared/models/buha.model';
 
 let counter = 0;
-declare interface TotalsDescriptorAugmented extends TotalsDescriptor {
+declare interface TotalsDescriptorAugmented extends BalanceSheet {
   displayed?: boolean;
   value: number;
   children?: TotalsDescriptorAugmented[];
@@ -18,7 +19,7 @@ declare interface TotalsDescriptorAugmented extends TotalsDescriptor {
 export class CategoriesTreeComponent implements OnInit {
   flatList: TotalsDescriptorAugmented[] = [];
 
-  displayedList: TotalsDescriptor[] = [];
+  displayedList: BalanceSheet[] = [];
 
   treeControl = new NestedTreeControl<TotalsDescriptorAugmented>((node) => node.children);
 
@@ -35,17 +36,17 @@ export class CategoriesTreeComponent implements OnInit {
   @Input() expansionDepth = Number.MAX_SAFE_INTEGER;
 
   @Input()
-  set accountCategories(totals: TotalsDescriptor[]) {
+  set accountCategories(totals: BalanceSheet[]) {
     if (totals?.length) {
       this.initializeData(totals);
     }
   }
 
-  get accountCategories(): TotalsDescriptor[] {
+  get accountCategories(): BalanceSheet[] {
     return this.localAccountCategories;
   }
 
-  @Output() displayedCategoriesListChange = new EventEmitter<TotalsDescriptor[]>();
+  @Output() displayedCategoriesListChange = new EventEmitter<BalanceSheet[]>();
 
   ngOnInit() {
     if (this.localAccountCategories.length === 0 && this.accountCategories) {
@@ -75,10 +76,12 @@ export class CategoriesTreeComponent implements OnInit {
     this.updateDisplayedList();
   }
 
-  private initializeData(totals: TotalsDescriptor[]) {
+  private initializeData(totals: BalanceSheet[]) {
     counter = 0;
     this.localAccountCategories = this.augmentTotalDescriptors(totals);
     this.flatList = this.flattenTotalDescriptors(this.localAccountCategories);
+    console.warn('localAccountCategories', this.localAccountCategories);
+    console.warn('flatList', this.flatList);
     this.markTopNodesAsDisplayed(true);
     this.updateDisplayedList();
     this.dataSource.data = this.localAccountCategories;
@@ -122,17 +125,18 @@ export class CategoriesTreeComponent implements OnInit {
   }
 
   private filterExpanded() {
-    this.displayedList = this.flatList.filter((item) => item.displayed) as TotalsDescriptor[];
+    this.displayedList = this.flatList.filter((item) => item.displayed) as BalanceSheet[];
   }
 
-  private augmentTotalDescriptors(totals: TotalsDescriptor[]): TotalsDescriptorAugmented[] {
+  private augmentTotalDescriptors(totals: any[]): TotalsDescriptorAugmented[] {
     return totals.map((total) => {
       counter += 1;
       const currentCount = counter;
       return {
         ...total,
         value: currentCount,
-        displayName: total.categoryName + currentCount,
+        category: total.category,
+        displayName: total.category.name,
         children: total?.children?.length ? this.augmentTotalDescriptors(total.children) : null,
       };
     });
