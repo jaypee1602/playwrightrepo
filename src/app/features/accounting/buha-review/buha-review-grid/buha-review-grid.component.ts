@@ -72,7 +72,6 @@ export class BuhaReviewGridComponent {
   }
 
   @Input() set datesList(list: { startDate: string; monthKey: string; endDate: string }[]) {
-    console.warn('list', list);
     if (list) {
       const mappedList = list.map(
         (item) =>
@@ -134,7 +133,7 @@ export class BuhaReviewGridComponent {
     console.warn('processTotals', totals);
     if (totals && this._datesList) {
       this._datesList.forEach((date, i) => {
-        totals.forEach((total) => {
+        totals.forEach((total, index) => {
           let item = this.valuesList.find((element) => element.name === total.displayName);
           if (!item) {
             item = {
@@ -144,6 +143,8 @@ export class BuhaReviewGridComponent {
               yearEndBalance: total.months[total.months.length - 1].balance,
             };
             this.valuesList.push(item);
+          } else {
+            this.valuesList[index] = item;
           }
 
           item[date.monthKey] = total.months[i + 1]?.balance;

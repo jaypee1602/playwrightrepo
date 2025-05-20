@@ -78,7 +78,7 @@
             <do-categories-tree
               class="categories-tree"
               (displayedCategoriesListChange)="displayedAccountCategoriesGuv = $event"
-              [accountCategories]="accountCategoriesGuv[selectedRefObjectId]"
+              [accountCategories]="accountCategoriesGuv"
             >
             </do-categories-tree>
             <do-buha-review-grid
@@ -97,7 +97,7 @@
             <do-categories-tree
               class="categories-tree"
               (displayedCategoriesListChange)="displayedAccountCategoriesBalance = $event"
-              [accountCategories]="accountCategoriesBalance[selectedRefObjectId]"
+              [accountCategories]="accountCategoriesBalance"
             >
             </do-categories-tree>
             <do-buha-review-grid
