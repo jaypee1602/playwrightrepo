@@ -129,3 +129,15 @@ export const BALANCE_SHEET = gql`
   }
   ${CATEGORY_LEVEL_1}
 `;
+
+// Final query
+export const PROFIT_AND_LOSS = gql`
+  query profitAndLosses($unitId: ID!, $year: Int!) {
+    profitAndLosses(unitId: $unitId, year: $year) {
+      categories {
+        ...CategoryLevel1
+      }
+    }
+  }
+  ${CATEGORY_LEVEL_1}
+`;

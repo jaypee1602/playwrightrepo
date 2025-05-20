@@ -2,7 +2,7 @@ import { TotalsDescriptor } from '@app/shared/models';
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { MatTreeNestedDataSource } from '@angular/material/tree';
 import { NestedTreeControl } from '@angular/cdk/tree';
-import { BalanceSheet } from '@app/shared/models/buha.model';
+import { BalanceSheet, BalanceSheetCategory } from '@app/shared/models/buha.model';
 
 let counter = 0;
 declare interface TotalsDescriptorAugmented extends BalanceSheet {
@@ -25,7 +25,7 @@ export class CategoriesTreeComponent implements OnInit {
 
   dataSource = new MatTreeNestedDataSource<TotalsDescriptorAugmented>();
 
-  private localAccountCategories: TotalsDescriptorAugmented[] = [];
+  private localAccountCategories: any[] = [];
 
   @Input() openOnInit = false;
 
@@ -36,13 +36,13 @@ export class CategoriesTreeComponent implements OnInit {
   @Input() expansionDepth = Number.MAX_SAFE_INTEGER;
 
   @Input()
-  set accountCategories(totals: BalanceSheet[]) {
+  set accountCategories(totals: BalanceSheetCategory[]) {
     if (totals?.length) {
       this.initializeData(totals);
     }
   }
 
-  get accountCategories(): BalanceSheet[] {
+  get accountCategories(): BalanceSheetCategory[] {
     return this.localAccountCategories;
   }
 
@@ -76,7 +76,7 @@ export class CategoriesTreeComponent implements OnInit {
     this.updateDisplayedList();
   }
 
-  private initializeData(totals: BalanceSheet[]) {
+  private initializeData(totals: BalanceSheetCategory[]) {
     counter = 0;
     this.localAccountCategories = this.augmentTotalDescriptors(totals);
     this.flatList = this.flattenTotalDescriptors(this.localAccountCategories);

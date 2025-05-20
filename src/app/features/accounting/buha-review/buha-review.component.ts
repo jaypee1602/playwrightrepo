@@ -8,7 +8,12 @@ import {
   TotalsDescriptor,
 } from '@app/shared/models';
 import { BpaMonths } from '@app/shared/models/bpa.model';
-import { BalanceSheet, BuhaAccountTypes, SusaModel } from '@app/shared/models/buha.model';
+import {
+  BalanceSheet,
+  BalanceSheetCategory,
+  BuhaAccountTypes,
+  SusaModel,
+} from '@app/shared/models/buha.model';
 import { BpaGraphqlService } from '@app/shared/services/graphql/bpa.graphql.service';
 import { UtilsService } from '@app/shared/services/local';
 import {
@@ -35,15 +40,13 @@ import { BuhaReviewService } from '@app/features/accounting/buha-review/buha-rev
   styleUrls: ['./buha-review.component.scss'],
 })
 export class BuhaReviewComponent implements OnInit {
-  displayedAccountCategoriesGuv: TotalsDescriptor[];
+  displayedAccountCategoriesGuv: BalanceSheetCategory[];
 
-  displayedAccountCategoriesBalance: BalanceSheet[];
+  displayedAccountCategoriesBalance: BalanceSheetCategory[];
 
-  accountCategoriesGuv: Dictionary<TotalsDescriptor[]> = {};
+  accountCategoriesGuv: BalanceSheetCategory[] = [];
 
-  accountCategoriesBalance: Dictionary<any[]> = {};
-
-  accountTotals: Dictionary<AccountTotalsDescriptor[]> = {};
+  accountCategoriesBalance: BalanceSheetCategory[] = [];
 
   datesList: {
     startDate: string;
@@ -96,21 +99,6 @@ export class BuhaReviewComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchDataOnRouteChange();
-
-    const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
-    const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
-
-    combineLatest([accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription])
-      .pipe(
-        map(
-          ([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) =>
-            accountsTotalsIsLoading || balanceSheetItemsIsLoading,
-        ),
-      )
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        this.isLoading = result;
-      });
   }
 
   private fetchDataOnRouteChange(): void {
@@ -173,6 +161,8 @@ export class BuhaReviewComponent implements OnInit {
       this.fetchPartnerAccounting(true);
     } else if (this.activeRouteParam === routesList.balanceSheet) {
       this.fetchBalanceSheet();
+    } else if (this.activeRouteParam === routesList.guv) {
+      this.fetchProfitAndLoss();
     } else {
       this.fetchTotalsForDateList();
     }
@@ -197,7 +187,17 @@ export class BuhaReviewComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((data) => {
         this.utilsService.sortCategoryAccounts(data?.categories);
-        this.accountCategoriesBalance[this.selectedRefObjectId] = data?.categories;
+        this.accountCategoriesBalance = data?.categories;
+      });
+  }
+
+  private fetchProfitAndLoss() {
+    this.buhaReviewService
+      .getProfitAndLoss(this.selectedRefObjectId, this.activeYear)
+      .pipe(untilDestroyed(this))
+      .subscribe((data) => {
+        this.utilsService.sortCategoryAccounts(data?.categories);
+        this.accountCategoriesGuv = data?.categories;
       });
   }
 
@@ -236,9 +236,11 @@ export class BuhaReviewComponent implements OnInit {
       accountType: this.getActiveAccountTypeForDataFetching(),
     };
 
-    if (this.activeRouteParam === routesList.guv || this.activeRouteParam === routesList.balanceSheet) {
+    if (this.activeRouteParam === routesList.balanceSheet) {
       this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
       this.fetchBalanceSheet();
+    } else if (this.activeRouteParam === routesList.guv) {
+      this.fetchProfitAndLoss();
     } else {
       this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
     }
@@ -253,21 +255,6 @@ export class BuhaReviewComponent implements OnInit {
       this.activatedRoute.snapshot.paramMap.get('accountType')?.toUpperCase() ||
       this.buhaAccountTypes.SUSA.toUpperCase()
     );
-  }
-
-  private setAccountCategoriesValues(data: TotalsDescriptor[], refObjectId: number): void {
-    const accountCategories: Dictionary<TotalsDescriptor[]> = {};
-    accountCategories[refObjectId] = data.map((item) => ({
-      ...item,
-      displayName: item.categoryName,
-    }));
-    this.accountCategoriesGuv[refObjectId] = accountCategories[refObjectId].filter(
-      (account) => account.categoryName.toLowerCase() === BuhaAccountTypes.GUV.toLowerCase(),
-    );
-    this.accountCategoriesBalance[refObjectId] = accountCategories[refObjectId].filter(
-      (account) => account.categoryName.toLowerCase() !== BuhaAccountTypes.GUV.toLowerCase(),
-    );
-    console.warn('balance sheet', accountCategories[refObjectId]);
   }
 
   private calculateDatesRange() {
@@ -296,40 +283,12 @@ export class BuhaReviewComponent implements OnInit {
     this.selectedRefObjectId = refObjectId;
 
     if (refObjectId && refObjectIdIsNew) {
-      this.getBuhaReview(refObjectId);
+      if (this.activeRouteParam === routesList.balanceSheet) {
+        this.fetchBalanceSheet();
+      } else if (this.activeRouteParam === routesList.guv) {
+        this.fetchProfitAndLoss();
+      }
       this.createDatesList();
-    }
-  }
-
-  getBuhaReview(refObjectId: number): void {
-    // checking to prevent subsequent subscriptions for the current refObject
-    if (!this.subscribedToRefObject.includes(refObjectId)) {
-      this.subscribedToRefObject.push(refObjectId);
-
-      this.fetchBalanceSheet();
-
-      this.store
-        .select(getBalanceSheetTotalsByRefObjectId(refObjectId))
-        .pipe(untilDestroyed(this))
-        .pipe(filter((x) => !!x))
-        .subscribe((data) => {
-          // console.warn('data', data);
-          // this.utilsService.sortCategoryAccounts(data);
-          // this.setAccountCategoriesValues(data, refObjectId);
-        });
-
-      this.store
-        .select(getAccountTotalsByRefObjectId(refObjectId))
-        .pipe(untilDestroyed(this))
-        .pipe(filter((x) => !!x))
-        .subscribe((data: AccountAmountsCalculation) => {
-          const amountCalculations = data?.amountCalculations;
-          [...amountCalculations].sort((a, b) => a.accountNumber - b.accountNumber);
-          this.accountTotals[refObjectId] = amountCalculations.map((total) => ({
-            ...total,
-            displayName: total.accountName,
-          }));
-        });
     }
   }
 
