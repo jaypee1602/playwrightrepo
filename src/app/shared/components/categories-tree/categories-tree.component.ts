@@ -35,9 +35,7 @@ export class CategoriesTreeComponent implements OnInit {
 
   @Input()
   set accountCategories(totals: BalanceSheetCategory[]) {
-    if (totals?.length) {
-      this.initializeData(totals);
-    }
+    this.initializeData(totals);
   }
 
   get accountCategories(): BalanceSheetCategory[] {
