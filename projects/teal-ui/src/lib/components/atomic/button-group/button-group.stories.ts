@@ -1,6 +1,7 @@
 import { argsToTemplate, moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 
 import { TealUIButtonComponent, TealUIButtonGroupComponent } from '@teal-ui';
+import { layouts } from 'chart.js';
 
 const meta: Meta<TealUIButtonGroupComponent> = {
   title: 'Atomic/Button Group',
@@ -11,8 +12,8 @@ const meta: Meta<TealUIButtonGroupComponent> = {
     }),
   ],
   argTypes: {
-    borderColor: {
-      options: ['primary', 'danger', 'warning', 'ghost', 'grey'],
+    color: {
+      options: ['primary', 'danger', 'warning', 'grey'],
       control: { type: 'select' },
       defaultValue: 'ghost',
       description: 'Color of the button group border',
@@ -23,17 +24,24 @@ const meta: Meta<TealUIButtonGroupComponent> = {
       defaultValue: 'none',
       description: 'Spacing between buttons',
     },
-    padding: {
-      options: ['none', 'small', 'medium', 'large'],
+    border: {
+      options: ['none', 'top', 'bottom'],
       control: { type: 'select' },
       defaultValue: 'none',
-      description: 'Padding around the button group',
+      description: 'Border of the button group',
     },
+    width: {
+      options: ['full', 'auto'],
+      control: { type: 'select' },
+      defaultValue: 'full',
+      description: 'Width of the button group',
+    }
   },
   args: {
-    padding: 'none',
     spacing: 'none',
-    borderColor: 'ghost',
+    color: 'grey',
+    border: 'none',
+    width: 'full',
   },
   render: (args) => ({
     props: args,
@@ -52,13 +60,51 @@ type Story = StoryObj<TealUIButtonGroupComponent>;
 
 export const SimpleIconNavigation: Story = {
   args: {
-    borderColor: 'ghost',
+    border: 'none',
   },
 };
 
+export const Width: Story = {
+  parameters: {
+    layout: "fullscreen"
+  },
+  args: {
+    border: 'bottom',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <div class="tw-block tw-p-8 tw-space-y-4">
+        <tealui-button-group ${argsToTemplate({ ...args, width: undefined })} width="full">
+          <tealui-button ghost="true">1</tealui-button>
+          <tealui-button ghost="true" active="true">2</tealui-button>
+          <tealui-button ghost="true">3</tealui-button>
+          <tealui-button ghost="true">4</tealui-button>
+          <tealui-button ghost="true">5</tealui-button>
+        </tealui-button-group>
+        <tealui-button-group ${argsToTemplate({ ...args, width: undefined })} width="fill">
+          <tealui-button ghost="true">1</tealui-button>
+          <tealui-button ghost="true" active="true">2</tealui-button>
+          <tealui-button ghost="true">3</tealui-button>
+          <tealui-button ghost="true">4</tealui-button>
+          <tealui-button ghost="true">5</tealui-button>
+        </tealui-button-group>
+        <tealui-button-group ${argsToTemplate({ ...args, width: undefined })} width="auto">
+          <tealui-button ghost="true">1</tealui-button>
+          <tealui-button ghost="true" active="true">2</tealui-button>
+          <tealui-button ghost="true">3</tealui-button>
+          <tealui-button ghost="true">4</tealui-button>
+          <tealui-button ghost="true">5</tealui-button>
+        </tealui-button-group>
+      </div>
+  `,
+  }),
+};
+
+
 export const TextNavigation: Story = {
   args: {
-    borderColor: 'ghost',
+    border: 'none',
   },
   render: (args) => ({
     props: args,
@@ -73,7 +119,7 @@ export const TextNavigation: Story = {
 
 export const Switch: Story = {
   args: {
-    borderColor: 'ghost',
+    border: 'none',
   },
   render: (args) => ({
     props: args,
@@ -88,7 +134,7 @@ export const Switch: Story = {
 
 export const SwitchWithBorder: Story = {
   args: {
-    borderColor: 'primary',
+    color: 'primary',
   },
   render: (args) => ({
     props: args,
@@ -103,7 +149,7 @@ export const SwitchWithBorder: Story = {
 
 export const ExtendedIconNavigation: Story = {
   args: {
-    borderColor: 'ghost',
+    border: 'none',
   },
   render: (args) => ({
     props: args,
@@ -120,13 +166,21 @@ export const ExtendedIconNavigation: Story = {
 
 export const BorderedIconNavigation: Story = {
   args: {
-    borderColor: 'primary',
+    color: 'primary',
+    border: 'all'
+  },
+};
+
+export const LineNavigation: Story = {
+  args: {
+    color: 'primary',
+    border: 'bottom'
   },
 };
 
 export const LargeIconNavigation: Story = {
   args: {
-    borderColor: 'ghost',
+    border: 'none',
   },
   render: (args) => ({
     props: args,

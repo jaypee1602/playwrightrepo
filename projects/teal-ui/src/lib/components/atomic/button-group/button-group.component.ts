@@ -1,31 +1,53 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, input, Input } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
-const buttonGroup = cva(['tealui-button-group'], {
+const buttonGroup = cva([
+  'tealui-button-group',
+  'tw-block tw-h-fit',
+  '',
+], {
   variants: {
-    borderColor: {
-      primary: ['button-group-border-primary'],
-      danger: ['button-group-border-danger'],
-      warning: ['button-group-border-warning'],
-      ghost: ['button-group-border-ghost'],
-      grey: ['button-group-border-grey'],
+    width: {
+      full: ["tw-flex tw-justify-start"],
+      fill: ["tw-flex tw-justify-stretch"],
+      auto: ["*:!tw-inline-flex tw-w-fit *:!tw-px-1.5"],
+    },
+    color: {
+      primary: ["tw-border-teal-850"],
+      danger: ["tw-border-teal-tomato-700"],
+      warning: ["tw-border-banana-600"],
+      grey: ["tw-border-teal-grey-500"],
+      transparent: ["tw-border-transparent"],
+    },
+    border: {
+      none: ["tw-border-0"],
+      top: ["tw-border-t tw-border-l-0 tw-border-r-0 tw-border-b-0"],
+      bottom: ["tw-border-b tw-border-l-0 tw-border-r-0 tw-border-t-0 *:!tw-bg-transparent *:!tw-border-t"],
+      all: ["tw-border tw-rounded-lg"],
     },
     spacing: {
-      none: ['space-0'],
-      small: ['space-1'],
-      medium: ['space-2'],
-      large: ['space-3'],
-    },
-    padding: {
-      none: [],
-      small: ['tw-p-1'],
-      medium: ['tw-p-2'],
-      large: ['tw-p-4'],
+      none: ["tw-gap-x-0"],
+      small: ["tw-gap-x-1"],
+      medium: ["tw-gap-x-2"],
+      large: ["tw-gap-x-4"],
     },
   },
+  compoundVariants: [
+    {
+      border: ['all', 'top', 'bottom'],
+      class: "tw-border-solid"
+    },
+    {
+      border: ['none'],
+      class: ""
+    }
+  ],
   defaultVariants: {
-    borderColor: 'ghost',
+    color: 'grey',
+    spacing: 'none',
+    border: 'none',
+    width: 'auto',
   },
 });
 
@@ -35,43 +57,45 @@ export type ButtonGroupProps = VariantProps<typeof buttonGroup>;
   selector: 'tealui-button-group',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./button-group.scss'],
   imports: [CommonModule],
   template: `<ng-content></ng-content>`,
 })
 export class TealUIButtonGroupComponent {
+
   /**
-   * The color of the border around the button group.
-   * @required
+   * The border of the button group.
+   * @default "none"
+   */
+  border = input<ButtonGroupProps['border']>('none');
+
+  /**
+   * The color of the button group border.
    * @default "ghost"
    */
-  @Input()
-  borderColor: ButtonGroupProps['borderColor'] = 'ghost';
+  color = input<ButtonGroupProps['color']>('grey');
+
+  /**
+   * The width of the button group.
+   * @default "full"
+   */
+  width = input<ButtonGroupProps['width']>('auto');
 
   /**
    * The spacing between the buttons.
    * @required
    * @default "none"
    */
-  @Input()
-  spacing: ButtonGroupProps['spacing'] = 'none';
-
-  /**
-   * The padding to the buttons.
-   * @required
-   * @default "padding"
-   */
-  @Input()
-  padding: ButtonGroupProps['padding'] = 'none';
+  spacing = input<ButtonGroupProps['spacing']>('none');
 
   /**
    * Gets the classes for the button.
    */
   @HostBinding('class') get classes(): string {
     return buttonGroup({
-      borderColor: this.borderColor,
-      spacing: this.spacing,
-      padding: this.padding,
+      width: this.width(),
+      border: this.border(),
+      color: this.color(),
+      spacing: this.spacing(),
     });
   }
 }

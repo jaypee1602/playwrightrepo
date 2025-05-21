@@ -19,6 +19,11 @@ const meta: Meta<TealUIButtonComponent> = {
       defaultValue: 'medium',
       description: 'Size of the button',
     },
+    active: {
+      control: { type: 'boolean' },
+      defaultValue: false,
+      description: 'If the button is active',
+    },
     disabled: {
       control: { type: 'boolean' },
       defaultValue: false,
