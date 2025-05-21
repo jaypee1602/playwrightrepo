@@ -1,5 +1,3 @@
-import { TotalsDescriptor } from '@app/shared/models/refObject.model';
-
 export enum BuhaAccountTypes {
   SUSA = 'susa',
   CREDITORS = 'creditors',
@@ -24,7 +22,7 @@ export interface SusaAccountValueModel {
   balance: number;
 }
 
-export interface BalanceSheet extends TotalsDescriptor {
+export interface BalanceSheet {
   unitId: string;
   year: number;
   categories: BalanceSheetCategory[];

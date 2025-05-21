@@ -1,9 +1,8 @@
 import { Component, Input } from '@angular/core';
-import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/shared/models';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/shared/services/local';
 import { routesList } from '@app/shared/constants';
-import { BalanceSheet, BalanceSheetCategory, SusaAccountModel } from '@app/shared/models/buha.model';
+import { BalanceSheetCategory, SusaAccountModel } from '@app/shared/models/buha.model';
 
 declare interface DateListItem {
   startDate: string;
@@ -130,7 +129,6 @@ export class BuhaReviewGridComponent {
   constructor(protected utilsService: UtilsService) {}
 
   private processTotals(totals: BalanceSheetCategory[] = this._totals) {
-    console.warn('processTotals', totals);
     if (totals && this._datesList) {
       this._datesList.forEach((date, i) => {
         totals.forEach((total, index) => {
@@ -150,7 +148,6 @@ export class BuhaReviewGridComponent {
           item[date.monthKey] = total.months[i + 1]?.balance;
         });
       });
-      console.warn('valuelist', this.valuesList);
       this.initTable(this.valuesList);
     }
   }

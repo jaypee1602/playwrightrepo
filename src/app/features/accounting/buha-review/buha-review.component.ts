@@ -1,34 +1,16 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import {
-  AccountAmountsCalculation,
-  AccountTotalsDescriptor,
-  State,
-  TotalsDescriptor,
-} from '@app/shared/models';
+import { State } from '@app/shared/models';
 import { BpaMonths } from '@app/shared/models/bpa.model';
-import {
-  BalanceSheet,
-  BalanceSheetCategory,
-  BuhaAccountTypes,
-  SusaModel,
-} from '@app/shared/models/buha.model';
+import { BalanceSheetCategory, BuhaAccountTypes, SusaModel } from '@app/shared/models/buha.model';
 import { BpaGraphqlService } from '@app/shared/services/graphql/bpa.graphql.service';
 import { UtilsService } from '@app/shared/services/local';
-import {
-  RefObjActions,
-  getAccountTotalsByRefObjectId,
-  getAccountsTotalsLoading,
-  getBalanceSheetItemsLoading,
-  getBalanceSheetTotalsByRefObjectId,
-} from '@app/store/entities/refObjects';
+import { RefObjActions } from '@app/store/entities/refObjects';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Dictionary } from '@ngrx/entity';
 import { Store } from '@ngrx/store';
 import { RRule } from 'rrule';
-import { combineLatest } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
+import { filter } from 'rxjs/operators';
 import { BusinessPerformanceApiService } from '@app/shared/services/api';
 import { saveAs } from 'file-saver';
 import { BuhaReviewService } from '@app/features/accounting/buha-review/buha-review.service';
