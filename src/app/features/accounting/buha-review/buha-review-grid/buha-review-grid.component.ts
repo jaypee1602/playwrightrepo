@@ -43,7 +43,7 @@ export class BuhaReviewGridComponent {
 
   _datesListSaveToReset: DateListItem[];
 
-  private _totals: BalanceSheetCategory[];
+  _totals: BalanceSheetCategory[];
 
   private _totalsGraphQl: SusaAccountModel[];
 
