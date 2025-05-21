@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## unreleased
+## 3.61.0
 ### Added
 - feat: SuSa Tab: Use GraphQL Endpoint Instead of REST [WEB-1513]
 - feat: Account Sheet: Implement Datepicker (year and month) [WEB-1440]
