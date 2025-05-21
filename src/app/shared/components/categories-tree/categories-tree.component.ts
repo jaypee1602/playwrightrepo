@@ -1,13 +1,12 @@
-import { TotalsDescriptor } from '@app/shared/models';
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { MatTreeNestedDataSource } from '@angular/material/tree';
 import { NestedTreeControl } from '@angular/cdk/tree';
+import { BalanceSheetCategory } from '@app/shared/models/buha.model';
 
 let counter = 0;
-declare interface TotalsDescriptorAugmented extends TotalsDescriptor {
+declare interface TotalsDescriptorAugmented extends BalanceSheetCategory {
   displayed?: boolean;
-  value: number;
-  children?: TotalsDescriptorAugmented[];
+  value?: number;
 }
 
 @Component({
@@ -18,9 +17,9 @@ declare interface TotalsDescriptorAugmented extends TotalsDescriptor {
 export class CategoriesTreeComponent implements OnInit {
   flatList: TotalsDescriptorAugmented[] = [];
 
-  displayedList: TotalsDescriptor[] = [];
+  displayedList: TotalsDescriptorAugmented[] = [];
 
-  treeControl = new NestedTreeControl<TotalsDescriptorAugmented>((node) => node.children);
+  treeControl = new NestedTreeControl<BalanceSheetCategory>((node) => node.children);
 
   dataSource = new MatTreeNestedDataSource<TotalsDescriptorAugmented>();
 
@@ -35,17 +34,17 @@ export class CategoriesTreeComponent implements OnInit {
   @Input() expansionDepth = Number.MAX_SAFE_INTEGER;
 
   @Input()
-  set accountCategories(totals: TotalsDescriptor[]) {
+  set accountCategories(totals: BalanceSheetCategory[]) {
     if (totals?.length) {
       this.initializeData(totals);
     }
   }
 
-  get accountCategories(): TotalsDescriptor[] {
+  get accountCategories(): BalanceSheetCategory[] {
     return this.localAccountCategories;
   }
 
-  @Output() displayedCategoriesListChange = new EventEmitter<TotalsDescriptor[]>();
+  @Output() displayedCategoriesListChange = new EventEmitter<TotalsDescriptorAugmented[]>();
 
   ngOnInit() {
     if (this.localAccountCategories.length === 0 && this.accountCategories) {
@@ -75,7 +74,7 @@ export class CategoriesTreeComponent implements OnInit {
     this.updateDisplayedList();
   }
 
-  private initializeData(totals: TotalsDescriptor[]) {
+  private initializeData(totals: BalanceSheetCategory[]) {
     counter = 0;
     this.localAccountCategories = this.augmentTotalDescriptors(totals);
     this.flatList = this.flattenTotalDescriptors(this.localAccountCategories);
@@ -96,7 +95,7 @@ export class CategoriesTreeComponent implements OnInit {
 
     if (this.treeControl.isExpanded(node)) {
       node.children?.forEach((child) => {
-        this.recursiveMarkItemsInTheFlatListByNode(child, val);
+        this.recursiveMarkItemsInTheFlatListByNode(child as TotalsDescriptorAugmented, val);
       });
     }
   }
@@ -110,7 +109,7 @@ export class CategoriesTreeComponent implements OnInit {
       this.markItemInTheFlatList(node.value, val);
     }
     node.children?.forEach((child) => {
-      this.recursiveMarkAllSubtreeItemsInTheFlatListByNode(child, val);
+      this.recursiveMarkAllSubtreeItemsInTheFlatListByNode(child as TotalsDescriptorAugmented, val);
     });
   }
 
@@ -122,17 +121,18 @@ export class CategoriesTreeComponent implements OnInit {
   }
 
   private filterExpanded() {
-    this.displayedList = this.flatList.filter((item) => item.displayed) as TotalsDescriptor[];
+    this.displayedList = this.flatList.filter((item) => item.displayed) as TotalsDescriptorAugmented[];
   }
 
-  private augmentTotalDescriptors(totals: TotalsDescriptor[]): TotalsDescriptorAugmented[] {
+  private augmentTotalDescriptors(totals: BalanceSheetCategory[]): TotalsDescriptorAugmented[] {
     return totals.map((total) => {
       counter += 1;
       const currentCount = counter;
       return {
         ...total,
         value: currentCount,
-        displayName: total.categoryName + currentCount,
+        category: total.category,
+        displayName: total.category.name,
         children: total?.children?.length ? this.augmentTotalDescriptors(total.children) : null,
       };
     });
@@ -142,7 +142,7 @@ export class CategoriesTreeComponent implements OnInit {
     return totals.reduce((acc, total) => {
       acc.push(total);
       if (total?.children?.length) {
-        acc.push(...this.flattenTotalDescriptors(total.children));
+        acc.push(...this.flattenTotalDescriptors(total.children as TotalsDescriptorAugmented[]));
       }
       return acc;
     }, []);
