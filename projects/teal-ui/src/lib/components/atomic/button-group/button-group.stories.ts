@@ -1,7 +1,6 @@
 import { argsToTemplate, moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 
 import { TealUIButtonComponent, TealUIButtonGroupComponent } from '@teal-ui';
-import { layouts } from 'chart.js';
 
 const meta: Meta<TealUIButtonGroupComponent> = {
   title: 'Atomic/Button Group',
@@ -35,7 +34,7 @@ const meta: Meta<TealUIButtonGroupComponent> = {
       control: { type: 'select' },
       defaultValue: 'full',
       description: 'Width of the button group',
-    }
+    },
   },
   args: {
     spacing: 'none',
@@ -66,7 +65,7 @@ export const SimpleIconNavigation: Story = {
 
 export const Width: Story = {
   parameters: {
-    layout: "fullscreen"
+    layout: 'fullscreen',
   },
   args: {
     border: 'bottom',
@@ -100,7 +99,6 @@ export const Width: Story = {
   `,
   }),
 };
-
 
 export const TextNavigation: Story = {
   args: {
@@ -167,14 +165,14 @@ export const ExtendedIconNavigation: Story = {
 export const BorderedIconNavigation: Story = {
   args: {
     color: 'primary',
-    border: 'all'
+    border: 'all',
   },
 };
 
 export const LineNavigation: Story = {
   args: {
     color: 'primary',
-    border: 'bottom'
+    border: 'bottom',
   },
 };
 

@@ -1,47 +1,43 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, HostBinding, input, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, input } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
-const buttonGroup = cva([
-  'tealui-button-group',
-  'tw-block tw-h-fit',
-  '',
-], {
+const buttonGroup = cva(['tealui-button-group', 'tw-block tw-h-fit', ''], {
   variants: {
     width: {
-      full: ["tw-flex tw-justify-start"],
-      fill: ["tw-flex tw-justify-stretch"],
-      auto: ["*:!tw-inline-flex tw-w-fit *:!tw-px-1.5"],
+      full: ['tw-flex tw-justify-start'],
+      fill: ['tw-flex tw-justify-stretch'],
+      auto: ['*:!tw-inline-flex tw-w-fit *:!tw-px-1.5'],
     },
     color: {
-      primary: ["tw-border-teal-850"],
-      danger: ["tw-border-teal-tomato-700"],
-      warning: ["tw-border-banana-600"],
-      grey: ["tw-border-teal-grey-500"],
-      transparent: ["tw-border-transparent"],
+      primary: ['tw-border-teal-850'],
+      danger: ['tw-border-teal-tomato-700'],
+      warning: ['tw-border-banana-600'],
+      grey: ['tw-border-teal-grey-500'],
+      transparent: ['tw-border-transparent'],
     },
     border: {
-      none: ["tw-border-0"],
-      top: ["tw-border-t tw-border-l-0 tw-border-r-0 tw-border-b-0"],
-      bottom: ["tw-border-b tw-border-l-0 tw-border-r-0 tw-border-t-0 *:!tw-bg-transparent *:!tw-border-t"],
-      all: ["tw-border tw-rounded-lg"],
+      none: ['tw-border-0'],
+      top: ['tw-border-t tw-border-l-0 tw-border-r-0 tw-border-b-0'],
+      bottom: ['tw-border-b tw-border-l-0 tw-border-r-0 tw-border-t-0 *:!tw-bg-transparent *:!tw-border-t'],
+      all: ['tw-border tw-rounded-lg'],
     },
     spacing: {
-      none: ["tw-gap-x-0"],
-      small: ["tw-gap-x-1"],
-      medium: ["tw-gap-x-2"],
-      large: ["tw-gap-x-4"],
+      none: ['tw-gap-x-0'],
+      small: ['tw-gap-x-1'],
+      medium: ['tw-gap-x-2'],
+      large: ['tw-gap-x-4'],
     },
   },
   compoundVariants: [
     {
       border: ['all', 'top', 'bottom'],
-      class: "tw-border-solid"
+      class: 'tw-border-solid',
     },
     {
       border: ['none'],
-      class: ""
-    }
+      class: '',
+    },
   ],
   defaultVariants: {
     color: 'grey',
@@ -61,7 +57,6 @@ export type ButtonGroupProps = VariantProps<typeof buttonGroup>;
   template: `<ng-content></ng-content>`,
 })
 export class TealUIButtonGroupComponent {
-
   /**
    * The border of the button group.
    * @default "none"
