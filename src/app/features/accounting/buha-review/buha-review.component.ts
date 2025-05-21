@@ -90,6 +90,7 @@ export class BuhaReviewComponent implements OnInit {
         filter((event) => event instanceof NavigationEnd),
       )
       .subscribe(() => {
+        this.isLoading = true;
         this.calculateDatesRange();
         this.createDatesList();
         if (this.activeRouteParam === routesList.bpa) {
@@ -132,7 +133,7 @@ export class BuhaReviewComponent implements OnInit {
     datesArray[datesArray.length - 1].endDate = this.utilsService.dateToISODate(this.endDate);
 
     this.datesList = datesArray;
-
+    this.isLoading = true;
     if (this.activeRouteParam === routesList.bpa) {
       this.fetchBpaData();
     } else if (this.activeRouteParam === routesList.susa) {
@@ -156,20 +157,30 @@ export class BuhaReviewComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe({
         next: (value) => {
+          this.isLoading = false;
           this.bpaData.set(value);
         },
         error: () => {
+          this.isLoading = false;
           this.bpaData.set([]);
         },
       });
   }
+
   private fetchBalanceSheet() {
     this.buhaReviewService
       .getBalanceSheet(this.selectedRefObjectId, this.activeYear)
       .pipe(untilDestroyed(this))
-      .subscribe((data) => {
-        this.utilsService.sortCategoryAccounts(data?.categories);
-        this.accountCategoriesBalance = data?.categories;
+      .subscribe({
+        next: (data) => {
+          this.isLoading = false;
+          this.utilsService.sortCategoryAccounts(data?.categories);
+          this.accountCategoriesBalance = data.categories;
+        },
+        error: () => {
+          this.isLoading = false;
+          this.accountCategoriesBalance = [];
+        },
       });
   }
 
@@ -177,9 +188,16 @@ export class BuhaReviewComponent implements OnInit {
     this.buhaReviewService
       .getProfitAndLoss(this.selectedRefObjectId, this.activeYear)
       .pipe(untilDestroyed(this))
-      .subscribe((data) => {
-        this.utilsService.sortCategoryAccounts(data?.categories);
-        this.accountCategoriesGuv = data?.categories;
+      .subscribe({
+        next: (data) => {
+          this.isLoading = false;
+          this.utilsService.sortCategoryAccounts(data?.categories);
+          this.accountCategoriesGuv = data.categories;
+        },
+        error: () => {
+          this.isLoading = false;
+          this.accountCategoriesGuv = [];
+        },
       });
   }
 
@@ -189,9 +207,11 @@ export class BuhaReviewComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe({
         next: (value) => {
+          this.isLoading = false;
           this.susaData.set(value);
         },
         error: () => {
+          this.isLoading = false;
           this.susaData.set(undefined);
         },
       });
@@ -203,9 +223,11 @@ export class BuhaReviewComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe({
         next: (value) => {
+          this.isLoading = false;
           this.susaData.set(value);
         },
         error: () => {
+          this.isLoading = false;
           this.susaData.set(undefined);
         },
       });
@@ -219,9 +241,11 @@ export class BuhaReviewComponent implements OnInit {
     };
 
     if (this.activeRouteParam === routesList.balanceSheet) {
+      this.isLoading = true;
       this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
       this.fetchBalanceSheet();
     } else if (this.activeRouteParam === routesList.guv) {
+      this.isLoading = true;
       this.fetchProfitAndLoss();
     } else {
       this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
@@ -265,6 +289,7 @@ export class BuhaReviewComponent implements OnInit {
     this.selectedRefObjectId = refObjectId;
 
     if (refObjectId && refObjectIdIsNew) {
+      this.isLoading = true;
       if (this.activeRouteParam === routesList.balanceSheet) {
         this.fetchBalanceSheet();
       } else if (this.activeRouteParam === routesList.guv) {
