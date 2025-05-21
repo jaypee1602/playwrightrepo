@@ -26,7 +26,7 @@ import { TealUIModalContentComponent } from './modal-content.interface';
   selector: 'tealui-modal-route',
   template: '',
 })
-export class ModalRouteComponent<ContentComponent extends TealUIModalContentComponent<any>>
+export class ModalRouteComponent<ContentComponent extends TealUIModalContentComponent<unknown>>
   implements OnInit, OnDestroy
 {
   private hasOpened = false;

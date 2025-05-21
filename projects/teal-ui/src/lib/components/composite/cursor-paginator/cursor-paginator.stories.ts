@@ -8,7 +8,6 @@ import { CursorPageInfo } from './cursor-paginator.interface';
 export default {
   title: 'Composite/CursorPaginator',
   component: TealUICursorPaginatorComponent,
-  tags: ['autodocs'],
   decorators: [
     moduleMetadata({
       imports: [CommonModule, TealUICursorPaginatorComponent],
@@ -19,16 +18,16 @@ export default {
       control: { type: 'object' },
       description: 'Information about the current page',
     },
-    onPageChange: { action: 'onPageChange' },
+    pageChanged: { action: 'pageChanged' },
   },
   args: {
-    onPageChange: fn(),
+    pageChanged: fn(),
   },
 } as Meta;
 
 type Story = StoryObj<TealUICursorPaginatorComponent>;
 
-export const Default = {
+export const Default: Story = {
   args: {
     pageInfo: {
       hasNextPage: true,
@@ -38,19 +37,19 @@ export const Default = {
     } as CursorPageInfo,
   },
   play: async ({ args, canvasElement }) => {
-    await userEvent.click(canvasElement.querySelector('tealui-button[name="first-page"]'))
+    await userEvent.click(canvasElement.querySelector('tealui-button[name="first-page"]'));
     await waitFor(() =>
-      expect(args.onPageChange).toHaveBeenNthCalledWith(1, { cursor: null, pageType: 'Next' }),
+      expect(args.pageChanged).toHaveBeenNthCalledWith(1, { cursor: null, pageType: 'Next' }),
     );
 
     await userEvent.click(canvasElement.querySelector('tealui-button[name="previous-page"]'));
     await waitFor(() =>
-      expect(args.onPageChange).toHaveBeenNthCalledWith(2, { cursor: 'start', pageType: 'Previous' }),
+      expect(args.pageChanged).toHaveBeenNthCalledWith(2, { cursor: 'start', pageType: 'Previous' }),
     );
 
     await userEvent.click(canvasElement.querySelector('tealui-button[name="next-page"]'));
     await waitFor(() =>
-      expect(args.onPageChange).toHaveBeenNthCalledWith(3, { cursor: 'end', pageType: 'Next' }),
+      expect(args.pageChanged).toHaveBeenNthCalledWith(3, { cursor: 'end', pageType: 'Next' }),
     );
 
     // jump away from the button to avoid focus on preview
@@ -68,12 +67,16 @@ export const NoPreviousPage = {
     } as CursorPageInfo,
   },
   play: async ({ args, canvasElement }) => {
-    expect(getComputedStyle(canvasElement.querySelector('tealui-button[name="first-page"]')).pointerEvents).toBe('none');
-    expect(getComputedStyle(canvasElement.querySelector('tealui-button[name="previous-page"]')).pointerEvents).toBe('none');
+    expect(
+      getComputedStyle(canvasElement.querySelector('tealui-button[name="first-page"]')).pointerEvents,
+    ).toBe('none');
+    expect(
+      getComputedStyle(canvasElement.querySelector('tealui-button[name="previous-page"]')).pointerEvents,
+    ).toBe('none');
 
     await userEvent.click(canvasElement.querySelector('tealui-button[name="next-page"]'));
     await waitFor(() =>
-      expect(args.onPageChange).toHaveBeenNthCalledWith(1, { cursor: 'end', pageType: 'Next' }),
+      expect(args.pageChanged).toHaveBeenNthCalledWith(1, { cursor: 'end', pageType: 'Next' }),
     );
 
     // jump away from the button to avoid focus on preview
@@ -93,15 +96,17 @@ export const NoNextPage = {
   play: async ({ args, canvasElement }) => {
     await userEvent.click(canvasElement.querySelector('tealui-button[name="first-page"]'));
     await waitFor(() =>
-      expect(args.onPageChange).toHaveBeenNthCalledWith(1, { cursor: null, pageType: 'Next' }),
+      expect(args.pageChanged).toHaveBeenNthCalledWith(1, { cursor: null, pageType: 'Next' }),
     );
 
     await userEvent.click(canvasElement.querySelector('tealui-button[name="previous-page"]'));
     await waitFor(() =>
-      expect(args.onPageChange).toHaveBeenNthCalledWith(2, { cursor: 'start', pageType: 'Previous' }),
+      expect(args.pageChanged).toHaveBeenNthCalledWith(2, { cursor: 'start', pageType: 'Previous' }),
     );
 
-    expect(getComputedStyle(canvasElement.querySelector('tealui-button[name="next-page"]')).pointerEvents).toBe('none');
+    expect(
+      getComputedStyle(canvasElement.querySelector('tealui-button[name="next-page"]')).pointerEvents,
+    ).toBe('none');
 
     // jump away from the button to avoid focus on preview
     await userEvent.tab();

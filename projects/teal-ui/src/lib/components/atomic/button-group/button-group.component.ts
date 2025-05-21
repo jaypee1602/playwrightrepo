@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
 const buttonGroup = cva(['tealui-button-group'], {
@@ -27,6 +27,7 @@ export type ButtonGroupProps = VariantProps<typeof buttonGroup>;
 @Component({
   selector: 'tealui-button-group',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./button-group.scss'],
   imports: [CommonModule],
   template: `<ng-content></ng-content>`,

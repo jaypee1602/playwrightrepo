@@ -14,6 +14,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## 3.61.0
+### Added
+- feat: SuSa Tab: Use GraphQL Endpoint Instead of REST [WEB-1513]
+- feat: Account Sheet: Implement Datepicker (year and month) [WEB-1440]
+- feat: Email Upload: UI for Whitelist & Workspace Email [WEB-1424]
+- feat: Migrate SuSa Balance Sheet (Bilanz) Tab to New GraphQL API [WEB-1520]
+- feat: FE - Migrate SuSa Profit & Loss (GuV) Tab to New GraphQL API [WEB-1522]
+
+### Fixed 
+- fix: Partner Default Booking Accounts: Default Booking Accounts get overwritten by Speedflow Accounts [WEB-1511]
+- fix: TX Assign Tab: Month Tabs not working [WEB-1547]
+- fix: Bookings Review: Relabel "Belegfeld" → "Belegfeld 2" / "Posting Text" → "Posting Text 2" [WEB-1556]
+- fix Translations: Translation service is not working correctly [WEB-1560]
+
 ## [3.60.1] - 2025-05-07
 ### Added 
 - feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]

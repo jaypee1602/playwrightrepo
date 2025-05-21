@@ -3,14 +3,6 @@
 exports[`Services/Modal Danger smoke-test 1`] = `
 <storybook-root>
   <storybook-danger-modal-button>
-    <tealui-button role="button"
-                   type="button"
-                   class="medium primary tealui-button"
-    >
-      <span class="content">
-        Open Modal
-      </span>
-    </tealui-button>
   </storybook-danger-modal-button>
 </storybook-root>
 `;
@@ -18,29 +10,25 @@ exports[`Services/Modal Danger smoke-test 1`] = `
 exports[`Services/Modal Default smoke-test 1`] = `
 <storybook-root>
   <storybook-modal-button>
-    <tealui-button role="button"
-                   type="button"
-                   class="medium primary tealui-button"
-    >
-      <span class="content">
-        Open Modal
-      </span>
-    </tealui-button>
   </storybook-modal-button>
 </storybook-root>
 `;
 
 exports[`Services/Modal Form smoke-test 1`] = `
 <storybook-root>
-  <storybook-form-modal-button>
-    <tealui-button role="button"
-                   type="button"
+  <tealui-storybook-form-modal-button>
+    <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Open Modal
-      </span>
+      </div>
     </tealui-button>
-  </storybook-form-modal-button>
+  </tealui-storybook-form-modal-button>
 </storybook-root>
 `;

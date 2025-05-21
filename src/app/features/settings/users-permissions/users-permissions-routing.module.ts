@@ -23,6 +23,14 @@ const routes: Routes = [
         data: { titleKey: 'navigation.usersRights' },
       },
       {
+        path: routesList.emailUploadManagement,
+        loadComponent: () =>
+          import('./email-upload-management/email-upload-management.component').then(
+            (m) => m.EmailUploadManagementComponent,
+          ),
+        data: { titleKey: 'navigation.uploadManagement' },
+      },
+      {
         path: '',
         redirectTo: routesList.usersRights,
         pathMatch: 'full',

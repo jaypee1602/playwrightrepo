@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
@@ -7,6 +7,8 @@ import { PageChangedEvent } from '@teal-ui';
 import { map, Observable, of } from 'rxjs';
 import { AccountSheetParams } from '../account-sheets.interface';
 import { defaultParams } from '../default-parameters';
+import { TranslateService } from '@ngx-translate/core';
+import { numberParameter } from '../utils';
 
 @UntilDestroy()
 @Component({
@@ -18,13 +20,18 @@ export class AccountSheetsFooterComponent {
   @Input()
   pageInfo: Observable<PageInfo>;
 
+  readonly translate = signal((limit: number) => {
+    return this.translateService.instant('paginator.itemsPerPage', { limit });
+  });
+
   limit$ = this.queryParameter.listen('limit').pipe(
     untilDestroyed(this),
-    map((value) => Number(value.limit ?? defaultParams.limit)),
+    map((params) => numberParameter(params.limit, defaultParams.limit)),
   );
-  order$ = this.queryParameter.listen('order').pipe(
+
+  order$ = this.queryParameter.listen('sortDirection').pipe(
     untilDestroyed(this),
-    map((value) => value.order ?? defaultParams.order),
+    map((value) => value.sortDirection ?? defaultParams.sortDirection),
   );
 
   orders$ = of([
@@ -34,8 +41,9 @@ export class AccountSheetsFooterComponent {
 
   constructor(
     private queryParameter: QueryParameterService<
-      Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'order'>
+      Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'sortDirection'>
     >,
+    private translateService: TranslateService,
   ) {}
 
   handleLimitChange(limit: number) {
@@ -48,7 +56,7 @@ export class AccountSheetsFooterComponent {
 
   handleOrderChange(order: PageOrder) {
     this.queryParameter.setParams({
-      order: order,
+      sortDirection: order,
       cursor: null,
       pageType: null,
     });

@@ -1,18 +1,74 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Services/Toasts ShowToast smoke-test 1`] = `
+exports[`Services/Toasts Default play-test 1`] = `
 <storybook-root>
   <div>
     <tealui-toast-notifications>
+      <tealui-toast class="ng-tns-c468665179-0 ng-trigger ng-trigger-enterLeaveAnimation toast toast-info ng-star-inserted"
+                    role="alert"
+      >
+        <div class="toast-header ng-tns-c468665179-0">
+          <ng-icon role="img"
+                   class="toast-icon ng-tns-c468665179-0"
+                   aria-hidden="true"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 24 24"
+                 fill="currentColor"
+            >
+              <path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8z">
+              </path>
+            </svg>
+          </ng-icon>
+          <span class="toast-title ng-tns-c468665179-0">
+            Toast Title
+          </span>
+          <tealui-button ghost="true"
+                         icon="matClose"
+                         class="close-button ng-tns-c468665179-0 ghost medium primary tealui-button icon-only"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon ng-star-inserted"
+                     aria-hidden="true"
+                     style
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </div>
+        <div class="toast-body ng-tns-c468665179-0 ng-star-inserted"
+             style
+        >
+          Toast Message
+        </div>
+      </tealui-toast>
     </tealui-toast-notifications>
     <tealui-toast-notification-trigger>
-      <tealui-button role="button"
-                     type="button"
+      <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="medium primary tealui-button"
       >
-        <span class="content">
+        <div class="content">
           Add Toast
-        </span>
+        </div>
       </tealui-button>
     </tealui-toast-notification-trigger>
   </div>

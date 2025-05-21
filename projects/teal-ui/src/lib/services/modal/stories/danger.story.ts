@@ -11,7 +11,7 @@ const schema = z.object({
 });
 
 @Component({
-  selector: 'storybook-danger-modal',
+  selector: 'tealui-storybook-danger-modal',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   template: `
@@ -54,12 +54,12 @@ export class StorybookDangerModalComponent implements TealUIModalContentComponen
 }
 
 @Component({
-  selector: 'storybook-danger-modal-button',
+  selector: 'tealui-storybook-danger-modal-button',
   standalone: true,
   imports: [CommonModule, TealUIButtonComponent],
   template: `<tealui-button (click)="openModal()">Open Modal</tealui-button>`,
 })
-export class StorybookDangerModalButton {
+export class StorybookDangerModalButtonComponent {
   constructor(private modalService: TealUIModalService) {}
 
   openModal() {
@@ -73,6 +73,7 @@ export class StorybookDangerModalButton {
         color: 'danger',
       })
       .then((result) => {
+        // eslint-disable-next-line no-console
         console.log('Modal result:', result);
       });
   }

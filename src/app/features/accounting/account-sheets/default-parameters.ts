@@ -1,18 +1,16 @@
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-import { AccountSheetParams, JournalEntryOrderBy } from './account-sheets.interface';
 import { PageType } from '@app/shared/grapql/graphql-types';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { endOfYear, formatISO, startOfYear } from 'date-fns';
+import { AccountSheetParams, JournalEntryOrderBy } from './account-sheets.interface';
 
 export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'> = {
-  year: new Date().getFullYear(),
-  month: 0,
-  limit: 20,
   cursor: null,
   pageType: PageType.Next,
-  orderBy: JournalEntryOrderBy.INVOICE_DATE,
-  order: PageOrder.Ascending,
   //
+  filterBy: JournalEntryOrderBy.INVOICE_DATE,
   sortBy: JournalEntryOrderBy.INVOICE_DATE,
   sortDirection: PageOrder.Ascending,
+  limit: 20,
   //
   taxType: null,
   minAmount: null,
@@ -21,4 +19,11 @@ export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'>
   maxTaxQuota: null,
   credit: null,
   invoiceName: null,
+  //
+  minDocumentDate: formatISO(startOfYear(new Date())),
+  maxDocumentDate: formatISO(endOfYear(new Date())),
+  minServiceDate: null,
+  maxServiceDate: null,
+  minUstvaDate: null,
+  maxUstvaDate: null,
 };

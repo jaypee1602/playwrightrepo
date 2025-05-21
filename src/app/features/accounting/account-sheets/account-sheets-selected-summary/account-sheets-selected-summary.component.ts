@@ -12,10 +12,15 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { AccountSheetSummary, AccountSheetSummaryParams } from '../account-sheets.interface';
+import {
+  AccountSheetSummary,
+  AccountSheetSummaryFetchParams,
+  AccountSheetSummaryParams,
+  JournalEntryOrderBy,
+} from '../account-sheets.interface';
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
-import { numberParameter, stringParameter } from '../utils';
+import { dateParameter, numberParameter, stringParameter } from '../utils';
 
 @UntilDestroy()
 @Component({
@@ -50,47 +55,93 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
 
     combineLatest([
       this.selection,
-      this.queryParameter.listen('unitId', 'accountNumber', 'orderBy', 'year', 'month'),
+      this.queryParameter.listen(
+        'unitId',
+        'accountNumber',
+        'filterBy',
+        'minDocumentDate',
+        'maxDocumentDate',
+        'minServiceDate',
+        'maxServiceDate',
+        'minUstvaDate',
+        'maxUstvaDate',
+      ),
     ])
       .pipe(
         untilDestroyed(this),
         distinctUntilChanged(),
         tap(() => this.loadingSummary$.next(true)), // always set loading to true
         tap(() => this.hasSummaryError$.next(false)), // always set parametersMissing to false
-        tap(([journalEntryPositionIds, params]) => {
-          this.visible$.next(journalEntryPositionIds.length > 0 || params.month > 0);
+        tap(([journalEntryPositionIds]) => {
+          this.visible$.next(journalEntryPositionIds.length > 0);
           this.countVisible$.next(journalEntryPositionIds.length > 0);
         }),
         map(([journalEntryPositionIds, params]) => {
           const unitId = numberParameter(params.unitId, 0);
           const accountNumber = numberParameter(params.accountNumber, 0);
-          const year = numberParameter(params.year, defaultParams.year);
-          const month = numberParameter(params.month, defaultParams.month);
-          const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-          return { unitId, accountNumber, year, month, journalEntryPositionIds, orderBy };
-        }),
-        switchMap(({ unitId, accountNumber, journalEntryPositionIds, year, month, orderBy }) => {
-          // only fetch data if unit and sheet are set
-          const parametersMissing = unitId === 0 || accountNumber === 0;
-          if (parametersMissing) {
-            return of({
-              parametersMissing: true,
-              hasError: false,
-              data: null,
-            });
+          const filterBy = stringParameter(params.filterBy, defaultParams.filterBy);
+
+          let minDocumentDate = dateParameter(params.minDocumentDate);
+          const minServiceDate = dateParameter(params.minServiceDate);
+          const minUstvaDate = dateParameter(params.minUstvaDate);
+
+          if (!minDocumentDate && !minServiceDate && !minUstvaDate) {
+            minDocumentDate = dateParameter(defaultParams.minDocumentDate);
           }
 
-          const fetchParams = {
+          return {
             unitId,
             accountNumber,
             journalEntryPositionIds,
-            orderBy,
-            year,
-            month,
-          } as AccountSheetSummaryParams;
-
-          return this.service.fetchSummary(fetchParams);
+            filterBy,
+            minDocumentDate,
+            minServiceDate,
+            minUstvaDate,
+          };
         }),
+        switchMap(
+          ({
+            unitId,
+            accountNumber,
+            journalEntryPositionIds,
+            filterBy,
+            minDocumentDate,
+            minServiceDate,
+            minUstvaDate,
+          }) => {
+            // only fetch data if unit and sheet are set
+            const parametersMissing = unitId === 0 || accountNumber === 0;
+            if (parametersMissing) {
+              return of({
+                parametersMissing: true,
+                hasError: false,
+                data: null,
+              });
+            }
+
+            let usedDate = minDocumentDate;
+
+            if (filterBy === JournalEntryOrderBy.SERVICE_DATE) {
+              usedDate = minServiceDate;
+            } else if (filterBy === JournalEntryOrderBy.USTVA_DATE) {
+              usedDate = minUstvaDate;
+            }
+
+            const year = usedDate?.getFullYear() ?? new Date().getFullYear();
+            const month = usedDate ? usedDate.getMonth() + 1 : new Date().getMonth();
+
+            const fetchParams = {
+              unitId,
+              accountNumber,
+              journalEntryPositionIds,
+              filterBy,
+              year,
+              month,
+            } as AccountSheetSummaryFetchParams;
+
+            return this.service.fetchSummary(fetchParams);
+          },
+        ),
         catchError(() => {
           return of({
             hasError: true,

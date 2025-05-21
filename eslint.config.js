@@ -14,6 +14,7 @@ module.exports = tseslint.config(
       'src/polyfills.ts',
       'src/setup-jest.ts',
       'src/app/shared/models/openapi.ts',
+      'projects/teal-ui'
     ],
   },
   {

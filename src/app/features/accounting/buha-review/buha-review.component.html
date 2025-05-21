@@ -65,7 +65,7 @@
       <h5 translate>views.buhaReview.itemsAndAccounts</h5>
       @switch (activeRouteParam) {
         @case (routesList.bpa) {
-          <button class="btn btn--primary small-border-radius bwa-download" (click)="download(false)">
+          <button class="btn btn--primary small-border-radius bwa-download" (click)="download()">
             <i class="mi-download action-icons"></i>
             <span translate>bpa.downloadAsPDF</span>
           </button>
@@ -78,7 +78,7 @@
             <do-categories-tree
               class="categories-tree"
               (displayedCategoriesListChange)="displayedAccountCategoriesGuv = $event"
-              [accountCategories]="accountCategoriesGuv[selectedRefObjectId]"
+              [accountCategories]="accountCategoriesGuv"
             >
             </do-categories-tree>
             <do-buha-review-grid
@@ -97,7 +97,7 @@
             <do-categories-tree
               class="categories-tree"
               (displayedCategoriesListChange)="displayedAccountCategoriesBalance = $event"
-              [accountCategories]="accountCategoriesBalance[selectedRefObjectId]"
+              [accountCategories]="accountCategoriesBalance"
             >
             </do-categories-tree>
             <do-buha-review-grid
@@ -114,11 +114,12 @@
         @case (routesList.bpa) {
           <do-bpa-grid class="table-component columns-width" [bpaData]="bpaData()"> </do-bpa-grid>
         }
+        <!--     SUSA CREDITORS DEBITORS-->
         @default {
           <do-buha-review-grid
             class="table-component columns-width"
             [refObjectId]="selectedRefObjectId"
-            [totals]="accountTotals[selectedRefObjectId]"
+            [totalsGraphql]="susaData()?.accounts"
             [datesList]="datesList"
             [activeYear]="activeYear"
           >

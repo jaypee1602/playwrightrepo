@@ -29,6 +29,7 @@ if (environment.production) {
       metaReducers: fromStore.metaReducers,
     }),
     TranslateModule.forRoot({
+      defaultLanguage: 'de',
       loader: {
         provide: TranslateLoader,
         useClass: CustomTranslateLoader,

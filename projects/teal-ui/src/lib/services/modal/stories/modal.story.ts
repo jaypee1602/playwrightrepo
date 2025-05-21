@@ -3,7 +3,7 @@ import { Component, Inject } from '@angular/core';
 import { TealUIButtonComponent, TealUIModalContentComponent, TealUIModalService } from '@teal-ui';
 
 @Component({
-  selector: 'storybook-modal',
+  selector: 'tealui-storybook-modal',
   standalone: true,
   imports: [CommonModule],
   template: ` <p>Hello {{ data.name }}</p> `,
@@ -23,12 +23,12 @@ export class StorybookModalComponent implements TealUIModalContentComponent<{ na
 }
 
 @Component({
-  selector: 'storybook-modal-button',
+  selector: 'tealui-storybook-modal-button',
   standalone: true,
   imports: [CommonModule, TealUIButtonComponent],
   template: `<tealui-button (click)="openModal()">Open Modal</tealui-button>`,
 })
-export class StorybookModalButton {
+export class StorybookModalButtonComponent {
   constructor(private modalService: TealUIModalService) {}
 
   openModal() {

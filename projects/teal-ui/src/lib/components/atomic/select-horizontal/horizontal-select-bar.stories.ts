@@ -6,7 +6,6 @@ import { TealUIHorizontalSelectBarComponent } from '@teal-ui';
 const meta: Meta<TealUIHorizontalSelectBarComponent> = {
   title: 'Atomic/Select Horizontal',
   component: TealUIHorizontalSelectBarComponent,
-  tags: ['autodocs'],
   argTypes: {
     options: {
       control: { type: 'object' },
@@ -16,7 +15,7 @@ const meta: Meta<TealUIHorizontalSelectBarComponent> = {
       control: { type: 'text' },
       description: 'Value of the select',
     },
-    onSelectionChanged: { action: 'onSelectionChanged' },
+    selectionChanged: { action: 'selectionChanged' },
   },
   args: {
     options: [
@@ -24,20 +23,22 @@ const meta: Meta<TealUIHorizontalSelectBarComponent> = {
       { value: '2', text: 'Option 2' },
       { value: '3', text: 'Option 3' },
     ],
-    onSelectionChanged: fn(),
+    selectionChanged: fn(),
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(canvasElement.querySelector('tealui-button[name="1"]'));
-    await waitFor(() => expect(args.onSelectionChanged).toHaveBeenNthCalledWith(1, '1'));
+    await waitFor(() => expect(args.selectionChanged).toHaveBeenNthCalledWith(1, '1'));
 
     await userEvent.click(canvasElement.querySelector('tealui-button[name=""]'));
-    await waitFor(() => expect(args.onSelectionChanged).toHaveBeenNthCalledWith(2, ''));
+    await waitFor(() => expect(args.selectionChanged).toHaveBeenNthCalledWith(2, ''));
 
     // check that disabled options do not trigger the event
-    expect(getComputedStyle(canvasElement.querySelector('tealui-button[name="5"]')).pointerEvents).toBe('none');
+    expect(getComputedStyle(canvasElement.querySelector('tealui-button[name="5"]')).pointerEvents).toBe(
+      'none',
+    );
 
     await userEvent.click(canvasElement.querySelector('tealui-button[name="2"]'));
-    await waitFor(() => expect(args.onSelectionChanged).toHaveBeenNthCalledWith(3, '2'));
+    await waitFor(() => expect(args.selectionChanged).toHaveBeenNthCalledWith(3, '2'));
 
     // jump away from the button to avoid focus on preview
     await userEvent.tab();

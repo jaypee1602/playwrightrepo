@@ -2,74 +2,116 @@ import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
-  EventEmitter,
+  effect,
+  ElementRef,
+  InjectionToken,
+  Injector,
+  input,
   Input,
+  model,
   OnDestroy,
-  Output,
+  Type,
   ViewChild,
   ViewContainerRef,
-  ElementRef,
-  Type,
-  Injector,
 } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 import { normalizeClassInput } from '../../../services/modal/utils';
 
-const popoverContent = cva([
-  'tealui-popover-content',
-  'tw-absolute tw-bg-white tw-overflow-x-hidden tw-overflow-y-auto tw-rounded-lg tw-shadow tw-ring-1 tw-ring-black/5 tw-p-2',
-], {
-  variants: {
-    width: {
-      'xxs': ['tw-max-w-44'],
-      'xs': ['tw-max-w-56'],
-      'sm': ['tw-max-w-64'],
-      'md': ['tw-max-w-72'],
-      'lg': ['tw-max-w-80'],
-      'xl': ['tw-max-w-96'],
-      '2xl': ['tw-max-w-2xl'],
-      '3xl': ['tw-max-w-3xl'],
+const popoverContent = cva(
+  [
+    'tealui-popover-content',
+    'tw-absolute tw-bg-white tw-overflow-x-hidden tw-overflow-y-auto tw-rounded-lg tw-shadow tw-ring-1 tw-ring-black/5 tw-p-2',
+  ],
+  {
+    variants: {
+      width: {
+        auto: [''],
+        xxs: ['tw-w-44'],
+        xs: ['tw-w-56'],
+        sm: ['tw-w-64'],
+        md: ['tw-w-72'],
+        lg: ['tw-w-80'],
+        xl: ['tw-w-96'],
+        '2xl': ['tw-w-2xl'],
+        '3xl': ['tw-w-3xl'],
+        full: ['tw-w-full'],
+      },
+      height: {
+        xxs: ['tw-max-h-44'],
+        xs: ['tw-max-h-56'],
+        sm: ['tw-max-h-64'],
+        md: ['tw-max-h-72'],
+        lg: ['tw-max-h-80'],
+        xl: ['tw-max-h-96'],
+        '2xl': ['tw-max-h-2xl'],
+        '3xl': ['tw-max-h-3xl'],
+      },
     },
-    height: {
-      'xxs': ['tw-max-h-44'],
-      'xs': ['tw-max-h-56'],
-      'sm': ['tw-max-h-64'],
-      'md': ['tw-max-h-72'],
-      'lg': ['tw-max-h-80'],
-      'xl': ['tw-max-h-96'],
-      '2xl': ['tw-max-h-2xl'],
-      '3xl': ['tw-max-h-3xl'],
-    }
+    defaultVariants: {
+      width: 'auto',
+      height: '3xl',
+    },
   },
-  defaultVariants: {
-    width: 'sm',
-    height: 'md',
-  },
-});
+);
 
 export type PopoverPanelProps = VariantProps<typeof popoverContent>;
+
+export type ClosePopoverFunction = () => void;
+
+export const POPOVER_DATA = new InjectionToken('POPOVER_DATA');
+export interface PopoverData<T> {
+  data: T;
+  closePopover: ClosePopoverFunction;
+}
 
 @Component({
   selector: 'tealui-popover',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div #trigger class="popover-trigger" (click)="togglePopover($event)">
+    <div
+      #trigger
+      class="popover-trigger tw-bg-inherit"
+      tabindex="0"
+      (click)="togglePopover($event)"
+      (keypress.enter)="togglePopover($event)"
+    >
       <ng-content></ng-content>
     </div>
   `,
+  host: {
+    class: 'tw-bg-inherit',
+  },
 })
 export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
-  @Input() contentClass!: Type<any>; // The class of the content to render
-  @Input() contentData?: T; // Data to pass to the content class
-  @Output() close = new EventEmitter<any>(); // Emits the value when the popover closes
-
   @ViewChild('trigger', { static: true }) trigger!: ElementRef;
+
+  // Have to use Input() here to allow static analysis to work
+  @Input() contentClass!: Type<unknown>; // The class of the content to render
+  @Input() contentData?: T; // Data to pass to the content class
+
+  open = model(false); // Whether the popover is open or not
+
+  disabled = input(false); // Whether the popover is disabled or not
+  width = input<PopoverPanelProps['width']>('sm');
 
   private overlayRef!: OverlayRef;
   private componentRef;
 
-  constructor(private overlay: Overlay, private viewContainerRef: ViewContainerRef) { }
+  constructor(
+    private overlay: Overlay,
+    private viewContainerRef: ViewContainerRef,
+  ) {
+    effect(() => {
+      if (this.open()) {
+        this._openPopover();
+      } else {
+        this._closePopover();
+      }
+    });
+  }
 
   ngAfterViewInit(): void {
     const positionStrategy = this.overlay
@@ -78,28 +120,30 @@ export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
       .withFlexibleDimensions(false)
       .withPositions([
         {
-          originX: 'center',
+          originX: 'start',
           originY: 'bottom',
-          overlayX: 'center',
+          overlayX: 'start',
           overlayY: 'top',
           offsetY: 8,
-          offsetX: 8,
+          offsetX: 0,
         },
         {
-          originX: 'center',
+          originX: 'start',
           originY: 'bottom',
-          overlayX: 'center',
+          overlayX: 'start',
           overlayY: 'top',
           offsetY: 8,
-          offsetX: 8,
+          offsetX: 0,
         },
       ]);
 
     const overlayConfig = new OverlayConfig({
       hasBackdrop: true,
       backdropClass: ['tw-fixed', 'tw-inset-0', 'tw-bg-transparent', 'tw-opacity-100'],
-      panelClass: normalizeClassInput(popoverContent({})),
+      panelClass: normalizeClassInput(popoverContent()),
       positionStrategy,
+      scrollStrategy: this.overlay.scrollStrategies.reposition(),
+      width: this.width() === 'auto' ? this.trigger.nativeElement.offsetWidth : undefined,
     });
 
     this.overlayRef = this.overlay.create(overlayConfig);
@@ -108,24 +152,32 @@ export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
   }
 
   togglePopover(event: Event): void {
+    if (this.disabled()) return;
+
     event.stopPropagation();
-    if (this.overlayRef.hasAttached()) {
-      this.closePopover();
-    } else {
-      this.openPopover();
-    }
+    const open = !this.overlayRef.hasAttached();
+    this.open.update(() => open);
   }
 
-  openPopover(): void {
+  _openPopover(): void {
+    if (this.disabled()) return;
+
     if (!this.contentClass) {
       throw new Error('Content class is required to open the popover.');
     }
 
+    const pv: PopoverData<T> = {
+      data: this.contentData,
+      closePopover: this.closePopover.bind(this),
+    };
+
     const injector = Injector.create({
       providers: [
-        { provide: 'data', useValue: this.contentData },
-        // { provide: 'value', useValue: this.value }
-      ]
+        {
+          provide: POPOVER_DATA,
+          useValue: pv,
+        },
+      ],
     });
 
     const portal = new ComponentPortal(this.contentClass, this.viewContainerRef, injector);
@@ -134,17 +186,19 @@ export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
     // Listen for a value when the popover closes
     if (this.componentRef.instance['onClose']) {
       this.componentRef.instance['onClose'].subscribe(() => {
-        this.closePopover(true);
+        this.closePopover();
       });
     }
   }
 
-  closePopover(emit = false): void {
+  _closePopover(): void {
     if (this.overlayRef.hasAttached()) {
-      const value = this.componentRef.instance.data
       this.overlayRef.detach();
-      if (emit) this.close.emit(value);
     }
+  }
+
+  closePopover(): void {
+    this.open.update(() => false);
   }
 
   ngOnDestroy(): void {

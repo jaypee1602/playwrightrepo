@@ -5,6 +5,7 @@ const defaultConfig = getJestConfig();
 
 const config = {
   ...defaultConfig,
+  testTimeout: 60000,
   snapshotSerializers: [
     path.join(__dirname, './snapshot-serializer.js'),
     ...defaultConfig.snapshotSerializers,

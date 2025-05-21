@@ -1,17 +1,63 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Composite/Filter Menu _Date smoke-test 1`] = `
+<storybook-root>
+  <tealui-filter-menu>
+    <tealui-popover class="tw-bg-inherit">
+      <div tabindex="0"
+           class="popover-trigger tw-bg-inherit"
+      >
+        <tealui-button size="small"
+                       ghost="true"
+                       icon="monoFilterAlt"
+                       class="tw-ml-1 active ghost secondary small tealui-button icon-only"
+                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       disabled="true"
+                       aria-disabled="true"
+                       role="button"
+        >
+          <ng-icon role="img"
+                   class="icon leading-icon"
+                   aria-hidden="true"
+          >
+            <svg viewbox="0 0 24 24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm2 5a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1zm2 5a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                    fill="currentColor"
+              >
+              </path>
+            </svg>
+          </ng-icon>
+          <div class="content">
+          </div>
+        </tealui-button>
+      </div>
+    </tealui-popover>
+  </tealui-filter-menu>
+</storybook-root>
+`;
+
 exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       size="small"
+    <tealui-popover class="tw-bg-inherit">
+      <div tabindex="0"
+           class="popover-trigger tw-bg-inherit"
+      >
+        <tealui-button size="small"
                        ghost="true"
                        icon="monoFilterAlt"
                        class="tw-ml-1 ghost grey small tealui-button icon-only"
-                       active="false"
-                       type="button"
+                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       disabled="true"
+                       aria-disabled="true"
+                       role="button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -27,80 +73,8 @@ exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
               </path>
             </svg>
           </ng-icon>
-          <span class="content">
-          </span>
-        </tealui-button>
-      </div>
-    </tealui-popover>
-  </tealui-filter-menu>
-</storybook-root>
-`;
-
-exports[`Composite/Filter Menu Date smoke-test 1`] = `
-<storybook-root>
-  <tealui-filter-menu>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       size="small"
-                       ghost="true"
-                       icon="monoFilterAlt"
-                       class="tw-ml-1 ghost grey small tealui-button icon-only"
-                       active="false"
-                       type="button"
-        >
-          <ng-icon role="img"
-                   class="icon leading-icon"
-                   aria-hidden="true"
-          >
-            <svg viewbox="0 0 24 24"
-                 fill="none"
-                 xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm2 5a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1zm2 5a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
-                    fill="currentColor"
-              >
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </tealui-button>
-      </div>
-    </tealui-popover>
-  </tealui-filter-menu>
-</storybook-root>
-`;
-
-exports[`Composite/Filter Menu Multi smoke-test 1`] = `
-<storybook-root>
-  <tealui-filter-menu>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       size="small"
-                       ghost="true"
-                       icon="monoFilterAlt"
-                       class="tw-ml-1 ghost grey small tealui-button icon-only"
-                       active="false"
-                       type="button"
-        >
-          <ng-icon role="img"
-                   class="icon leading-icon"
-                   aria-hidden="true"
-          >
-            <svg viewbox="0 0 24 24"
-                 fill="none"
-                 xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm2 5a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1zm2 5a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
-                    fill="currentColor"
-              >
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
+          <div class="content">
+          </div>
         </tealui-button>
       </div>
     </tealui-popover>
@@ -111,15 +85,20 @@ exports[`Composite/Filter Menu Multi smoke-test 1`] = `
 exports[`Composite/Filter Menu Number smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       size="small"
+    <tealui-popover class="tw-bg-inherit">
+      <div tabindex="0"
+           class="popover-trigger tw-bg-inherit"
+      >
+        <tealui-button size="small"
                        ghost="true"
                        icon="monoFilterAlt"
                        class="tw-ml-1 ghost grey small tealui-button icon-only"
-                       active="false"
-                       type="button"
+                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       disabled="true"
+                       aria-disabled="true"
+                       role="button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -135,8 +114,8 @@ exports[`Composite/Filter Menu Number smoke-test 1`] = `
               </path>
             </svg>
           </ng-icon>
-          <span class="content">
-          </span>
+          <div class="content">
+          </div>
         </tealui-button>
       </div>
     </tealui-popover>
@@ -147,15 +126,20 @@ exports[`Composite/Filter Menu Number smoke-test 1`] = `
 exports[`Composite/Filter Menu Select smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       size="small"
+    <tealui-popover class="tw-bg-inherit">
+      <div tabindex="0"
+           class="popover-trigger tw-bg-inherit"
+      >
+        <tealui-button size="small"
                        ghost="true"
                        icon="monoFilterAlt"
                        class="tw-ml-1 ghost grey small tealui-button icon-only"
-                       active="false"
-                       type="button"
+                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       disabled="true"
+                       aria-disabled="true"
+                       role="button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -171,8 +155,8 @@ exports[`Composite/Filter Menu Select smoke-test 1`] = `
               </path>
             </svg>
           </ng-icon>
-          <span class="content">
-          </span>
+          <div class="content">
+          </div>
         </tealui-button>
       </div>
     </tealui-popover>
@@ -183,15 +167,20 @@ exports[`Composite/Filter Menu Select smoke-test 1`] = `
 exports[`Composite/Filter Menu Text smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       size="small"
+    <tealui-popover class="tw-bg-inherit">
+      <div tabindex="0"
+           class="popover-trigger tw-bg-inherit"
+      >
+        <tealui-button size="small"
                        ghost="true"
                        icon="monoFilterAlt"
                        class="tw-ml-1 ghost grey small tealui-button icon-only"
-                       active="false"
-                       type="button"
+                       aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       disabled="true"
+                       aria-disabled="true"
+                       role="button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -207,8 +196,8 @@ exports[`Composite/Filter Menu Text smoke-test 1`] = `
               </path>
             </svg>
           </ng-icon>
-          <span class="content">
-          </span>
+          <div class="content">
+          </div>
         </tealui-button>
       </div>
     </tealui-popover>

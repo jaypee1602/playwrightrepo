@@ -24,11 +24,9 @@ export enum JournalEntryOrderBy {
 export type AccountSheetParams = {
   unitId: number;
   accountNumber: number;
-  year: number;
-  month: number;
   limit: number;
-  orderBy: JournalEntryOrderBy;
-  order: PageOrder;
+  //
+  filterBy: JournalEntryOrderBy;
   //
   sortBy: JournalEntryOrderBy;
   sortDirection: PageOrder;
@@ -40,13 +38,56 @@ export type AccountSheetParams = {
   maxTaxQuota?: number | null;
   credit?: boolean | null;
   invoiceName?: string | null;
+  //
+  minDocumentDate?: string | null;
+  maxDocumentDate?: string | null;
+  minServiceDate?: string | null;
+  maxServiceDate?: string | null;
+  minUstvaDate?: string | null;
+  maxUstvaDate?: string | null;
 } & PageChangedEvent;
 
-export type AccountSheetSummaryParams = Pick<
+export type AccountSheetFetchParams = {
+  unitId: number;
+  accountNumber: number;
+  limit: number;
+  //
+  sortBy: JournalEntryOrderBy;
+  sortDirection: PageOrder;
+  //
+  taxType?: string[] | null;
+  minAmount?: number | null;
+  maxAmount?: number | null;
+  minTaxQuota?: number | null;
+  maxTaxQuota?: number | null;
+  credit?: boolean | null;
+  invoiceName?: string | null;
+  //
+  minDocumentDate?: Date | null;
+  maxDocumentDate?: Date | null;
+  minServiceDate?: Date | null;
+  maxServiceDate?: Date | null;
+  minUstvaDate?: Date | null;
+  maxUstvaDate?: Date | null;
+} & PageChangedEvent;
+
+export type AccountSheetSummaryParams = Pick<AccountSheetParams, 'unitId' | 'accountNumber' | 'filterBy'> & {
+  journalEntryPositionIds: string[];
+  minDocumentDate?: string | null;
+  maxDocumentDate?: string | null;
+  minServiceDate?: string | null;
+  maxServiceDate?: string | null;
+  minUstvaDate?: string | null;
+  maxUstvaDate?: string | null;
+};
+
+export type AccountSheetSummaryFetchParams = Pick<
   AccountSheetParams,
-  'unitId' | 'accountNumber' | 'orderBy' | 'year' | 'month'
+  'unitId' | 'accountNumber' | 'filterBy'
 > & {
   journalEntryPositionIds: string[];
+  year: number;
+  month: number;
 };
 
 export interface AccountSheetSummary {

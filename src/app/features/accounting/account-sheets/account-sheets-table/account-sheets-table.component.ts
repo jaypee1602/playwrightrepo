@@ -6,16 +6,20 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { TealUISort } from '@teal-ui';
-import { map, Observable } from 'rxjs';
+import { BehaviorSubject, map, Observable } from 'rxjs';
 import { AccountSheetParams, JournalEntryOrderBy } from '../account-sheets.interface';
 import { defaultParams } from '../default-parameters';
 import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
+import { DocumentDateFilter, DocumentDateFilterConfig } from './filters/document-date.filter.mixin';
 import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
+import { ServiceDateFilter, ServiceDateFilterConfig } from './filters/service-date.filter.mixin';
 import { TaxQuotaFilter, TaxQuotaFilterConfig } from './filters/tax-quota.filter.mixin';
 import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mixin';
 import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
+import { UstvaDateFilter, UstvaDateFilterConfig } from './filters/ustva-date.filter.mixin';
 import { applyMixins } from './utils/mix';
 import { positionToLineItem } from './utils/position-to-line-item';
+import { FilterMenuConfig } from 'projects/teal-ui/src/lib/components/composite/filter-menu/filter-menu.interface';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
@@ -64,6 +68,8 @@ export class AccountSheetsTableComponent implements OnInit {
 
   dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
+  emptyData$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+
   sortedDirection = TealUISort.Ascending;
   sortedKey = defaultParams.sortBy;
 
@@ -107,15 +113,18 @@ export class AccountSheetsTableComponent implements OnInit {
     );
   }
 
-  filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
-  filterTaxType = TaxTypeFilterConfig(this.translate, this.queryParameter);
-  filterTaxQuota = TaxQuotaFilterConfig(this.translate, this.queryParameter);
-  filterType = TypeFilterConfig(this.translate, this.queryParameter);
-  filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
-
   // setQueryParameter is required for the mixin to work
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any
   setQueryParameter(_: QueryParameterService<any>) {}
+
+  protected filterAmount: FilterMenuConfig;
+  protected filterTaxType: FilterMenuConfig;
+  protected filterTaxQuota: FilterMenuConfig;
+  protected filterType: FilterMenuConfig;
+  protected filterInvoiceName: FilterMenuConfig;
+  protected filterDocumentDate: FilterMenuConfig;
+  protected filterServiceDate: FilterMenuConfig;
+  protected filterUstvaDate: FilterMenuConfig;
 
   ngOnInit(): void {
     this.data
@@ -125,7 +134,18 @@ export class AccountSheetsTableComponent implements OnInit {
       )
       .subscribe((data: LineItem[]) => {
         this.dataSource.data = data;
+        this.emptyData$.next(data.length === 0);
       });
+
+    // Filter
+    this.filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
+    this.filterTaxType = TaxTypeFilterConfig(this.translate, this.queryParameter);
+    this.filterTaxQuota = TaxQuotaFilterConfig(this.translate, this.queryParameter);
+    this.filterType = TypeFilterConfig(this.translate, this.queryParameter);
+    this.filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
+    this.filterDocumentDate = DocumentDateFilterConfig(this.translate, this.queryParameter);
+    this.filterServiceDate = ServiceDateFilterConfig(this.translate, this.queryParameter);
+    this.filterUstvaDate = UstvaDateFilterConfig(this.translate, this.queryParameter);
   }
 
   isSelected(e: LineItem) {
@@ -189,6 +209,8 @@ export class AccountSheetsTableComponent implements OnInit {
     this.queryParameter.setParams({
       sortBy: value,
       sortDirection: direction === TealUISort.Ascending ? PageOrder.Ascending : PageOrder.Descending,
+      cursor: defaultParams.cursor,
+      pageType: defaultParams.pageType,
     });
   }
 }
@@ -199,4 +221,7 @@ applyMixins(AccountSheetsTableComponent, [
   TaxQuotaFilter,
   TypeFilter,
   InvoiceNameFilter,
+  DocumentDateFilter,
+  ServiceDateFilter,
+  UstvaDateFilter,
 ]);

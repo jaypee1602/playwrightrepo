@@ -1,40 +1,43 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { argsToTemplate, Meta, moduleMetadata, StoryObj } from '@storybook/angular';
-import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { userEvent, expect, within } from '@storybook/test';
 import { TealUIButtonComponent, TealUIPopoverComponent } from '@teal-ui';
 
 @Component({
-    selector: 'storybook-popover',
-    standalone: true,
-    imports: [CommonModule],
-    template: `
-    <ul>
-        <li>Lorem Ipsum</li>
-        <li>Lorem Ipsum</li>
-        <li>Lorem Ipsum</li>
-        <li>Lorem Ipsum</li>
+  selector: 'tealui-storybook-popover',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule],
+  template: `
+    <ul role="listbox">
+      <li>Lorem Ipsum</li>
+      <li>Lorem Ipsum</li>
+      <li>Lorem Ipsum</li>
+      <li>Lorem Ipsum</li>
     </ul>
-  `
+  `,
 })
 export class StorybookPopoverComponent {}
 
 @Component({
-    selector: 'storybook-popover-button',
-    standalone: true,
-    imports: [CommonModule, TealUIButtonComponent, TealUIPopoverComponent, StorybookPopoverComponent],
-    template: `
-      <tealui-popover [contentClass]="contentClass" (close)="handlePopoverClose($event)">
-          <tealui-button>Click Me!</tealui-button>
-      </tealui-popover>
-    `,
+  selector: 'tealui-storybook-popover-button',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, TealUIButtonComponent, TealUIPopoverComponent, StorybookPopoverComponent],
+  template: `
+    <tealui-popover [contentClass]="contentClass" (close)="handlePopoverClose($event)">
+      <tealui-button>Click Me!</tealui-button>
+    </tealui-popover>
+  `,
 })
-export class StorybookPopoverButton {
-    contentClass = StorybookPopoverComponent;
+export class StorybookPopoverButtonComponent {
+  contentClass = StorybookPopoverComponent;
 
-    handlePopoverClose(value: string): void {
-      console.log('Popover closed with value:', value);
-    }
+  handlePopoverClose(value: string): void {
+    // eslint-disable-next-line no-console
+    console.log('Popover closed with value:', value);
+  }
 }
 
 const meta: Meta<TealUIPopoverComponent<void>> = {
@@ -43,18 +46,16 @@ const meta: Meta<TealUIPopoverComponent<void>> = {
   parameters: {
     layout: 'centered',
   },
-  tags: ['autodocs'],
   decorators: [
     moduleMetadata({
-      imports: [StorybookPopoverButton],
+      imports: [StorybookPopoverButtonComponent],
     }),
   ],
-  argTypes: {
-  },
+  argTypes: {},
   render: (args) => ({
     props: args,
     template: `
-      <storybook-popover-button />
+      <tealui-storybook-popover-button />
     `,
   }),
 };
@@ -63,22 +64,21 @@ export default meta;
 type Story = StoryObj<TealUIPopoverComponent<void>>;
 
 export const Default: Story = {
-  // play: async ({ args, canvasElement }) => {
-  //   const canvas = within(canvasElement);
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvasElement.parentElement;
 
-  //   // check if the popover is closed
-  //   expect(canvasElement.querySelector('.tealui-popover-panel')).toBeNull();
+    // popover should not be visible
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(0);
 
-  //   // click the trigger
-  //   await userEvent.click(canvas.getByTestId('popover-trigger'));
+    await userEvent.click(canvas.getByRole('button'));
 
-  //   // check if the popover is open
-  //   expect(canvasElement.querySelector('.tealui-popover-panel')).not.toBeNull();
+    // List should be visible
+    expect(within(root).getByRole('listbox')).toBeDefined();
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(1);
 
-  //   // click outside
-  //   await userEvent.click(canvasElement.parentElement);
-
-  //   // check if the popover is closed
-  //   expect(canvasElement.querySelector('.tealui-popover-panel')).toBeNull();
-  // },
+    // click backdrop
+    await userEvent.click(root.querySelector('.cdk-overlay-backdrop'));
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(0);
+  },
 };

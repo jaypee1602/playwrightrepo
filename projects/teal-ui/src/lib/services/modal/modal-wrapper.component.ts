@@ -1,6 +1,7 @@
 import { OverlayRef } from '@angular/cdk/overlay';
 import { CommonModule } from '@angular/common';
 import {
+  AfterViewInit,
   Component,
   ComponentRef,
   ElementRef,
@@ -11,13 +12,12 @@ import {
   ViewChild,
   ViewContainerRef,
   ViewEncapsulation,
-  AfterViewInit,
 } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
+import { TealUIButtonComponent } from '../../components/atomic/button/button.component';
 import { TealUIModalContentComponent, TealUIModalOptions } from './modal.service';
 import { modalVariance } from './modal.variance';
 import { normalizeClassInput } from './utils';
-import { TealUIButtonComponent } from '../../components/atomic/button/button.component';
 
 type Data = unknown;
 type Return = unknown;
@@ -77,15 +77,15 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   options$ = new BehaviorSubject<TealUIModalOptions<Data> | null>(null);
 
-  private componentInstance?: TealUIModalContentComponent<any>;
+  private componentInstance?: TealUIModalContentComponent<unknown>;
   private resolve!: (value: Return | undefined) => void;
   protected isSubmitEnabled$ = of(true);
   protected showCancel$ = of(true);
   protected showSubmit = true;
 
   private pendingInit: {
-    component: Type<any>;
-    options: TealUIModalOptions<any>;
+    component: Type<unknown>;
+    options: TealUIModalOptions<unknown>;
     resolve: (value: Return | undefined) => void;
   } | null = null;
 
@@ -169,7 +169,10 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
   // make sure the modal is closed when the user presses the escape key
   @HostListener('document:keydown.escape', ['$event'])
   onEscape(event: KeyboardEvent) {
-    if (!this.options$.getValue()?.disableClose) this.onCancel();
+    if (!this.options$.getValue()?.disableClose) {
+      this.onCancel();
+      event.stopPropagation();
+    }
   }
 
   async onSubmit() {

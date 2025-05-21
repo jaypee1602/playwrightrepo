@@ -7,7 +7,6 @@ import { TealUIButtonGroupComponent } from './button-group/button-group.componen
 import { TealUIInfoCardComponent } from './info-card/info-card.component';
 import { TealUISkeletonComponent } from './skeleton/skeleton.component';
 import { TealUIEmptyComponent } from './empty/empty.component';
-import { TealUISelectComponent } from './select/select.component';
 import { TealUIHorizontalSelectBarComponent } from './select-horizontal/horizontal-select-bar.component';
 import { TealUISpinnerComponent } from './spinner/spinner.component';
 import { TealUISortComponent } from './sort/sort.component';
@@ -22,7 +21,6 @@ const components = [
   TealUISkeletonComponent,
   TealUISpinnerComponent,
   TealUIEmptyComponent,
-  TealUISelectComponent,
   TealUIHorizontalSelectBarComponent,
   TealUISortComponent,
   TealUIPopoverComponent,
@@ -33,4 +31,4 @@ const components = [
   imports: [CommonModule, ...components],
   exports: [...components],
 })
-export class TealUIAtomicComponentsModule { }
+export class TealUIAtomicComponentsModule {}

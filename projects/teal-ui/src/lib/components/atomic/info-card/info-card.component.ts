@@ -1,9 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
 import { provideIcons } from '../../../common/provide-icons';
-
 
 const infoCard = cva(['tealui-info-card'], {
   variants: {
@@ -35,6 +34,7 @@ export type InfoCardProps = VariantProps<typeof infoCard>;
 @Component({
   selector: 'tealui-info-card',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: 'info-card.component.html',
   styleUrls: ['./info-card.scss'],
   imports: [CommonModule, NgIcon],

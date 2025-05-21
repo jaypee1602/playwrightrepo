@@ -2,9 +2,12 @@
   "name": "teal-ui",
   "version": "0.0.1",
   "scripts": {
+    "lint": "ng lint teal-ui --eslint-config projects/teal-ui/eslint.config.js",
     "storybook": "echo 'Please run this command from the root of the frontend project'",
-    "test": "test-storybook --url http://localhost:6006",
-    "test:ci": "test-storybook --ci --url http://localhost:6006"
+    "test": "test-storybook --url=http://localhost:6006",
+    "test:update-snapshot": "npx concurrently -k -s first -n 'SB,TEST' 'npx http-server ../../dist/storybook/teal-ui --port 6007 --silent' 'npx wait-on tcp:localhost:6007 && npx test-storybook --url=http://localhost:6007 --updateSnapshot'",
+    "pretest:update-snapshot": "cd ./../.. && npx ng run teal-ui:build-storybook",
+    "test:ci": "test-storybook --verbose --ci --testTimeout=60000 --url=http://localhost:6006"
   },
   "devDependencies": {
     "@angular-builders/jest": "^18.0.0",
@@ -14,6 +17,7 @@
     "@ng-icons/heroicons": "^31.2.0",
     "@ng-icons/material-icons": "^31.2.0",
     "@ng-icons/mono-icons": "^31.2.0",
+    "@storybook/addon-a11y": "^8.6.12",
     "@types/jest": "^29.5.14",
     "autoprefixer": "^10.4.21",
     "class-variance-authority": "^0.7.1",
@@ -43,7 +47,8 @@
     "class-variance-authority": "^0.7.1"
   },
   "dependencies": {
-    "tslib": "^2.3.1"
+    "tslib": "^2.3.1",
+    "weekstart": "^2.0.0"
   },
   "sideEffects": false
 }

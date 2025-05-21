@@ -6,7 +6,8 @@
     <tealui-select
       class="filter-row-col filter-row-col-1"
       name="unitId"
-      [searchable]="true"
+      searchable="true"
+      clearable="false"
       width="full"
       [label]="'views.accountSheets.unit.unit' | translate"
       [placeholder]="'views.accountSheets.unit.select' | translate"
@@ -14,11 +15,12 @@
       [searchNoEntries]="'views.accountSheets.unit.notFound' | translate"
       [options]="units$ | async"
       [value]="unitId$ | async"
-      (onSelectionChanged)="updateQueryParameter('unitId', $event)"
+      (changed)="updateQueryParameter('unitId', $event)"
     />
     <tealui-select
       class="filter-row-col filter-row-col-2"
-      [searchable]="true"
+      searchable="true"
+      clearable="false"
       name="accountNumber"
       width="full"
       [label]="'views.accountSheets.account.account' | translate"
@@ -28,7 +30,7 @@
       [options]="accountNumbers$ | async"
       [loading]="loadingAccounts$ | async"
       [value]="accountNumber$ | async"
-      (onSelectionChanged)="updateQueryParameter('accountNumber', $event)"
+      (changed)="updateQueryParameter('accountNumber', $event)"
     />
     <do-account-sheets-navigator
       class="filter-row-col filter-row-col-3"
@@ -39,20 +41,24 @@
     <div class="filter-row-spacer"></div>
     <tealui-select
       class="filter-row-col filter-row-col-4"
-      name="orderBy"
+      name="filterBy"
       width="full"
-      [options]="orderBys"
-      [value]="orderBy$ | async"
-      (onSelectionChanged)="updateQueryParameter('orderBy', $event)"
+      searchable="false"
+      clearable="false"
+      [options]="filterBys"
+      [value]="filterBy$ | async"
+      (changed)="selectFilterBy($event)"
     />
     <tealui-select
       class="filter-row-col filter-row-col-5"
       name="year"
       width="full"
+      searchable="false"
+      clearable="false"
       [options]="years$ | async"
       [value]="year$ | async"
       [loading]="loadingYears$ | async"
-      (onSelectionChanged)="updateQueryParameter('year', $event)"
+      (changed)="selectYear($event)"
     />
   </div>
   <div class="account-row">
@@ -69,7 +75,7 @@
         fullWidth="true"
         [value]="month$ | async"
         [options]="months"
-        (onSelectionChanged)="updateQueryParameter('month', $event)"
+        (selectionChanged)="selectMonth($event)"
       />
     </ng-container>
     <div class="account-content">
@@ -77,8 +83,10 @@
       <ng-container *ngIf="(loading$ | async) === true">
         <tealui-spinner />
       </ng-container>
+
       <!-- Error -->
       <tealui-error [show]="(hasError$ | async) === true" [message]="errorMessage$ | async" />
+
       <!-- Parmaeters Missing -->
       <tealui-error
         [show]="
@@ -89,22 +97,11 @@
         image="assets/images/accounting/parmaters-missing.svg"
         [message]="'views.accountSheets.parmatersMissing' | translate"
       />
-      <!-- No Data -->
-      <tealui-error
-        [show]="
-          (parametersMissing$ | async) === false &&
-          (loading$ | async) === false &&
-          (hasError$ | async) === false &&
-          (emptyData$ | async) === true
-        "
-        image="assets/images/accounting/account-sheet-empty.svg"
-        [message]="'views.accountSheets.empty' | translate"
-      />
-      <!--  -->
+
       <!-- if must start with emtpyData because its the inital loading trigger -->
       <ng-container
         *ngIf="
-          (emptyData$ | async) === false &&
+          (emptyData$ | async) !== null &&
           (parametersMissing$ | async) === false &&
           (loading$ | async) === false &&
           (hasError$ | async) === false
@@ -122,9 +119,9 @@
     <ng-container *ngIf="(parametersMissing$ | async) === false">
       <do-account-sheets-footer
         [limit]="limit$"
-        (onLimitChange)="updateQueryParameter('limit', $event)"
+        (limitChanged)="updateQueryParameter('limit', $event)"
         [order]="order$"
-        (onOrderChange)="updateQueryParameter('order', $event)"
+        (orderChanged)="updateQueryParameter('order', $event)"
         [pageInfo]="pageInfo$"
       />
     </ng-container>

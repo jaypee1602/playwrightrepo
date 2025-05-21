@@ -53,7 +53,7 @@ const iconMap: Record<ToastProps['type'], string> = {
 export class TealUIToastComponent {
   @HostBinding('@enterLeaveAnimation') animate = true;
 
-  @Input() message = '';
+  @Input() message? = '';
 
   @Input() title = '';
 
@@ -73,9 +73,9 @@ export class TealUIToastComponent {
    */
   @Input() icon?: string;
 
-  @Output() onAction = new EventEmitter<void>();
+  @Output() actionPressed = new EventEmitter<void>();
 
-  @Output() onClose = new EventEmitter<void>();
+  @Output() closed = new EventEmitter<void>();
 
   @HostBinding('class') protected get classes() {
     return toast({ type: this.type });
@@ -92,13 +92,13 @@ export class TealUIToastComponent {
    * Triggers the action event, when the action button is clicked.
    */
   protected handleAction() {
-    this.onAction.emit();
+    this.actionPressed.emit();
   }
 
   /**
    * Triggers the close event, when the close button is clicked.
    */
   protected handleClose() {
-    this.onClose.emit();
+    this.closed.emit();
   }
 }

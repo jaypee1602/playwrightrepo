@@ -5,7 +5,6 @@ import { TealUISkeletonComponent } from '@teal-ui';
 const meta: Meta<TealUISkeletonComponent> = {
   title: 'Atomic/Skeleton',
   component: TealUISkeletonComponent,
-  tags: ['autodocs'],
   argTypes: {
     width: {
       options: ['small', 'medium', 'large', 'full'],

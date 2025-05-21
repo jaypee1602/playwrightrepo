@@ -8,7 +8,6 @@ const meta: Meta<TealUITooltipComponent> = {
   parameters: {
     layout: 'centered',
   },
-  tags: ['autodocs'],
   decorators: [
     moduleMetadata({
       imports: [TealUIButtonComponent],
@@ -16,7 +15,7 @@ const meta: Meta<TealUITooltipComponent> = {
   ],
   argTypes: {
     orientation: {
-      options: ["", 'left-top', 'left-bottom', 'right-top', 'right-bottom'],
+      options: ['', 'left-top', 'left-bottom', 'right-top', 'right-bottom'],
       control: { type: 'select' },
       description: 'Orientation of the tooltip panel',
     },
@@ -36,7 +35,7 @@ const meta: Meta<TealUITooltipComponent> = {
       </tealui-tooltip>
     `,
   }),
-  play: async ({ args, canvasElement }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     // check if the tooltip is closed
@@ -59,5 +58,4 @@ const meta: Meta<TealUITooltipComponent> = {
 export default meta;
 type Story = StoryObj<TealUITooltipComponent>;
 
-export const Default: Story = {
-};
+export const Default: Story = {};

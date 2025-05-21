@@ -4,17 +4,18 @@ TealUI is a comprehensive UI component library designed for Angular applications
 
 ## Table of Contents
 
+- [Table of Contents](#table-of-contents)
 - [Using a Component](#using-a-component)
 - [Storybook](#storybook)
-    - [Start Storybook](#start-storybook)
-    - [Team Access / Docker](#team-access--docker)
+  - [Start Storybook](#start-storybook)
+  - [Team Access / Docker](#team-access--docker)
 - [Icons](#icons)
-    - [Use Icons](#use-icons)
-    - [Integrate Icons in Your Component](#integrate-icons-in-your-component)
+  - [Use Icons](#use-icons)
+  - [Integrate Icons in Your Component](#integrate-icons-in-your-component)
 - [Component Types](#component-types)
-    - [Atomic Components](#atomic-components)
-    - [Composite Components](#composite-components)
-    - [Legacy Components](#legacy-components)
+  - [Atomic Components](#atomic-components)
+  - [Composite Components](#composite-components)
+  - [Legacy Components](#legacy-components)
 - [Testing](#testing)
 - [Adding a New Component](#adding-a-new-component)
 

@@ -1,69 +1,82 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, Type } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, EventEmitter, input, Output } from '@angular/core';
 import { TealUIButtonComponent } from '../../atomic/button/button.component';
 import { TealUIPopoverComponent } from '../../atomic/popover/popover.component';
 import { FilterMenuConfig } from './filter-menu.interface';
+import { TealUIDateFilterComponent } from './filters/date-filter.component';
 import { TealUINumberFilterComponent } from './filters/number-filter.component';
 import { TealUISelectFilterComponent } from './filters/select-filter.component';
 import { TealUIStringFilterComponent } from './filters/string-filter.component';
-import { TealUIFilterComponent } from './filters/filter.component';
 
 const ComponentMap = {
-    'number': TealUINumberFilterComponent,
-    'select': TealUISelectFilterComponent,
-    'string': TealUIStringFilterComponent,
+  date: TealUIDateFilterComponent,
+  number: TealUINumberFilterComponent,
+  select: TealUISelectFilterComponent,
+  string: TealUIStringFilterComponent,
+};
+
+export interface FilterPopoverData<
+  C extends FilterMenuConfig,
+  T = string | string[] | number[] | boolean[] | Date[] | string[],
+> {
+  config: C;
+  value: T;
+  submit: (value: T) => void;
 }
 
 @Component({
-    standalone: true,
-    imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
-    selector: 'tealui-filter-menu',
-    template: `
-        <tealui-popover [contentClass]="content" [contentData]="data">
-            <tealui-button class="tw-ml-1" size="small" [active]="active" [color]="color" ghost="true" icon="monoFilterAlt" />
-        </tealui-popover>
-    `
+  standalone: true,
+  imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'tealui-filter-menu',
+  template: `
+    <tealui-popover [contentClass]="content()" [contentData]="_popoverData()">
+      <tealui-button
+        class="tw-ml-1"
+        size="small"
+        [active]="active()"
+        [color]="color"
+        ghost="true"
+        icon="monoFilterAlt"
+      />
+    </tealui-popover>
+  `,
 })
-export class TealUIFilterMenuComponent<C extends FilterMenuConfig, T = string | number[] | boolean[] | Date[] | string[]> {
+export class TealUIFilterMenuComponent<
+  C extends FilterMenuConfig,
+  T = string | string[] | number[] | boolean[] | Date[] | string[],
+> {
+  filter = input<C>();
+  value = input<T | undefined>();
 
-    content!: Type<TealUIFilterComponent<T, C>>;
+  content = computed(() => ComponentMap[this.filter().type]);
 
-    @Input()
-    filter: FilterMenuConfig;
+  active = computed(() => {
+    const value = this.value();
+    let _value: T[] = Array.isArray(value) ? value : [value];
+    _value = _value.filter((v) => v !== undefined && v !== null);
+    return _value.length > 0;
+  });
 
-    @Input()
-    value: T | undefined;
+  /**
+   *
+   */
+  @Output() changed = new EventEmitter<T>();
 
-    /**
-     * 
-     */
-    @Output() change = new EventEmitter<T>();
+  get color() {
+    return this.active() ? 'secondary' : 'grey';
+  }
 
-    get color() {
-        return this.active ? "secondary" : "grey";
-    }
+  // Popover
+  protected _popoverData = computed<FilterPopoverData<C, T>>(() => ({
+    config: this.filter(),
+    value: this.value(),
+    submit: (value: T) => {
+      this.changed.emit(value);
+    },
+  }));
 
-    get active() {
-        let _value = Array.isArray(this.value) ? this.value : [this.value];
-        _value = _value.filter((v) => v !== undefined && v !== null);
-        return _value.length > 0;
-    }
-
-    get data() {
-        return {
-            filter: this.filter,
-            value: this.value,
-            submit: this.handleSubmit.bind(this)
-        }
-    }
-
-    ngAfterViewInit() {
-        const component: Type<TealUIFilterComponent<T, C>> = ComponentMap[this.filter.type];
-        this.content = component;
-    }
-
-    handleSubmit(value: any) {
-        this.change.emit(value);
-    }
-
+  handleSubmit(value: T) {
+    this.changed.emit(value);
+  }
 }

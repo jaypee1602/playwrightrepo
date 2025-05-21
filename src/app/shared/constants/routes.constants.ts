@@ -21,6 +21,7 @@ export const routesList = {
   matching: 'matching',
   usersRights: 'users-rights',
   usersRoles: 'users-roles',
+  emailUploadManagement: 'email-upload-management',
   permissions: 'permissions',
   users: 'users',
   payInfoUnit: 'pay-info-unit',

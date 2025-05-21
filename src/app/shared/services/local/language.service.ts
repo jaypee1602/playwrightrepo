@@ -7,20 +7,20 @@ import { LocalStoreService } from './local-store.service';
   providedIn: 'root',
 })
 export class LanguageService {
-  defaultLanguage = 'de';
-
   constructor(
     private translate: TranslateService,
-    private store: LocalStoreService,
+    private storeService: LocalStoreService,
   ) {}
 
-  setCurrentLocale(): void {
-    this.translate.setDefaultLang(this.defaultLanguage);
-    this.translate.use(this.defaultLanguage);
+  init() {
+    const lang = this.storeService.getPersisted(STORED_LANGUAGE);
+    if (lang) {
+      this.translate.use(lang);
+    }
   }
 
   getCurrentLocale(): string {
-    return this.store.getPersisted(STORED_LANGUAGE);
+    return this.translate.currentLang;
   }
 
   getMonthByNumber(month: number): string {

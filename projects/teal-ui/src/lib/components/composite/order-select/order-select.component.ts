@@ -1,65 +1,68 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { TealUISelectComponent } from '../../atomic/select/select.component';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { TealUISelectComponent, TealUISelectOption } from '../../form/select/select.component';
+
+function parsePageOrder(value: string | undefined): PageOrder {
+  if (value === undefined || value === null) {
+    return PageOrder.Ascending;
+  }
+
+  return value === PageOrder.Descending ? PageOrder.Descending : PageOrder.Ascending;
+}
 
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tealui-order-select',
-  templateUrl: './order-select.component.html',
-  styleUrls: ['./order-select.component.scss'],
+  template: `
+    <tealui-select
+      ghost="true"
+      clearable="false"
+      popoverWidth="auto"
+      checkmark="false"
+      [name]="name()"
+      [cut]="cut"
+      [options]="displayedOrders()"
+      [value]="order()?.toString()"
+      (changed)="handleChange($event)"
+    />
+  `,
   imports: [CommonModule, TealUISelectComponent],
 })
 export class TealUIOrderSelectComponent {
-  orders = [
-    { value: PageOrder.Ascending, text: 'Ascending' },
-    { value: PageOrder.Descending, text: 'Descending' },
-  ];
+  name = input('order');
 
-  _labelAscending = 'Ascending';
-  _labelDescending = 'Descending';
+  order = input(PageOrder.Ascending, { transform: parsePageOrder });
 
-  /*
-   * The label for the ascending order.
+  labelAscending = input.required<string>();
+  labelDescending = input.required<string>();
+
+  /**
+   * Event emitted when the order changes.
    */
-  @Input() set labelAscending(value: string) {
-    this._labelAscending = value;
-    this.updateOrders();
-  }
+  orderChanged = output<PageOrder>();
 
-  /*
-   * The label for the descending
-   */
-  @Input() set labelDescending(value: string) {
-    this._labelDescending = value;
-    this.updateOrders();
-  }
-
-  /*
-   * Updates the orders with the current labels.
-   */
-  private updateOrders(): void {
-    this.orders = [
-      { value: PageOrder.Ascending, text: this._labelAscending },
-      { value: PageOrder.Descending, text: this._labelDescending },
+  displayedOrders = computed(() => {
+    return [
+      { value: PageOrder.Ascending, text: this.labelAscending() },
+      { value: PageOrder.Descending, text: this.labelDescending() },
     ];
-  }
+  });
+
+  cut = ((items: TealUISelectOption[]) => {
+    const _items = items?.filter((item) => item?.value !== undefined);
+    const selected = _items?.length > 0 ? _items[0].value : this.order();
+    const translated = selected === PageOrder.Ascending ? this.labelAscending() : this.labelDescending();
+    return translated;
+  }).bind(this);
 
   /**
-   * The current order.
+   * Handle the order change.
+   * @param value The new order.
    */
-  @Input() order: PageOrder;
-
-  /**
-   * The event emitter for when the order changes.
-   */
-  @Output() onOrderChange = new EventEmitter<PageOrder>();
-
-  /**
-   * Handles the change event.
-   * @param param0 {PageOrder} The new order.
-   */
-  protected handleChange([value]: [PageOrder]): void {
-    this.onOrderChange.emit(value);
+  handleChange([value]: [string]): void {
+    const next = parsePageOrder(value);
+    this.orderChanged.emit(next);
   }
 }
