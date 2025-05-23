@@ -43,13 +43,6 @@ export class BanksEffects {
     ),
   );
 
-  RefreshBankConnectionSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.RefreshBankConnectionSuccess),
-      map(() => EntityActions.PaymentsActions.PaymentsLoad()),
-    ),
-  );
-
   BatchPaymentsUpdateSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.PaymentsActions.BatchPaymentsUpdateSuccess),
