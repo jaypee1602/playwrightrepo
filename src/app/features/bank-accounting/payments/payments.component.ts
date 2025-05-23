@@ -1,6 +1,6 @@
 import { Component, computed, HostListener, signal, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { finalize, forkJoin, Observable, throwError } from 'rxjs';
+import { finalize, forkJoin, Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import {
@@ -26,8 +26,6 @@ import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
 import { PaymentsGridComponent } from '@app/features/bank-accounting/payments/payments-grid/payments-grid.component';
 import { ActionItem, ActionItemsEnum } from '@app/shared/models/actionItems.model';
 import { ActionItemsFacadeService } from '@app/shared/services/facade';
-import { Message } from '@stomp/stompjs';
-import { RxStompService } from '@app/shared/services/socket/rx-stomp.service';
 
 export interface PartialPaymentAccount {
   id: number;
@@ -107,7 +105,6 @@ export class PaymentsComponent {
     private actionItemsFacadeService: ActionItemsFacadeService,
     private actionItemsApiService: ActionItemsApiService,
     private finApiService: FinApiService,
-    private rxStompService: RxStompService,
   ) {
     this.loadActionItems();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -129,16 +126,6 @@ export class PaymentsComponent {
       });
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     this.checkForCallbackAfterAuth();
-
-    this.rxStompService.watch('/topic/time').subscribe((message: Message) => {
-      try {
-        const response = JSON.parse(message.body);
-        // DEBUG
-        console.warn(response);
-      } catch {
-        throwError(() => "Response body isn't Json type");
-      }
-    });
   }
 
   @HostListener('window:beforeunload', ['$event'])
