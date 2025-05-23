@@ -79,6 +79,7 @@ export class SocketService {
     this.rxStompService.watch('/user/topic/bankImport').subscribe((message: Message) => {
       try {
         const response: BankImportForWS = JSON.parse(message.body);
+        console.warn('debug', response);
 
         if (response.errorCode) {
           this.formWizardService.bankImportFailed$.next(true);
