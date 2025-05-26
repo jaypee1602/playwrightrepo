@@ -7,7 +7,7 @@ const buttonGroup = cva(['tealui-button-group', 'tw-block tw-h-fit', ''], {
     width: {
       full: ['tw-flex tw-justify-start'],
       fill: ['tw-flex tw-justify-stretch'],
-      auto: ['*:!tw-inline-flex tw-w-fit *:!tw-px-1.5'],
+      auto: ['*:!tw-inline-flex *:!tw-h-full tw-w-fit *:!tw-px-1.5'],
     },
     color: {
       primary: ['tw-border-teal-850'],
@@ -20,13 +20,13 @@ const buttonGroup = cva(['tealui-button-group', 'tw-block tw-h-fit', ''], {
       none: ['tw-border-0'],
       top: ['tw-border-t tw-border-l-0 tw-border-r-0 tw-border-b-0'],
       bottom: ['tw-border-b tw-border-l-0 tw-border-r-0 tw-border-t-0 *:!tw-bg-transparent *:!tw-border-t'],
-      all: ['tw-border tw-rounded-lg'],
+      all: ['tw-border tw-rounded-lg tw-p-0.5'],
     },
     spacing: {
-      none: ['tw-gap-x-0'],
-      small: ['tw-gap-x-1'],
-      medium: ['tw-gap-x-2'],
-      large: ['tw-gap-x-4'],
+      none: ['tw-gap-x-0 tw-space-x-0'],
+      small: ['tw-gap-x-1 tw-space-x-1'],
+      medium: ['tw-gap-x-2 tw-space-x-2'],
+      large: ['tw-gap-x-4 tw-space-x-4'],
     },
   },
   compoundVariants: [

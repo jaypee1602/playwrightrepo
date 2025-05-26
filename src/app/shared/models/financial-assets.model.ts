@@ -13,7 +13,7 @@ export interface FinancialAsset {
   acquisitionLocation?: string;
   description?: string;
   archived?: boolean;
-  imageURL?: string;
+  imageUrl?: string;
   imageId?: string;
   attachedInformationUnits?: AttachedInformationUnit[];
 }

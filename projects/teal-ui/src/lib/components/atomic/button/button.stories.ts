@@ -29,6 +29,11 @@ const meta: Meta<TealUIButtonComponent> = {
       defaultValue: false,
       description: 'If the button is disabled',
     },
+    loading: {
+      control: { type: 'boolean' },
+      defaultValue: false,
+      description: 'If the button is loading',
+    },
     ghost: {
       control: { type: 'boolean' },
       defaultValue: false,
@@ -187,6 +192,18 @@ export const Disabled: Story = {
   },
   play: async ({ canvasElement }) => {
     expect(getComputedStyle(canvasElement.querySelector('tealui-button')).pointerEvents).toBe('none');
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    icon: 'matPlus',
+    loading: true,
+  },
+  play: async ({ canvasElement }) => {
+    // expect(getComputedStyle(canvasElement.querySelector('tealui-button')).pointerEvents).toBe('none');
   },
 };
 

@@ -67,15 +67,23 @@ export const hostVariance = cva(
 
 export const inputVariance = cva(
   [
-    'tw-flex-1 tw-inline tw-py-2 tw-pl-2 tw-pr-0',
+    'tw-flex-1 tw-inline tw-pl-2 tw-pr-0',
     '!tw-outline-none !tw-border-none',
     'tw-bg-transparent tw-text-inherit',
     'tw-cursor-[inherit]',
     'tw-appearance-none',
   ],
   {
-    variants: {},
-    defaultVariants: {},
+    variants: {
+      height: {
+        small: ['tw-py-1.5'],
+        medium: ['tw-py-2'],
+        large: ['tw-py-3'],
+      },
+    },
+    defaultVariants: {
+      height: 'medium',
+    },
   },
 );
 
@@ -124,3 +132,4 @@ export const hintVariance = cva(
 );
 
 export type InputProps = VariantProps<typeof hostVariance>;
+export type InputInputProps = VariantProps<typeof inputVariance>;

@@ -14,7 +14,7 @@ import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/das
 import { MoveableWidgetsService } from './temp/moveable-widgets/moveable-widgets.service';
 import { FinancialAssetsWrapperComponent } from './temp/financial-assets-wrapper/financial-assets-wrapper.component';
 
-import { FinancialAssetsDashboardCardComponent } from './temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
+// import { FinancialAssetsDashboardCardComponent } from './temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets-wrapper/moveable-wealth-widgets.service';
 
 import { DashboardService } from './dashboard.service';
@@ -31,7 +31,7 @@ import { TealUIButtonComponent } from '@teal-ui';
     SharedModule,
     MatTabsModule,
     DashboardGeneralModule,
-    FinancialAssetsDashboardCardComponent,
+    // FinancialAssetsDashboardCardComponent,
     DashboardRoutingModule,
     DashboardRefObjectModule,
     LDashboardRefObjectModule,

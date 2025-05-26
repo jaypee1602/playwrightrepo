@@ -38,14 +38,14 @@ type Return = unknown;
         <h2 id="modal-title" class="tw-text-base tw-mt-1 !tw-font-medium">{{ (options$ | async)?.title }}</h2>
         <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
       </div>
-      <div class="tw-max-h-[80%] tw-overflow-y-auto tw-pt-1">
+      <div class="tw-max-h-[80%] tw-overflow-y-auto tw-pt-1 tw-pr-4 -tw-mr-2">
         @if ((options$ | async)?.description) {
           <p class="tw-text-sm tw-font-normal">{{ (options$ | async)?.description }}</p>
         } @else {
           <ng-template #modalContent></ng-template>
         }
       </div>
-      <div class="tw-mt-6 tw-flex tw-justify-end tw-gap-2">
+      <div class="tw-mt-6 tw-pr-2 tw-flex tw-justify-end tw-gap-2">
         <tealui-button
           color="secondary"
           ghost="true"
@@ -54,9 +54,19 @@ type Return = unknown;
           >{{ (options$ | async)?.closeLabel || 'Close' }}
         </tealui-button>
         <tealui-button
+          *ngIf="(showEdit$ | async) === true && (isEditing$ | async) !== true"
+          color="secondary"
+          [disabled]="(isEditEnabled$ | async) !== true"
+          [loading]="(isEditing$ | async) === true"
+          (click)="onEdit()"
+        >
+          {{ (options$ | async)?.editLabel || 'Edit' }}
+        </tealui-button>
+        <tealui-button
+          *ngIf="(showSubmit && (showEdit$ | async) !== true) || (isEditing$ | async) === true"
           [color]="(options$ | async)?.color"
-          *ngIf="showSubmit"
           [disabled]="(isSubmitEnabled$ | async) !== true"
+          [loading]="(isSubmiting$ | async) === true"
           (click)="onSubmit()"
         >
           {{ (options$ | async)?.submitLabel || 'Save' }}
@@ -81,8 +91,15 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   private componentInstance?: TealUIModalContentComponent<unknown>;
   private resolve!: (value: Return | undefined) => void;
-  protected isSubmitEnabled$ = of(true);
+
   protected showCancel$ = of(true);
+
+  protected isEditEnabled$ = of(true);
+  protected isEditing$ = new BehaviorSubject<boolean>(false);
+  protected showEdit$ = of(false);
+
+  protected isSubmitEnabled$ = of(true);
+  protected isSubmiting$ = new BehaviorSubject<boolean>(false);
   protected showSubmit = true;
 
   private pendingInit: {
@@ -91,7 +108,7 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     resolve: (value: Return | undefined) => void;
   } | null = null;
 
-  constructor(private hostRef: ElementRef<HTMLElement>) {}
+  constructor(private hostRef: ElementRef<HTMLElement>) { }
 
   get modalClass(): string {
     const options = this.options$.getValue();
@@ -123,6 +140,7 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     this.options$.next({
       closeLabel: 'Close',
       submitLabel: 'Save',
+      editLabel: 'Edit',
       hasBackdrop: true,
       backdropClass: '',
       panelClass: '',
@@ -163,6 +181,19 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
       this.isSubmitEnabled$ = this.componentInstance.canSubmit;
     }
 
+    // allow the edit button to be disabled
+    if (typeof this.componentInstance.canEdit === 'boolean') {
+      this.isEditEnabled$ = of(this.componentInstance.canEdit);
+    } else if (this.componentInstance.canEdit instanceof Observable) {
+      this.isEditEnabled$ = this.componentInstance.canEdit;
+    }
+
+    if (typeof this.componentInstance.showEdit === 'boolean') {
+      this.showEdit$ = of(this.componentInstance.showEdit);
+    } else if (this.componentInstance.showEdit instanceof Observable) {
+      this.showEdit$ = this.componentInstance.showEdit;
+    }
+
     this.overlayRef?.backdropClick().subscribe(() => {
       if (!this.options$.getValue()?.disableClose) this.onCancel();
     });
@@ -183,9 +214,23 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
       this.onCancel();
       return;
     }
+
+    this.isEditing$.next(false);
+    this.isSubmiting$.next(true);
     const result = await this.componentInstance.submit();
+    this.isSubmiting$.next(false);
+
     this.resolve(result);
     this.cleanup();
+  }
+
+  async onEdit() {
+    if (!this.componentInstance) {
+      return;
+    }
+
+    this.isEditing$.next(true);
+    this.componentInstance.edit();
   }
 
   onCancel() {

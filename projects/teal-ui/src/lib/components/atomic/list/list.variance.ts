@@ -13,14 +13,15 @@ export const ListVariance = cva([], {
 });
 
 export const ListItemVariance = cva(
-  ['tw-flex tw-items-center tw-flex-row tw-gap-3', 'tw-rounded-lg tw-outline tw-outline-1'],
+  ['tw-flex tw-items-center tw-flex-row tw-gap-3', 'tw-rounded-lg tw-border tw-border-1'],
   {
     variants: {
       color: {
-        primary: ['tw-outline-teal-850 tw-fill-teal-850'],
-        danger: ['tw-outline-tomato-700 tw-fill-tomato-700'],
-        warning: ['tw-outline-banana-600 tw-fill-banana-600'],
-        grey: ['tw-outline-teal-grey-800 tw-fill-teal-grey-800'],
+        primary: ['tw-border-solid tw-border-teal-850 tw-fill-teal-850'],
+        danger: ['tw-border-solid tw-border-tomato-700 tw-fill-tomato-700'],
+        warning: ['tw-border-solid tw-border-banana-600 tw-fill-banana-600'],
+        grey: ['tw-border-solid tw-border-teal-grey-800 tw-fill-teal-grey-800'],
+        "grey-dashed": ['tw-border-dashed tw-border-teal-grey-500 tw-fill-teal-grey-600 !tw-text-teal-grey-600'],
       },
       disabled: {
         true: '',

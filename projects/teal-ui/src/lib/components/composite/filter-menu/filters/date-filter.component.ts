@@ -74,7 +74,7 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
         >
           {{ submitLabel }}
         </tealui-button>
-        <tealui-button class="!tw-w-[unset]" (click)="config.onReset()" ghost="false" color="secondary">{{
+        <tealui-button class="!tw-w-[unset]" (click)="config.onReset(); closed.emit()" ghost="false" color="secondary">{{
           resetLabel
         }}</tealui-button>
       </div>

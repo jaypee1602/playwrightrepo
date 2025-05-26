@@ -13,6 +13,7 @@ import {
 import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
 import { provideIcons } from '../../../common/provide-icons';
+import { TealUISpinnerComponent } from '@teal-ui';
 
 const button = cva(['tealui-button'], {
   variants: {
@@ -74,7 +75,8 @@ export type ButtonProps = VariantProps<typeof button>;
   standalone: true,
   selector: 'tealui-button',
   template: `
-    <ng-icon *ngIf="!!icon() && icon() !== 'empty'" class="icon leading-icon" [name]="icon()" />
+    <tealui-spinner *ngIf="loading()" [animated]="true" size="4" class="tw-mr-1" />
+    <ng-icon *ngIf="!loading() && !!icon() && icon() !== 'empty'" class="icon leading-icon" [name]="icon()" />
     <div *ngIf="icon() === 'empty'" class="icon leading-icon"></div>
     <div #ref class="content">
       <ng-content></ng-content>
@@ -82,11 +84,17 @@ export type ButtonProps = VariantProps<typeof button>;
     <ng-icon *ngIf="!!trailingIcon()" class="icon trailing-icon" [name]="trailingIcon()" />
   `,
   styleUrls: ['./button.scss'],
-  imports: [CommonModule, NgIcon],
+  imports: [CommonModule, NgIcon, TealUISpinnerComponent],
   viewProviders: [provideIcons()],
 })
 export class TealUIButtonComponent implements AfterViewInit, OnChanges {
   @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
+
+  /**
+   * Displays a loading indicator on the button
+   * @optional
+   */
+  loading = input<boolean>(false);
 
   /**
    * Displays the button in a ghost style with a transparent background and no border
@@ -213,7 +221,7 @@ export class TealUIButtonComponent implements AfterViewInit, OnChanges {
         ghost: this.ghost(),
         round: this.round(),
         size: this.size(),
-        disabled: this.disabled(),
+        disabled: this.disabled() || this.loading(),
         active: this.active(),
         selected: this.selected(),
         iconOnly: this.iconOnly(),
@@ -244,12 +252,12 @@ export class TealUIButtonComponent implements AfterViewInit, OnChanges {
 
   @HostBinding('attr.disabled')
   get attrDisabled() {
-    return this.disabled ? true : null;
+    return this.disabled || this.loading() ? true : null;
   }
 
   @HostBinding('attr.aria-disabled')
   get attrAriaDisabled() {
-    return this.disabled ? true : null;
+    return this.disabled || this.loading() ? true : null;
   }
 
   @HostBinding('attr.role')

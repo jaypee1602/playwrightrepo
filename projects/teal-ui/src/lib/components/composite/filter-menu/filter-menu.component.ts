@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, EventEmitter, input, Output } from '@angular/core';
-import { TealUIButtonComponent } from '../../atomic/button/button.component';
+import { ButtonProps, TealUIButtonComponent } from '../../atomic/button/button.component';
 import { TealUIPopoverComponent } from '../../atomic/popover/popover.component';
 import { FilterMenuConfig } from './filter-menu.interface';
 import { TealUIDateFilterComponent } from './filters/date-filter.component';
@@ -30,12 +30,12 @@ export interface FilterPopoverData<
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tealui-filter-menu',
   template: `
-    <tealui-popover [contentClass]="content()" [contentData]="_popoverData()">
+    <tealui-popover class="tw-h-full" [contentClass]="content()" [contentData]="_popoverData()">
       <tealui-button
-        class="tw-ml-1"
+        class="!tw-h-full tw-ml-1"
         size="small"
         [active]="active()"
-        [color]="color"
+        [color]="_color"
         [ghost]="ghost()"
         [icon]="icon()"
       />
@@ -46,6 +46,10 @@ export class TealUIFilterMenuComponent<
   C extends FilterMenuConfig,
   T = string | string[] | number[] | boolean[] | Date[] | string[],
 > {
+
+  color = input<ButtonProps["color"]>('grey');
+  activeColor = input<ButtonProps["color"]>('primary');
+
   icon = input<string>('monoFilterAlt');
   ghost = input<boolean>(true);
 
@@ -66,8 +70,8 @@ export class TealUIFilterMenuComponent<
    */
   @Output() changed = new EventEmitter<T>();
 
-  get color() {
-    return this.active() ? 'secondary' : 'grey';
+  get _color() {
+    return this.active() ? this.activeColor() : this.color();
   }
 
   // Popover

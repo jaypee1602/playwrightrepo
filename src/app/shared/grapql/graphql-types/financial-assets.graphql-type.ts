@@ -113,7 +113,7 @@ export interface RetirementProvisionFinancialAsset {
 }
 
 export interface FinancialAsset {
-  id: string;
+  id: number;
   name: string;
   unitId: string;
   notes?: string;
@@ -132,6 +132,16 @@ export interface FinancialAsset {
   maturityBenefit?: number;
   repurchaseValue?: number;
   imageUrl?: string;
+
+  originalMortgageAmount?: number;
+  currentLoanBalance?: number;
+  freeMortgageLien?: number;
+  shares?: number;
+  totalCost?: number;
+  wallet?: string;
+  yearOfConstruction?: number;
+  surfaceArea?: number;
+  numberOfResidentialUnits?: number;
 
   // frontend only
   unitName?: string;

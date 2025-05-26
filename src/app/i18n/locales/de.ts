@@ -1524,6 +1524,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
     create: 'Erstellen',
     createAlias: 'Erstellen',
     save: 'Speichern',
+    submit: 'Übernehmen',
     reset: 'Zurücksetzen',
     hideDetails: 'Details ausblenden',
     showDetails: 'Details anzeigen',
@@ -1680,7 +1681,6 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
     saldo: 'Saldo',
     provider: 'Anbieter',
     notes: 'Notizen',
-    documents: 'Dokumente',
     assetDetails: 'Details',
     changePicture: 'Bild ändern',
     clearPicture: 'Bild löschen',
@@ -1719,7 +1719,8 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       \n Der Vermögenswert wird für die Buchhaltung und Verwaltung deaktiviert. `,
     archive: 'Archivieren',
     archived: 'Archiviert',
-    active: 'Aktiv',
+    archiv: 'Archiv',
+    active: 'Aktuelle Vermögenswerte',
     emptyAssetsMessage: 'Es sind derzeit keine Einträge vorhanden.',
     totalValue: 'Gesamtwert',
     purchasePrice: 'Kaufpreis',
@@ -1737,6 +1738,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
     addLocation: 'Adresse hinzufügen',
     purchaseDate: 'Kaufdatum',
     addPurchaseDate: 'Kaufdatum hinzufügen',
+    name: 'Beschriftung',
     description: 'Beschreibung',
     addAsset: 'Vermögenswert anlegen',
     addAssetDescription: 'Wählen Sie eine Kategorie für Ihren Vermögenswert aus:',
@@ -1744,10 +1746,39 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
     noAssetsDescription: `Sie haben noch keine Vermögenswerte angelegt. Nutzen Sie die Gelegenheit, um Ihre finanziellen Anlagen
               übersichtlich und effizient zu verwalten. Indem Sie Ihre Vermögenswerte in unserer App hinzufügen, erhalten Sie
               einen klaren Überblick über Ihr Portfolio, die Wertentwicklung und wichtige finanzielle Informationen.`,
+    noAssetsArchived: 'Keine archivierten Vermögenswerte',
     originalMortgageAmount: 'Eingetragene Grundschuld',
     currentLoanBalance: 'Aktuelle Darlehenssumme',
     freeMortgageLien: 'Freie Grundschuld',
     mortgageAutoCalculatedText: `Berechnet sich automatisch aus der eingetragenen Grundschuld und dem aktuellen Darlehensbetrag.`,
+    types: {
+      VEHICLE: 'Fahrzeug',
+      YACHT: 'Yacht',
+      JEWELRY: 'Schmuck',
+      PRECIOUS_METAL: 'Edelmetalle',
+      ARTWORK: 'Kunst',
+      OTHER: 'Sonstiger Vermögenswert',
+      REAL_ESTATE: 'Immobilie',
+      LOAN: 'Kredit',
+      BANK_ACCOUNT: 'Bankkonto',
+      INVESTMENT_ACCOUNT: 'Depot',
+      CRYPTO_CURRENCY: 'Crypto Währung',
+      RETIREMENT_PROVISION: 'Altersvorsorge',
+      PRIVATE_EQUITY: 'Unternehmen',
+    },
+    search: "Suche",
+    searchPlaceholder: 'Suche nach Vermögenswerten',
+    documents: {
+      documents: 'Dokumente',
+      empty: "Keine Dokumente vorhanden",
+      empty_description: "Hier können Sie wichtige Dokumente hochladen.",
+      add: "Dokument hinzufügen",
+    },
+    profile_picture: {
+      profile_picture: 'Bild',
+      clear: 'Löschen',
+      placeholder: 'Ziehen Sie ein Bild hierher oder klicken Sie hier, um ein Bild auszuwählen'
+    }
   },
   settings: {
     ariaLabels: {

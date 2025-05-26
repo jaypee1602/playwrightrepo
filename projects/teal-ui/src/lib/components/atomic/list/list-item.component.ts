@@ -39,13 +39,13 @@ import { TealUISpinnerComponent } from '../spinner/spinner.component';
       <tealui-spinner [size]="size() !== 'small' ? '5' : '4'" [progress]="progress()" [failed]="failed()" />
     }
 
-    <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-      <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+    <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+      <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
         {{ label() }}
       </span>
 
-      @if (size() !== 'small') {
-        <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+      @if (showDescription()) {
+        <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
           {{ description() }}
         </span>
       }
@@ -94,7 +94,7 @@ export class TealUIListItemComponent {
   /**
    * The loading state of the item.
    */
-  progress = input<number | null>();
+  progress = input.required<number | boolean | null>();
 
   /**
    *
@@ -131,7 +131,10 @@ export class TealUIListItemComponent {
    */
   itemDeleted = output<void>();
 
-  hasProgress = computed(() => this.progress() !== undefined);
+  hasProgress = computed(() => {
+    const progress = this.progress();
+    return progress !== undefined && progress !== null && progress !== false;
+  });
 
   protected handleDelete(e: MouseEvent) {
     e.stopPropagation();
@@ -145,9 +148,9 @@ export class TealUIListItemComponent {
     this.itemClicked.emit();
   }
 
-  protected _icon = computed(() => {
-    if (this.loading()) return undefined;
-    return this.icon();
+  protected showDescription = computed(() => {
+    if (this.size() === 'small') return false;
+    return !!this.description();
   });
 
   /**

@@ -32,6 +32,7 @@ export * from './lib/components/atomic/list/list.component';
 export * from './lib/components/form/input/input.component';
 export * from './lib/components/form/select/select.component';
 export * from './lib/components/form/date-input/date-input.component';
+export * from './lib/components/form/image-input/image-input.component';
 
 /**
  * Composite Components

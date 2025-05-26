@@ -21,11 +21,11 @@
       }"
     >
       @for (asset of financialAssets(); track asset.id) {
-        <do-financial-assets-dashboard-card
+        <!-- <do-financial-assets-dashboard-card
           [financialAsset]="asset"
           [currentRoute]="router.url"
           [isSelected]="false"
-        ></do-financial-assets-dashboard-card>
+        ></do-financial-assets-dashboard-card> -->
       }
     </div>
   } @else if (!isLoadingFinancialAssets() && financialAssets().length === 0) {

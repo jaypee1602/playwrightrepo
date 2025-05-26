@@ -5,12 +5,13 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'refObjectName',
 })
 export class RefObjectNamePipe implements PipeTransform {
-  constructor(private refObjectService: RefObjectService) {}
+  constructor(private refObjectService: RefObjectService) { }
 
-  transform(id: number): string {
-    if (!id) {
+  transform(id: number | string): string {
+    if (!id || isNaN(Number(id))) {
       return null;
     }
-    return this.refObjectService.getRefObjectName(id);
+
+    return this.refObjectService.getRefObjectName(Number(id));
   }
 }

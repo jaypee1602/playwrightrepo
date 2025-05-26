@@ -89,6 +89,9 @@ export type SpinnerProps = VariantProps<typeof spinner>;
   imports: [CommonModule],
 })
 export class TealUISpinnerComponent {
+
+  class = input<string>();
+
   animated = input<boolean>(true);
 
   progress = input(undefined, { transform: numberAttribute });
@@ -146,7 +149,7 @@ export class TealUISpinnerComponent {
   }
 
   protected get _spin(): boolean {
-    return this.progress() < 1 && !this.failed() && this.animated() && !this.hasProgress();
+    return (!this.progress() || this.progress() < 1) && !this.failed() && this.animated() && !this.hasProgress();
   }
 
   protected success = computed(() => this.progress() === 1 && !this.failed());
@@ -155,11 +158,10 @@ export class TealUISpinnerComponent {
    * Gets the classes for the spinner.
    */
   @HostBinding('class') protected get classes(): string {
-    const state = {
+    return spinner({
+      class: this.class,
       success: this.success(),
       failed: this.failed(),
-    };
-
-    return spinner(state);
+    });
   }
 }

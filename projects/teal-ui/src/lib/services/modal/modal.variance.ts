@@ -1,7 +1,7 @@
 import { cva, VariantProps } from 'class-variance-authority';
 
 export const modalVariance = cva(
-  'tw-w-full tw-max-h-[80%] tw-flex tw-flex-col tw-bg-white tw-rounded-lg tw-p-6 tw-m-2 tw-shadow',
+  'tw-w-full tw-max-h-[80%] tw-flex tw-flex-col tw-bg-white tw-rounded-lg tw-py-6 tw-pl-6 tw-pr-4 tw-m-2 tw-shadow',
   {
     variants: {
       size: {

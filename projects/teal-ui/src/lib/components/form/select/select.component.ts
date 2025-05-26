@@ -9,6 +9,7 @@ import {
   forwardRef,
   inject,
   input,
+  model,
   OnChanges,
   OnInit,
   output,
@@ -267,7 +268,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   placeholder = input<string | undefined>(undefined);
 
   /** The current selected value (bound to the model). */
-  value = input<TealUISelectOption['value'] | TealUISelectOption['value'][]>();
+  value = model<TealUISelectOption['value'] | TealUISelectOption['value'][]>();
 
   /** Marks the input as required. */
   required = input<boolean>(false);
@@ -345,7 +346,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   });
 
   /** Emits when the input value changes. */
-  changed = output<TealUISelectOption['value'][]>();
+  changed = output<TealUISelectOption['value'] | TealUISelectOption['value'][]>();
 
   private _disabled = false;
   private _touched = false;
@@ -377,7 +378,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   }
 
   setSelected(value: TealUISelectOption['value'][]) {
-    const sorted = value.sort((a, b) => (a > b ? 1 : -1));
+    const sorted = value ? value.sort((a, b) => (a > b ? 1 : -1)) : value;
     this._selected.set(sorted);
     this.checkClearable();
     this.displaySelected(value);
@@ -386,7 +387,9 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   displaySelected(_selected: TealUISelectOption['value'][]) {
     const _cut = this.cut();
     const _options = this.options() ?? [];
-    const _selectedOptions = _selected.map((value) => _options.find((option) => option.value === value));
+    const _selectedOptions = (_selected ?? []).map((value) => _options.find((option) => { 
+      return (option.value ?? "").toString() === (value ?? "").toString(); 
+    }));
     const prepared = _cut(_selectedOptions);
     if (this.inputRef?.nativeElement) this.inputRef.nativeElement.value = prepared;
   }
@@ -472,7 +475,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
 
   // Clearable
   checkClearable() {
-    const hasValue = this._selected().length > 0;
+    const hasValue = (this._selected()?.length) > 0;
     const isDisabled = this.disabled() || this._disabled;
     const isClearable = this.clearable();
     this.canClear.set(hasValue && !isDisabled && isClearable);
@@ -483,13 +486,17 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
     e.preventDefault();
     e.stopPropagation();
     this.setSelected([]);
-    this.changed.emit([]);
+    if (this.multiple()) {
+      this.changed.emit([]);
+    } else {
+      this.changed.emit(null);
+    }
   }
 
   // Reactive Forms
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   writeValue(obj: any): void {
-    this.setSelected(obj);
+    Array.isArray(obj) ? this.setSelected(obj) : this.setSelected([obj]);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -531,7 +538,12 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
 
   popoverOpenChange(e) {
     if (e === false && this._touched === true) {
-      this.changed.emit(this._selected());
+      const selected = this._selected();
+      if (this.multiple()) {
+        this.changed.emit(selected);
+      } else {
+        this.changed.emit(selected.length > 0 ? selected[0] : null);
+      }
     } else if (e === true && this.searchable() && this.inputRef?.nativeElement) {
       this.inputRef.nativeElement.value = '';
       this.inputRef.nativeElement.focus();

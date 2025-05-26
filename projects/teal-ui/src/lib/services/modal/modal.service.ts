@@ -9,6 +9,7 @@ export interface TealUIModalOptions<Data> {
   description?: string;
   closeLabel?: string;
   submitLabel?: string;
+  editLabel?: string;
   panelClass?: string | string[];
   hasBackdrop?: boolean;
   backdropClass?: string | string[];

@@ -208,8 +208,8 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  public getFinancialAsset(id: number): QueryRef<{ financialAsset: FinancialAsset }> {
-    return this.apollo.watchQuery<{ financialAsset: FinancialAsset }>({
+  public getFinancialAsset(id: number) {
+    return this.apollo.query<{ financialAsset: FinancialAsset }>({
       query: GET_FINANCIAL_ASSET,
       variables: { id },
     });

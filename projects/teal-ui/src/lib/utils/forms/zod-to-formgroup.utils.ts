@@ -1,9 +1,16 @@
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { z, ZodType } from 'zod';
 
 // Funktion zur Umwandlung des Zod-Schemas in Angular FormBuilder
-export default function createFormFromZod(fb: FormBuilder, schema: z.ZodObject<any>): FormGroup {
-  const controls = {};
+export default function createFormFromZod(
+  fb: FormBuilder,
+  schema: z.ZodObject<any>,
+  additionalControls: {
+    [key: string]: [FormControl | null, Validators[] | FormGroup];
+
+  } = {},
+): FormGroup {
+  const controls = additionalControls;
 
   Object.keys(schema.shape).forEach((key) => {
     const field = schema.shape[key];
