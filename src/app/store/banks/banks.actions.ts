@@ -10,11 +10,6 @@ export const LoadBankDataFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const RefreshBankConnection = createAction(
-  '[Banks API] Refresh Bank Connections',
-  props<{ id: number }>(),
-);
-
 export const RefreshBankConnectionSuccess = createAction('[Banks API] Refresh Bank Connections Success');
 
 export const RefreshBankConnectionFail = createAction(

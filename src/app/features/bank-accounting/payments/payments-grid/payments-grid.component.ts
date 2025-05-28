@@ -1,4 +1,4 @@
-import { Component, input, Input, OnChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, input, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -9,7 +9,6 @@ import { BankAccount, NodeTypeIds, RefObject, State } from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { Store } from '@ngrx/store';
-import { BankFacadeService } from '@app/shared/services/facade';
 import { BankAccountsType, BankConnectionType } from '@app/shared/grapql/graphql-types';
 
 @UntilDestroy()
@@ -55,6 +54,8 @@ export class PaymentsGridComponent implements OnChanges {
 
   @Input() isUserAdmin$: Observable<boolean>;
 
+  @Input() refreshLoader: boolean;
+
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   public isRefreshAllConnectionsLoading$ = this.store.select(getIsLoadingRefreshAllConnections);
@@ -67,10 +68,11 @@ export class PaymentsGridComponent implements OnChanges {
 
   refObjects = input<RefObject[]>([]);
 
+  @Output() refreshAccount = new EventEmitter();
+
   constructor(
     private fb: FormBuilder,
     private store: Store<State>,
-    private bankFacadeService: BankFacadeService,
   ) {
     this.initForm();
   }
@@ -173,7 +175,7 @@ export class PaymentsGridComponent implements OnChanges {
   }
 
   public refreshBankConnection(): void {
-    this.bankFacadeService.refreshBankConnection(this.selectedBankId());
+    this.refreshAccount.emit();
   }
 
   getRefObjectName(unitId: string) {
