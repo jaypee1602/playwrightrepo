@@ -13,10 +13,6 @@ export class BankFacadeService {
     this.store.dispatch(BankActions.LoadBankData({ id }));
   }
 
-  public refreshBankConnection(id: number): void {
-    this.store.dispatch(BankActions.RefreshBankConnection({ id }));
-  }
-
   public RefreshBankConnectionSuccess(): void {
     this.store.dispatch(BankActions.RefreshBankConnectionSuccess());
   }

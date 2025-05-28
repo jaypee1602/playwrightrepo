@@ -19,30 +19,6 @@ export class BanksEffects {
     ),
   );
 
-  RefreshBankConnection$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.RefreshBankConnection),
-      mergeMap(({ id }) =>
-        this.bankApiService.refreshBankConnections(id).pipe(
-          map((result) => {
-            this.notificationService.open(result.message);
-            return actions.RefreshBankConnectionSuccess();
-          }),
-          catchError((errorData) => {
-            if (errorData && errorData.status === 418) {
-              this.utilsService.handleTeapotError(errorData.error);
-            }
-            return of(
-              actions.RefreshBankConnectionFail({
-                error: errorData?.message || errorData,
-              }),
-            );
-          }),
-        ),
-      ),
-    ),
-  );
-
   BatchPaymentsUpdateSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.PaymentsActions.BatchPaymentsUpdateSuccess),
