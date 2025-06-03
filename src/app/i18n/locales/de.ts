@@ -1613,6 +1613,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
     invoiceNumber: 'Rechnungsnr.',
     executionDate: 'Ausführungsdatum',
     bookingNote: 'Buchungstext',
+    postingText1: 'Belegfeld 1',
     bookingNote2: 'Belegfeld 2',
     cost1: 'Kostenstelle 1',
     cost2: 'Kostenstelle 2',
