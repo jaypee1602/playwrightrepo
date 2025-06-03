@@ -1197,9 +1197,11 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       },
     },
     notifications: {
-      deletionNotPossible: 'Löschen nicht möglich',
-      documentCantDelete:
-        'Dieses Dokument kann nicht gelöscht werden, da es eine Buchung enthält. Entfernen Sie die Buchung, um das Dokument zu löschen.',
+      deletionNotPossible: 'Löschen nicht möglich - Dokument enthält Buchungen',
+      documentCantDelete: `Dieses Dokument kann aktuell nicht gelöscht werden, da es noch Buchungen enthält.<br/>
+        Bitte wechseln Sie in den Schritt <b>„Detailerfassung“</b> und entfernen Sie dort alle Buchungen.<br>
+        Erst danach lässt sich das Dokument löschen.`,
+      documentCantDeleteNote: 'Hinweis: Nur buchungsfreie Dokumente können entfernt werden.',
       documentAdded: 'Dokument angelegt',
       unitPage: {
         updateShares: 'Änderungen gespeichert',

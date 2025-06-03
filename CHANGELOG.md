@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 fix: - Payment Methods: Users need to manually reload for "Update" to take effect [WEB-1500]
 - fix: Booking Review: Fix Labels [WEB-1580]
+- feat: Workflow: Adapt Deletion Modal Text so its more useful
 
 
 ## 3.61.0

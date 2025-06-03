@@ -1173,9 +1173,11 @@ Emails from other senders will be automatically rejected to protect your data.`,
       },
     },
     notifications: {
-      deletionNotPossible: 'Deletion not possible',
-      documentCantDelete:
-        'This document cannot be deleted because it contains a booking. To delete this document, please remove the booking first.',
+      deletionNotPossible: 'Cannot delete - document contains bookings',
+      documentCantDelete: `You can't delete this document yet because it still contains one or more bookings.<br/>
+        Please go to the <b>“Detail entry”</b> step and remove all bookings.<br>
+        After that, you'll be able to delete the document.`,
+      documentCantDeleteNote: 'Note: Only documents without bookings can be deleted.',
       documentAdded: 'Document added',
       unitPage: {
         updateShares: 'shares are updated successfully',
