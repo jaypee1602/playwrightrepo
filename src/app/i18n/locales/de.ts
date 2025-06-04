@@ -486,6 +486,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       },
     },
     dashBoard: {
+      overview: 'Übersicht',
       costs: 'Kosten',
       salesVolume: 'Umsatz',
       creditors: 'Lieferanten',

@@ -476,6 +476,7 @@ Emails from other senders will be automatically rejected to protect your data.`,
       },
     },
     dashBoard: {
+      overview: 'Overview',
       costs: 'Cost',
       salesVolume: 'Revenue',
       creditors: 'Suppliers',
