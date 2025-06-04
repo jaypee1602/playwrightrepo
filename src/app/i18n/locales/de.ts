@@ -494,7 +494,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       futureTaxPayments: 'Zukünftige Steuerzahlungen',
       futurePaymentsFromContracts: 'Zukünftige Zahlungen aus Verträgen',
       paymentPartner: 'Zahlungspartner',
-      netIncome: 'Gewinn',
+      netIncome: 'Ergebnis',
       expenses: 'Ausgaben',
       income: 'Einnahmen',
       dashBoard: 'Dashboard',
