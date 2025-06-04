@@ -18,7 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 fix: - Payment Methods: Users need to manually reload for "Update" to take effect [WEB-1500]
 - fix: Booking Review: Fix Labels [WEB-1580]
-- feat: Workflow: Adapt Deletion Modal Text so its more useful
+- feat: Workflow: Adapt Deletion Modal Text so its more useful [WEB-1545]
+- feat Dashboard Widgets: Rename 'Ergebnis'/'Profit' and 'Cost' widget heading [WEB-1506]
+- fix: Dashboard: Fix Labels on 'General' Tab [WEB-1575]
 
 
 ## 3.61.0
