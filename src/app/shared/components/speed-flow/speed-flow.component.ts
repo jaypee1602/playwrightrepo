@@ -42,7 +42,9 @@ export class SpeedFlowComponent {
     private router: Router,
     private generalApiService: GeneralApiService,
   ) {
-    this.isContentTypeXML = this.data.selectedUnit?.fileData?.contentType === 'text/xml';
+    this.isContentTypeXML =
+      this.data.selectedUnit?.fileData?.contentType === 'text/xml' ||
+      this.data.selectedUnit?.fileData?.contentType === 'application/xml';
   }
 
   close() {

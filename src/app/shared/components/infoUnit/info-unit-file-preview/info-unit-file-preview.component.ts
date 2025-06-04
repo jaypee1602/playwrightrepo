@@ -30,7 +30,10 @@ export class InfoUnitFilePreviewComponent {
       this.isLoading = false;
     }
     if (informationUnit?.fileData?.id) {
-      if (informationUnit?.fileData?.contentType === 'text/xml') {
+      if (
+        informationUnit?.fileData?.contentType === 'text/xml' ||
+        informationUnit?.fileData?.contentType === 'application/xml'
+      ) {
         this.documentGraphqlService
           .getXMLDocument(informationUnit?.id)
           .pipe(untilDestroyed(this))
