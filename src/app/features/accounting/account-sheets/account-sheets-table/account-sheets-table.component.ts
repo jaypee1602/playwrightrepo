@@ -43,8 +43,8 @@ export interface LineItem {
     start: string;
   };
   preliminaryVatReturnDate?: string;
-  costCenter1Id?: string;
-  costCenter2Id?: string;
+  costCenter1?: { name: string };
+  costCenter2?: { name: string };
 }
 
 @UntilDestroy()
@@ -85,8 +85,8 @@ export class AccountSheetsTableComponent implements OnInit {
     'documentDate',
     'serviceDate',
     'preliminaryVatReturnDate',
-    'costCenter1Id',
-    'costCenter2Id',
+    'costCenter1',
+    'costCenter2',
   ];
 
   constructor(

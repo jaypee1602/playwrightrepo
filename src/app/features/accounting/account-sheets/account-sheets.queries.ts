@@ -31,6 +31,15 @@ export interface DataQueryInput {
   };
 }
 
+export interface CostCenterNew {
+  id: string;
+  costCenterNumber: number;
+  name: string;
+  unitId: string;
+  datevReference: String
+  archived: boolean
+}
+
 export interface DataQueryResponse {
   journalEntryPositions: {
     pageInfo: {
@@ -52,6 +61,8 @@ export interface DataQueryResponse {
           currency: string;
           costCenter1Id?: number | null;
           costCenter2Id?: number | null;
+          constCenter1?: CostCenterNew,
+          constCenter2?: CostCenterNew,
           bookingDate?: Date | null;
           documentDate?: Date | null;
           serviceDateStart?: Date | null;
@@ -91,6 +102,12 @@ export const dataQuery: TypedDocumentNode = gql<DataQueryResponse, DataQueryInpu
             currency
             costCenter1Id
             costCenter2Id
+            costCenter1 {
+              name
+            }
+            costCenter2 {
+              name
+            }
             bookingDate
             documentDate
             serviceDateStart

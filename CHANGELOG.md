@@ -22,6 +22,7 @@ fix: - Payment Methods: Users need to manually reload for "Update" to take effec
 - feat Dashboard Widgets: Rename 'Ergebnis'/'Profit' and 'Cost' widget heading [WEB-1506]
 - fix: Dashboard: Fix Labels on 'General' Tab [WEB-1575]
 - fix: Translations: English labels for contract types fallback to German [WEB-1581]
+- fix: Account Sheets: Cost Centers are displaying wrong information [WEB-1510]
 
 
 ## 3.61.0
