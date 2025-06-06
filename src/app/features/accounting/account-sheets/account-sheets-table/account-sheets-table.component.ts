@@ -6,8 +6,10 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { TealUISort } from '@teal-ui';
+import { FilterMenuConfig } from 'projects/teal-ui/src/lib/components/composite/filter-menu/filter-menu.interface';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { AccountSheetParams, JournalEntryOrderBy } from '../account-sheets.interface';
+import { CostCenterNew } from '../account-sheets.queries';
 import { defaultParams } from '../default-parameters';
 import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
 import { DocumentDateFilter, DocumentDateFilterConfig } from './filters/document-date.filter.mixin';
@@ -19,7 +21,6 @@ import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { UstvaDateFilter, UstvaDateFilterConfig } from './filters/ustva-date.filter.mixin';
 import { applyMixins } from './utils/mix';
 import { positionToLineItem } from './utils/position-to-line-item';
-import { FilterMenuConfig } from 'projects/teal-ui/src/lib/components/composite/filter-menu/filter-menu.interface';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
@@ -43,8 +44,8 @@ export interface LineItem {
     start: string;
   };
   preliminaryVatReturnDate?: string;
-  costCenter1?: { name: string };
-  costCenter2?: { name: string };
+  costCenter1?: CostCenterNew;
+  costCenter2?: CostCenterNew;
 }
 
 @UntilDestroy()
