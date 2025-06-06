@@ -31,7 +31,7 @@ export class InfoUnitFilePreviewComponent {
     }
     if (informationUnit?.fileData?.id) {
       if (
-        informationUnit?.fileData?.contentType === 'text/xml' ||
+        informationUnit?.fileData?.contentType?.includes('text/xml') ||
         informationUnit?.fileData?.contentType === 'application/xml'
       ) {
         this.documentGraphqlService

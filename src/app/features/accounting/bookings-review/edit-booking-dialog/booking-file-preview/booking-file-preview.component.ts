@@ -19,7 +19,7 @@ export class BookingFilePreviewComponent {
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
     if (
-      informationUnit?.fileData?.contentType === 'text/xml' ||
+      informationUnit?.fileData?.contentType?.includes('text/xml') ||
       informationUnit?.fileData?.contentType === 'application/xml'
     ) {
       this.filePreviewUrl = undefined;
