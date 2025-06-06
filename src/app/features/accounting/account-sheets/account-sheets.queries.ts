@@ -36,8 +36,8 @@ export interface CostCenterNew {
   costCenterNumber: number;
   name: string;
   unitId: string;
-  datevReference: String
-  archived: boolean
+  datevReference: string;
+  archived: boolean;
 }
 
 export interface DataQueryResponse {
@@ -61,8 +61,8 @@ export interface DataQueryResponse {
           currency: string;
           costCenter1Id?: number | null;
           costCenter2Id?: number | null;
-          constCenter1?: CostCenterNew,
-          constCenter2?: CostCenterNew,
+          constCenter1?: CostCenterNew;
+          constCenter2?: CostCenterNew;
           bookingDate?: Date | null;
           documentDate?: Date | null;
           serviceDateStart?: Date | null;
