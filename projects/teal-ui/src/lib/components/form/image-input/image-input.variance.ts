@@ -6,7 +6,8 @@ export const ImageInputVariance = cva([
   'tw-rounded-lg tw-border tw-border-1',
   "tw-bg-center	tw-bg-no-repeat	tw-bg-cover",
   'tw-aspect-[12/7] tw-overflow-hidden',
-  'tw-group'
+  'tw-group',
+  'tw-cursor-inherit'
 ], {
   variants: {
     color: {
@@ -55,7 +56,7 @@ export const ImageInputVariance = cva([
     {
       disabled: [false, true],
       readonly: true,
-      class: 'tw-cursor-default',
+      class: 'tw-cursor-inherit',
     },
   ],
   defaultVariants: {

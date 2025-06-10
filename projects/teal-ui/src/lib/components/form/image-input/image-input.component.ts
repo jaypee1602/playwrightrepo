@@ -90,10 +90,11 @@ export class TealUIImageInputComponent implements ControlValueAccessor {
     id = input<string | undefined>(undefined);
 
     /** The current value of the input, bound to the model. */
-    value = model<string>();
+    value = input<string>();
 
     /** Used for Angular Reactive Forms to bind the field to a FormControl. */
     formControlName = input<string | undefined>(undefined);
+    formValue = signal<string | undefined>(undefined);
 
     /** Disables the input field when true. */
     readonly = input<boolean>(false);
@@ -144,12 +145,17 @@ export class TealUIImageInputComponent implements ControlValueAccessor {
     protected failed = computed(() => this.error() === true || (typeof this.error() === 'string' && this.error().toString().length > 0));
     protected showUpload = computed(() => this.backgroundUrl().length === 0);
     protected backgroundUrl = computed(() => {
+
         if (this._touched()) {
             if (this.data() && this.data().length > 0) {
                 return `url(${this.data()})`;
             } else {
                 return '';
             }
+        }
+
+        if (this.formValue() && this.formValue().length > 0) {
+            return `url(${this.formValue()})`;
         }
 
         if (this.value() && this.value().length > 0) {
@@ -239,7 +245,7 @@ export class TealUIImageInputComponent implements ControlValueAccessor {
     // Reactive Forms
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     writeValue(obj: any): void {
-        this.value.update(() => obj);
+        this.formValue.update(() => obj);
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

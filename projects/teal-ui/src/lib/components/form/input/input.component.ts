@@ -85,6 +85,7 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           #inputEl
           role="input"
           tabindex="0"
+          autocomplete="off"
           [class]="inputClasses()"
           [attr.name]="name()"
           [attr.type]="_type()"
@@ -93,6 +94,7 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           [attr.disabled]="attrAriaDisabled()"
           [attr.aria-disabled]="attrAriaDisabled()"
           [attr.formControlName]="formControlName()"
+          [attr.name]="formControlName()"
           [attr.placeholder]="placeholder()"
           [attr.pattern]="pattern()"
           [attr.aria-invalid]="attrAriaInvalid()"
@@ -305,7 +307,6 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   // Error
   errorMessage = computed(() => {
     const error = this.error();
-    debugger;
     if (error === true) return 'Error';
     if (typeof error === 'string') return error;
     return '';

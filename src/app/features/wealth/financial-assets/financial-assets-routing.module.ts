@@ -1,19 +1,19 @@
-import { Component, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { ModalRouteComponent } from '@teal-ui';
 import { FinancialAssetAddModalComponent } from './financial-asset-add/financial-asset-add.component';
 import { FinancialAssetAddComponentResolver } from './financial-asset-add/financial-asset-add.resolver';
 import { FinancialAssetComponentResolver } from './financial-asset/financial-asset.resolver';
-import { FinancialAssetsComponent } from './financial-assets.component';
 import { FinancialAssetModalComponent } from './financial-asset/financial-asset.view';
+import { FinancialAssetsComponent } from './financial-assets.component';
 
 const routes: Routes = [
   {
     path: '',
     component: FinancialAssetsComponent,
     data: {
-      titleKey: 'navigation.finAssets'
+      titleKey: 'navigation.finAssets',
     },
     children: [
       {
@@ -24,8 +24,8 @@ const routes: Routes = [
           titleKey: 'navigation.finAssets',
         },
         resolve: {
-          modalData: FinancialAssetAddComponentResolver
-        }
+          modalData: FinancialAssetAddComponentResolver,
+        },
       },
       {
         path: ':id',
@@ -35,19 +35,15 @@ const routes: Routes = [
           titleKey: 'navigation.finAssets',
         },
         resolve: {
-          modalData: FinancialAssetComponentResolver
+          modalData: FinancialAssetComponentResolver,
         },
-      }
-    ]
+      },
+    ],
   },
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forChild(routes)
-  ],
-  exports: [
-    RouterModule
-  ],
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
 })
-export class FinancialAssetsRoutingModule { }
+export class FinancialAssetsRoutingModule {}

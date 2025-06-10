@@ -1520,6 +1520,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
   actions: {
     dismiss: 'Schließen',
     action: 'Aktion',
+    archive: 'Archivieren',
     pickOne: 'Auswahl',
     create: 'Erstellen',
     createAlias: 'Erstellen',
@@ -1717,7 +1718,11 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       Die Informationen der Vermögenswerte werden auf der Archiv Seite
       abgelegt und können weiterhin eingesehen werden.
       \n Der Vermögenswert wird für die Buchhaltung und Verwaltung deaktiviert. `,
-    archive: 'Archivieren',
+    archive: 'Vermögenswert archivieren',
+    archiveModal: {
+      title: 'Vermögenswert archivieren?',
+      text: 'Sind Sie sicher, dass Sie diesen Vermögenswert archivieren möchten? Der Vermögenswert wird dauerhaft entfernt und diese Aktion kann nicht rückgängig gemacht werden. Sie können archivierte Vermögenswerte jederzeit im Archiv einsehen und bei Bedarf neue Vermögenswerte anlegen.',
+    },
     archived: 'Archiviert',
     archiv: 'Archiv',
     active: 'Aktuelle Vermögenswerte',
@@ -1766,19 +1771,19 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       RETIREMENT_PROVISION: 'Altersvorsorge',
       PRIVATE_EQUITY: 'Unternehmen',
     },
-    search: "Suche",
+    search: 'Suche',
     searchPlaceholder: 'Suche nach Vermögenswerten',
     documents: {
       documents: 'Dokumente',
-      empty: "Keine Dokumente vorhanden",
-      empty_description: "Hier können Sie wichtige Dokumente hochladen.",
-      add: "Dokument hinzufügen",
+      empty: 'Keine Dokumente vorhanden',
+      empty_description: 'Hier können Sie wichtige Dokumente hochladen.',
+      add: 'Dokument hinzufügen',
     },
     profile_picture: {
       profile_picture: 'Bild',
       clear: 'Löschen',
-      placeholder: 'Ziehen Sie ein Bild hierher oder klicken Sie hier, um ein Bild auszuwählen'
-    }
+      placeholder: 'Ziehen Sie ein Bild hierher oder klicken Sie hier, um ein Bild auszuwählen',
+    },
   },
   settings: {
     ariaLabels: {

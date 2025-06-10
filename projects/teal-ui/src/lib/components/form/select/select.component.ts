@@ -203,14 +203,17 @@ class TealUISelectPopoverComponent {
         @if (leading()) {
           <span class="tw-ml-1 tw-pl-1 tw-select-none">{{ leading() }}</span>
         }
+
         @if (leadingIcon()) {
           <ng-icon class="tw-ml-1 tw-pl-1 tw-select-none" [name]="leadingIcon()" />
         }
+
         <input
           #inputEl
           role="input"
           tabindex="0"
           type="text"
+          autocomplete="off"
           [class]="inputClasses()"
           [attr.name]="name()"
           [attr.disabled]="attrAriaDisabled()"
@@ -222,6 +225,7 @@ class TealUISelectPopoverComponent {
           [attr.aria-errormessage]="attrAriaErrorMessage()"
           (input)="onInput($event.target.value)"
         />
+
         <div class="tw-inline">
           <tealui-button
             name="clear"
@@ -234,7 +238,11 @@ class TealUISelectPopoverComponent {
             (click)="clear($event)"
           />
         </div>
-        <ng-icon class="tw-mr-2 tw-pr-1 tw-select-none" name="monoChevronDown" />
+
+        @if (!attrAriaDisabled()) {
+          <ng-icon class="tw-mr-2 tw-pr-1 tw-select-none" name="monoChevronDown" />
+        }
+        
         @if (label() && !ghost()) {
           <label [class]="labelClasses()">{{ label() }}{{ required() ? ' *' : '' }}</label>
         }
@@ -357,7 +365,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
 
   ngAfterViewInit(): void {
     this.checkClearable();
-    this.updateSelected(this.value());
+    this.updateSelected(this._selected() ?? this.value());
   }
 
   ngOnInit() {

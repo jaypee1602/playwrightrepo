@@ -1,6 +1,16 @@
-import { gql, TypedDocumentNode } from "apollo-angular";
-import { FinancialAssetCreateItem, FinancialAssetCreateResponse, FinancialAssetItem, FinancialAssetOverviewItems, FinancialAssetUpdateItem } from "./financial-assets.interface";
-import { FinancialAssetSearchInput } from "@app/shared/grapql/graphql-types/financial-assets.graphql-type";
+import { gql, TypedDocumentNode } from 'apollo-angular';
+import {
+  FinancialAssetCreateItem,
+  FinancialAssetCreateResponse,
+  FinancialAssetItem,
+  FinancialAssetOverviewItems,
+  FinancialAssetUpdateItem,
+} from './financial-assets.interface';
+import {
+  FinancialAssetSearchInput,
+  PageContext,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import { DocumentCategory } from '@app/shared/grapql/graphql-types';
 
 export const financialAssetsQuery: TypedDocumentNode<
   { financialAssets: FinancialAssetOverviewItems },
@@ -51,9 +61,15 @@ export const financialAssetsQuery: TypedDocumentNode<
 
 export const financialAssetQuery: TypedDocumentNode<
   { financialAsset: FinancialAssetItem },
-  { id: number }
+  {
+    id: number;
+    documentsInput: {
+      category: DocumentCategory;
+      pageContext: PageContext;
+    };
+  }
 > = gql`
-  query financialAsset($id: ID!) {
+  query financialAsset($id: ID!, $documentsInput: DocumentSearchInput) {
     financialAsset(id: $id) {
       id
       type
@@ -86,17 +102,21 @@ export const financialAssetQuery: TypedDocumentNode<
       totalCost
 
       imageUrl
-    }
-  }
-`;
 
-export const financialAssetDocumentsQuery: TypedDocumentNode<
-  { financialAssetDocuments: any[] },
-  { id: number }
-> = gql`
-  query financialAssetDocument($id: ID!) {  
-    documents(searchInput: DocumentSearchInput) {
-      id
+      documents(searchInput: $documentsInput) {
+        edges {
+          node {
+            id
+            fileMeta {
+              id
+              name
+              contentType
+              fileKey
+              location
+            }
+          }
+        }
+      }
     }
   }
 `;
@@ -109,7 +129,12 @@ export const financialAssetNameCheckQuery = gql`
 
 export const createFinancialAssetVehicleMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'acquisitionDate' | 'location'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetVehicle($input: FinancialAssetVehicleCreateInput!) {
     createFinancialAssetVehicle(input: $input) {
@@ -120,7 +145,12 @@ export const createFinancialAssetVehicleMutation: TypedDocumentNode<
 
 export const createFinancialAssetYachtMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'acquisitionDate' | 'location'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetYacht($input: FinancialAssetYachtCreateInput!) {
     createFinancialAssetYacht(input: $input) {
@@ -131,7 +161,12 @@ export const createFinancialAssetYachtMutation: TypedDocumentNode<
 
 export const createFinancialAssetJewelryMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'acquisitionDate' | 'location'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetJewelry($input: FinancialAssetJewelryCreateInput!) {
     createFinancialAssetJewelry(input: $input) {
@@ -142,7 +177,12 @@ export const createFinancialAssetJewelryMutation: TypedDocumentNode<
 
 export const createFinancialAssetArtworkMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'acquisitionDate' | 'location'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetArtwork($input: FinancialAssetArtworkCreateInput!) {
     createFinancialAssetArtwork(input: $input) {
@@ -153,7 +193,12 @@ export const createFinancialAssetArtworkMutation: TypedDocumentNode<
 
 export const createFinancialAssetPreciousMetalMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'acquisitionDate' | 'location'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetPreciousMetal($input: FinancialAssetPreciousMetalCreateInput!) {
     createFinancialAssetPreciousMetal(input: $input) {
@@ -164,7 +209,7 @@ export const createFinancialAssetPreciousMetalMutation: TypedDocumentNode<
 
 export const createFinancialAssetLoanMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "provider"> }
+  { input: Pick<FinancialAssetCreateItem, 'name' | 'unitId' | 'notes' | 'marketValue' | 'provider'> }
 > = gql`
   mutation createFinancialAssetLoan($input: FinancialAssetLoanCreateInput!) {
     createFinancialAssetLoan(input: $input) {
@@ -175,7 +220,7 @@ export const createFinancialAssetLoanMutation: TypedDocumentNode<
 
 export const createFinancialAssetBankAccountMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "provider"> }
+  { input: Pick<FinancialAssetCreateItem, 'name' | 'unitId' | 'notes' | 'marketValue' | 'provider'> }
 > = gql`
   mutation createFinancialAssetBankAccount($input: FinancialAssetBankAccountCreateInput!) {
     createFinancialAssetBankAccount(input: $input) {
@@ -186,7 +231,12 @@ export const createFinancialAssetBankAccountMutation: TypedDocumentNode<
 
 export const createFinancialAssetInvestmentAccountMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "provider"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'provider'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetInvestmentAccount($input: FinancialAssetInvestmentAccountCreateInput!) {
     createFinancialAssetInvestmentAccount(input: $input) {
@@ -197,18 +247,47 @@ export const createFinancialAssetInvestmentAccountMutation: TypedDocumentNode<
 
 export const createFinancialAssetCryptoCurrencyMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "acquisitionValue" | "acquisitionDate" | "wallet" | "tokenAmount" | "tokenValue"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      | 'name'
+      | 'unitId'
+      | 'notes'
+      | 'acquisitionValue'
+      | 'acquisitionDate'
+      | 'wallet'
+      | 'tokenAmount'
+      | 'tokenValue'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetCryptoCurrency($input: FinancialAssetCryptoCurrencyCreateInput!) {
     createFinancialAssetCryptoCurrency(input: $input) {
       id
     }
-  } 
+  }
 `;
 
 export const createFinancialAssetRealEstateMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location" | "yearOfConstruction" | "surfaceArea" | "numberOfResidentialUnits" | "originalMortgageAmount" | "currentLoanBalance" | "freeMortgageLien"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      | 'name'
+      | 'unitId'
+      | 'notes'
+      | 'marketValue'
+      | 'acquisitionValue'
+      | 'acquisitionDate'
+      | 'location'
+      | 'yearOfConstruction'
+      | 'surfaceArea'
+      | 'numberOfResidentialUnits'
+      | 'originalMortgageAmount'
+      | 'currentLoanBalance'
+      | 'freeMortgageLien'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetRealEstate($input: FinancialAssetRealEstateCreateInput!) {
     createFinancialAssetRealEstate(input: $input) {
@@ -219,7 +298,19 @@ export const createFinancialAssetRealEstateMutation: TypedDocumentNode<
 
 export const createFinancialAssetPrivateEquityMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location" | "shares"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      | 'name'
+      | 'unitId'
+      | 'notes'
+      | 'marketValue'
+      | 'acquisitionValue'
+      | 'acquisitionDate'
+      | 'location'
+      | 'shares'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetPrivateEquity($input: FinancialAssetPrivateEquityCreateInput!) {
     createFinancialAssetPrivateEquity(input: $input) {
@@ -230,7 +321,20 @@ export const createFinancialAssetPrivateEquityMutation: TypedDocumentNode<
 
 export const createFinancialAssetRetirementProvisionMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "provider" | "maturityBenefit" | "repurchaseValue"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      | 'name'
+      | 'unitId'
+      | 'notes'
+      | 'marketValue'
+      | 'acquisitionValue'
+      | 'acquisitionDate'
+      | 'provider'
+      | 'maturityBenefit'
+      | 'repurchaseValue'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetRetirementProvision($input: FinancialAssetRetirementProvisionCreateInput!) {
     createFinancialAssetRetirementProvision(input: $input) {
@@ -241,7 +345,12 @@ export const createFinancialAssetRetirementProvisionMutation: TypedDocumentNode<
 
 export const createFinancialAssetOtherMutation: TypedDocumentNode<
   FinancialAssetCreateResponse,
-  { input: Pick<FinancialAssetCreateItem, "name" | "unitId" | "notes" | "marketValue" | "acquisitionValue" | "acquisitionDate" | "location"> }
+  {
+    input: Pick<
+      FinancialAssetCreateItem,
+      'name' | 'unitId' | 'notes' | 'marketValue' | 'acquisitionValue' | 'acquisitionDate' | 'location'
+    >;
+  }
 > = gql`
   mutation createFinancialAssetOther($input: FinancialAssetOtherCreateInput!) {
     createFinancialAssetOther(input: $input) {
@@ -249,7 +358,6 @@ export const createFinancialAssetOtherMutation: TypedDocumentNode<
     }
   }
 `;
-
 
 export const updateFinancialAssetMutation: TypedDocumentNode<
   { updateFinancialAsset: FinancialAssetItem },
@@ -288,6 +396,17 @@ export const updateFinancialAssetMutation: TypedDocumentNode<
       totalCost
 
       imageUrl
+    }
+  }
+`;
+
+export const archiveFinancialAssetMutation: TypedDocumentNode<
+  { archiveFinancialAsset: FinancialAssetItem },
+  { input: { id: number } }
+> = gql`
+  mutation archiveFinancialAsset($input: FinancialAssetArchiveInput!) {
+    archiveFinancialAsset(input: $input) {
+      id
     }
   }
 `;

@@ -15,7 +15,7 @@ $large-button-factor: 1.25;
     outline: 1px solid transparent;
 
     &:hover:not(.disabled):not(:disabled):not([disabled]) {
-      background-color: $hover;
+      background-color: $hover !important;
       outline: 1px solid $hover;
     }
 

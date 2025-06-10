@@ -2,13 +2,17 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, HostBinding, HostListener, input, output } from '@angular/core';
 import { FinancialAssetTypeEnum } from '@app/shared/models';
 import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 import { SharedModule } from '@app/shared/shared.module';
 import { TranslateService } from '@ngx-translate/core';
-import { TealUIButtonComponent, TealUIIconComponent, TealUIImageInputComponent, TealUITrendComponent } from '@teal-ui';
+import {
+  TealUIButtonComponent,
+  TealUIIconComponent,
+  TealUIImageInputComponent,
+  TealUITrendComponent,
+} from '@teal-ui';
 import { FinancialAssetItem } from '../financial-assets.interface';
 import { IconMap } from '../icon-map';
-
-
 
 @Component({
   standalone: true,
@@ -21,15 +25,13 @@ import { IconMap } from '../icon-map';
     TealUIButtonComponent,
     TealUIImageInputComponent,
   ],
-  providers: [
-    LocalizedCurrencyPipe,
-  ],
+  providers: [LocalizedDatePipe, LocalizedCurrencyPipe],
   templateUrl: './financial-asset-card.component.html',
   host: {
-    "[attr.data-active]": "active()",
-    "atrr.role": "button",
-    "tabindex": "0",
-  }
+    '[attr.data-active]': 'active()',
+    'atrr.role': 'button',
+    tabindex: '0',
+  },
 })
 export class FinancialAssetCardComponent {
   financialAsset = input.required<FinancialAssetItem>();
@@ -40,8 +42,9 @@ export class FinancialAssetCardComponent {
 
   constructor(
     private translateService: TranslateService,
-    private localizedCurrency: LocalizedCurrencyPipe
-  ) { }
+    private localizedCurrency: LocalizedCurrencyPipe,
+    private localizedDatePipe: LocalizedDatePipe,
+  ) {}
 
   public onEditClick(): void {
     if (!this.financialAsset().archived) {
@@ -58,8 +61,9 @@ export class FinancialAssetCardComponent {
       'tw-bg-white',
       'tw-rounded-lg tw-outline tw-outline-1 tw-outline-teal-grey-300 data-[active=true]:tw-outline-4 data-[active=true]:tw-outline-mint-400',
       'tw-shadow-sm hover:tw-shadow-md',
-      "tw-group",
-    ].join(" ");
+      'tw-group',
+      'tw-cursor-inherit',
+    ].join(' ');
   }
 
   @HostListener('click')
@@ -79,7 +83,7 @@ export class FinancialAssetCardComponent {
 
   protected image = computed(() => {
     const hasImage = !!this.financialAsset().imageUrl && this.financialAsset().imageUrl.length > 0;
-    return hasImage ? this.financialAsset().imageUrl : "assets/images/financial-assets/IMG_PLACEHOLDER.svg";
+    return hasImage ? this.financialAsset().imageUrl : 'assets/images/financial-assets/IMG_PLACEHOLDER.svg';
   });
 
   protected hasLocation = computed(() => {
@@ -87,17 +91,7 @@ export class FinancialAssetCardComponent {
     return hasLocation;
   });
 
-  protected showTrend = computed(() => {
-    const type = this.assetType();
-    // TODO:
-    return true;
-    // return category === AssetCategoryEnum.STANDARD ||
-    //   category === AssetCategoryEnum.REAL_ESTATE ||
-    //   category === AssetCategoryEnum.PRIVATE_EQUITY ||
-    //   category === AssetCategoryEnum.RETIREMENT_PROVISION ||
-    //   category === AssetCategoryEnum.CRYPTO_CURRENCY ||
-    //   type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT;
-  });
+  protected showTrend = computed(() => true);
 
   protected marketTitle = computed(() => {
     const type = this.assetType();
@@ -110,9 +104,7 @@ export class FinancialAssetCardComponent {
       return this.translateService.instant('financialAssets.portfolioValue');
     }
 
-    if (
-      type === FinancialAssetTypeEnum.BANK_ACCOUNT ||
-      type === FinancialAssetTypeEnum.LOAN) {
+    if (type === FinancialAssetTypeEnum.BANK_ACCOUNT || type === FinancialAssetTypeEnum.LOAN) {
       return this.translateService.instant('financialAssets.saldo');
     }
 
@@ -132,9 +124,9 @@ export class FinancialAssetCardComponent {
   protected marketValueTrend = computed(() => {
     const marketValue = this.marketValue();
     const acquisitionValue = this.financialAsset().acquisitionValue;
-    const growth = (marketValue - acquisitionValue);
+    const growth = marketValue - acquisitionValue;
 
-    const growthRate = ((growth / acquisitionValue) * 100);
+    const growthRate = (growth / acquisitionValue) * 100;
 
     let trend = 'UP';
     if (growthRate < 0) {
@@ -145,17 +137,15 @@ export class FinancialAssetCardComponent {
 
     return {
       trend,
-      text: [
-        this.localizedCurrency.transform(growthRate, "%"),
-        this.localizedCurrency.transform(growth),
-      ]
-    }
+      text: [this.localizedCurrency.transform(growthRate, '%'), this.localizedCurrency.transform(growth)],
+    };
   });
 
   protected details = computed(() => {
     const type = this.assetType();
 
-    const isStandard = type === FinancialAssetTypeEnum.VEHICLE ||
+    const isStandard =
+      type === FinancialAssetTypeEnum.VEHICLE ||
       type === FinancialAssetTypeEnum.JEWELRY ||
       type === FinancialAssetTypeEnum.YACHT ||
       type === FinancialAssetTypeEnum.PRECIOUS_METAL ||
@@ -166,49 +156,53 @@ export class FinancialAssetCardComponent {
 
     if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       result.push({
-        id: "purchase price",
+        id: 'purchase price',
         label: this.translateService.instant('financialAssets.maturityBenefit'),
         value: this.localizedCurrency.transform(this.financialAsset().acquisitionValue),
-      })
+      });
     }
 
     if (type === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
       result.push({
-        id: "purchase price",
+        id: 'purchase price',
         label: this.translateService.instant('financialAssets.capitalAmount'),
         value: this.localizedCurrency.transform(this.financialAsset().acquisitionValue),
-      })
+      });
     }
 
     if (
       isStandard ||
       type === FinancialAssetTypeEnum.REAL_ESTATE ||
-      type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT) {
+      type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT
+    ) {
       result.push({
-        id: "purchase price",
+        id: 'purchase price',
         label: this.translateService.instant('financialAssets.purchasePrice'),
         value: this.localizedCurrency.transform(this.financialAsset().acquisitionValue),
-      })
+      });
     }
 
     if (type !== FinancialAssetTypeEnum.INVESTMENT_ACCOUNT) {
       const acquisitionDate = this.financialAsset().acquisitionDate;
-      const label = isStandard || type === FinancialAssetTypeEnum.REAL_ESTATE ? 'financialAssets.purchaseDate' : 'financialAssets.startDate';
+      const label =
+        isStandard || type === FinancialAssetTypeEnum.REAL_ESTATE
+          ? 'financialAssets.purchaseDate'
+          : 'financialAssets.startDate';
 
       if (acquisitionDate) {
         result.push({
-          id: "acquisition date",
+          id: 'acquisition date',
           label: this.translateService.instant(label),
-          value: acquisitionDate,
-        })
+          value: this.localizedDatePipe.transform(acquisitionDate),
+        });
       }
 
       if (type === FinancialAssetTypeEnum.CRYPTO_CURRENCY) {
         result.push({
-          id: "token amount",
+          id: 'token amount',
           label: this.translateService.instant('financialAssets.tokenAmount'),
-          value: this.localizedCurrency.transform(this.financialAsset().tokenAmount, ""), // use localizedCurrency to format the value
-        })
+          value: this.localizedCurrency.transform(this.financialAsset().tokenAmount, ''), // use localizedCurrency to format the value
+        });
       }
     }
 
@@ -219,5 +213,9 @@ export class FinancialAssetCardComponent {
     e.stopPropagation();
     e.preventDefault();
     this.documents.emit(this.financialAsset().id);
+  }
+
+  get showDocumentsButton(): boolean {
+    return this.financialAsset()?.documents?.edges && this.financialAsset().documents.edges.length > 0;
   }
 }

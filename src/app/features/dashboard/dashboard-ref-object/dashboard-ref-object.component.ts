@@ -102,7 +102,7 @@ export class DashboardRefObjectComponent implements OnInit {
     private dialog: MatDialog,
     private localizedCurrencyPipe: LocalizedCurrencyPipe,
     private localizedDatePipe: LocalizedDatePipe,
-  ) { }
+  ) {}
 
   get unitId() {
     return this.activatedRoute.paramMap.pipe(map((params) => +params.get('id')));
@@ -124,7 +124,7 @@ export class DashboardRefObjectComponent implements OnInit {
     // loading trigger
     // TODO: make this better
     // eslint-disable-next-line @typescript-eslint/no-empty-function
-    this._widgets$.subscribe(() => { });
+    this._widgets$.subscribe(() => {});
 
     // listen to the query parameter addWidgets
     this.listenAddWidgets();
@@ -250,10 +250,7 @@ export class DashboardRefObjectComponent implements OnInit {
   }
 
   onReadMore(to: string) {
-    this.router.navigateByUrl(
-      to,
-      { state: { referer: this.router.url } }
-    );
+    this.router.navigateByUrl(to, { state: { referer: this.router.url } });
   }
 
   onRemoveWidget(type) {

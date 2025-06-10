@@ -25,7 +25,7 @@ export interface DocumentInterface {
 
   partner: Partner;
 
-  fileMeta?: FileMetadata
+  fileMeta?: FileMetadata;
 }
 
 export interface UpdateDocumentInput {

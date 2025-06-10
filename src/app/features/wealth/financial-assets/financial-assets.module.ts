@@ -10,9 +10,7 @@ import { FinancialAssetsImageCropperComponent } from './financial-assets-image-c
 import { FinancialAssetsRoutingModule } from './financial-assets-routing.module';
 
 @NgModule({
-  declarations: [
-    FinancialAssetsImageCropperComponent,
-  ],
+  declarations: [FinancialAssetsImageCropperComponent],
   imports: [
     SharedModule,
     FinancialAssetsRoutingModule,

@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'refObjectName',
 })
 export class RefObjectNamePipe implements PipeTransform {
-  constructor(private refObjectService: RefObjectService) { }
+  constructor(private refObjectService: RefObjectService) {}
 
   transform(id: number | string): string {
     if (!id || isNaN(Number(id))) {
