@@ -10,6 +10,12 @@ export type FinancialAssetsFormConfig = Partial<
 
 export type AssetNameCheckFunction = (name: string) => Promise<boolean>;
 
+/**
+ * Warning
+ * If something is changed here, remember that it will then apply to all asset types. 
+ * If it should only apply to one type, it must be adapted below and 
+ * perhaps even transferred from here to all definitions below.
+ */
 const createFinancialAssetSchema = (checkAssetName: AssetNameCheckFunction) =>
   z.object({
     type: z.literal(FinancialAssetTypeEnum.VEHICLE).describe('financialAssets.type'),

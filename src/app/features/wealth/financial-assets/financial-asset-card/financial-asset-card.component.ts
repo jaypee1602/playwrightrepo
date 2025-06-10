@@ -78,7 +78,7 @@ export class FinancialAssetCardComponent {
 
   protected icon = computed(() => {
     const type = this.financialAsset().type;
-    return IconMap[type] || 'monoFog';
+    return IconMap[type] ?? 'monoFog';
   });
 
   protected image = computed(() => {

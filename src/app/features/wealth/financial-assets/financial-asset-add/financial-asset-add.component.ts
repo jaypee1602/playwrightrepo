@@ -84,7 +84,7 @@ export class FinancialAssetAddModalComponent {
 
   types = Object.values(FinancialAssetTypeEnum).map((type) => ({
     value: type,
-    icon: IconMap[type] || 'monoFog',
+    icon: IconMap[type] ?? 'monoFog',
     label: this.translateService.instant(`financialAssets.types.${type}`),
   }));
 

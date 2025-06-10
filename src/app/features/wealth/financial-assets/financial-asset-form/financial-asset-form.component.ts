@@ -496,7 +496,7 @@ export class FinancialAssetFormComponent implements OnChanges {
     const documents = this.form.get('documents_upload');
     if (!documents) return;
 
-    const currentDocuments = documents.value || [];
+    const currentDocuments = documents.value ?? [];
     const newDocuments = Array.from(files);
     documents.setValue([...currentDocuments, ...newDocuments]);
     documents.markAsTouched();
