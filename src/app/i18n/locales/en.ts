@@ -980,7 +980,7 @@ Emails from other senders will be automatically rejected to protect your data.`,
       },
       documentAssign: {
         showDocument: 'Show document',
-        bookWithoutTransaction: 'Ohne Transaktion verbuchen',
+        bookWithoutTransaction: 'Book without transaction',
         selectAccountForRecepient: 'Select a clearing account for this document',
         paidWithCreditCard: 'Paid with Credit Card',
         paidPrivately: 'Paid with Credit Card',

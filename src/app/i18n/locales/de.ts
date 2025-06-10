@@ -1002,7 +1002,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       },
       documentAssign: {
         showDocument: 'Dokument anzeigen',
-        bookWithoutTransaction: 'Book without transaction',
+        bookWithoutTransaction: 'Ohne Transaktion verbuchen',
         selectAccountForRecepient: 'Wählen Sie ein Verrechnungskonto für dieses Dokument',
         paidWithCreditCard: 'Mit Kreditkarte bezahlt',
         paidPrivately: 'Privat bezahlt',
