@@ -14,8 +14,8 @@ $large-button-factor: 1.25;
 
     outline: 1px solid transparent;
 
-    &:hover:not(.disabled):not(:disabled):not([disabled]) {
-      background-color: $hover !important;
+    &:hover {
+      background-color: $hover;
       outline: 1px solid $hover;
     }
 
@@ -37,12 +37,11 @@ $large-button-factor: 1.25;
     }
 
     @if $disabled-color {
-
       &.disabled,
       &:disabled,
       [disabled] {
-        color: $disabled-color;
-        fill: $disabled-color;
+        color: $disabled-color !important;
+        fill: $disabled-color !important;
       }
     }
   }

@@ -486,6 +486,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       },
     },
     dashBoard: {
+      overview: 'Übersicht',
       costs: 'Kosten',
       salesVolume: 'Umsatz',
       creditors: 'Lieferanten',
@@ -494,7 +495,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       futureTaxPayments: 'Zukünftige Steuerzahlungen',
       futurePaymentsFromContracts: 'Zukünftige Zahlungen aus Verträgen',
       paymentPartner: 'Zahlungspartner',
-      netIncome: 'Gewinn',
+      netIncome: 'Ergebnis',
       expenses: 'Ausgaben',
       income: 'Einnahmen',
       dashBoard: 'Dashboard',
@@ -984,6 +985,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       openTransactions: 'Nicht zugeordnete Umsätze',
       matchingTab: 'Zugeordnete Umsätze',
       transactionAssignTab: 'Zugeordnete Umsätze ohne Beleg',
+      revenueWithoutTransaction: 'Zugeordnete Umsätze ohne Beleg',
       transaction: 'Bankumsätze',
       belege: 'Erfasste Umsätze (Belege)',
       diffAction: {
@@ -998,6 +1000,31 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       paymentInstance: {
         changePaymentStatusNP: 'Zahlungsstatus ändern zu "nicht bezahlt"',
       },
+      documentAssign: {
+        showDocument: 'Dokument anzeigen',
+        bookWithoutTransaction: 'Ohne Transaktion verbuchen',
+        selectAccountForRecepient: 'Wählen Sie ein Verrechnungskonto für dieses Dokument',
+        paidWithCreditCard: 'Mit Kreditkarte bezahlt',
+        paidPrivately: 'Privat bezahlt',
+        forClarification: 'Zur Klärung (Durchlaufender Posten)',
+        clearingAccount: 'Verrechnungskonto *',
+        selectClearingAccount: 'Wählen verrechnungskonto',
+        postingText1Invoice: 'Belegfeld 1/Rechnungsnummer',
+        postingText1Contract: 'Belegfeld 1/Vertragsnummer',
+        createBooking: 'Buchung erstellen',
+        createBookingNotification: 'Buchung erfolgreich erstellt',
+        reference: 'Rechnungsnummer  (Belegfeld 1)',
+        dateOfPayment: 'Rechnungsdatum',
+        bookingAccount: 'Konto',
+        counterAccount: 'Gegenkonto',
+        amount: 'Betrag',
+        resolveBooking: 'Buchung auflösen',
+        deleteNotification: 'Buchung wurde aufgelöst',
+        undoBooking: 'Buchung auflösen',
+        resolveBookingDesc:
+          'Sind Sie sicher, dass Sie diese Buchung auflösen möchten? <br> Der Beleg wird anschließend wieder in der Liste der nicht zugeordneten Umsätze angezeigt.',
+      },
+      documentWithoutBankTransaction: 'Dokumente ohne Banktransaktion',
       matchingSuggestions: 'Matching-Vorschläge',
       noSuggestionsText: 'Keine Datensätze gefunden',
       approveSuggestionsText: 'Ausgewählte Akzeptieren',
@@ -1197,9 +1224,11 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
       },
     },
     notifications: {
-      deletionNotPossible: 'Löschen nicht möglich',
-      documentCantDelete:
-        'Dieses Dokument kann nicht gelöscht werden, da es eine Buchung enthält. Entfernen Sie die Buchung, um das Dokument zu löschen.',
+      deletionNotPossible: 'Löschen nicht möglich - Dokument enthält Buchungen',
+      documentCantDelete: `Dieses Dokument kann aktuell nicht gelöscht werden, da es noch Buchungen enthält.<br/>
+        Bitte wechseln Sie in den Schritt <b>„Detailerfassung“</b> und entfernen Sie dort alle Buchungen.<br>
+        Erst danach lässt sich das Dokument löschen.`,
+      documentCantDeleteNote: 'Hinweis: Nur buchungsfreie Dokumente können entfernt werden.',
       documentAdded: 'Dokument angelegt',
       unitPage: {
         updateShares: 'Änderungen gespeichert',
@@ -1615,6 +1644,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
     invoiceNumber: 'Rechnungsnr.',
     executionDate: 'Ausführungsdatum',
     bookingNote: 'Buchungstext',
+    postingText1: 'Belegfeld 1',
     bookingNote2: 'Belegfeld 2',
     cost1: 'Kostenstelle 1',
     cost2: 'Kostenstelle 2',

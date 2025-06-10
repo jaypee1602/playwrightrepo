@@ -28,6 +28,15 @@ export interface DocumentInterface {
   fileMeta?: FileMetadata;
 }
 
+export interface FileMetadata {
+  id: string;
+  name: string;
+  contentType: string;
+  fileKey: string;
+  location: string;
+  fingerprint: string;
+}
+
 export interface UpdateDocumentInput {
   id: string;
   category?: DocumentCategory;

@@ -504,7 +504,11 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   // Reactive Forms
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   writeValue(obj: any): void {
-    Array.isArray(obj) ? this.setSelected(obj) : this.setSelected([obj]);
+    if (obj) {
+      this.setSelected(Array.isArray(obj) ? obj : [obj]);
+    } else {
+      this.setSelected([]);
+    }
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

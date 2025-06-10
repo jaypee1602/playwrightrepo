@@ -191,15 +191,15 @@
   </ng-container>
 
   <!-- costCenter1Id Column -->
-  <ng-container matColumnDef="costCenter1Id">
+  <ng-container matColumnDef="costCenter1">
     <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.costCenter1Id</th>
-    <td mat-cell *matCellDef="let element">{{ element.costCenter1Id }}</td>
+    <td mat-cell *matCellDef="let element">{{ element.costCenter1?.name }}</td>
   </ng-container>
 
   <!-- costCenter2Id Column -->
-  <ng-container matColumnDef="costCenter2Id">
+  <ng-container matColumnDef="costCenter2">
     <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.costCenter2Id</th>
-    <td mat-cell *matCellDef="let element">{{ element.costCenter2Id }}</td>
+    <td mat-cell *matCellDef="let element">{{ element.costCenter2?.name }}</td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>

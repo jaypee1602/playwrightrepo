@@ -26,7 +26,7 @@ export const positionToLineItem = (entry: JournalEntry, index: number): LineItem
           : false,
     },
     preliminaryVatReturnDate: entry.journalEntry?.preliminaryVatReturnDate,
-    costCenter1Id: entry.journalEntry?.costCenter1Id,
-    costCenter2Id: entry.journalEntry?.costCenter2Id,
+    costCenter1: entry.journalEntry?.costCenter1,
+    costCenter2: entry.journalEntry?.costCenter2,
   };
 };

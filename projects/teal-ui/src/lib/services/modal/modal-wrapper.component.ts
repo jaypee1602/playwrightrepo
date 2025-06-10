@@ -70,13 +70,18 @@ type Return = unknown;
       role="document"
       aria-labelledby="modal-title"
       aria-describedby="modal-description"
+      [style.width]="(options$ | async)?.width"
     >
       <div class="tw-flex tw-flex-row tw-justify-between tw-items-center tw-mb-6">
         <div class="tw-flex tw-justify-start tw-items-center tw-gap-2">
           @if (icon()) {
             <tealui-icon [name]="icon()" class="!tw-h-5 !tw-w-5 !tw-fill-teal-900" />
           }
-          <h2 id="modal-title" class="tw-text-base !tw-font-medium tw-leading-none tw-p-0 tw-m-0">
+          <h2 
+            id="modal-title" 
+            class="tw-text-base !tw-font-medium tw-leading-none tw-p-0 tw-m-0"
+            [ngClass]="{ 'tw-text-xl': isLargeModal }"
+           >
             {{ (options$ | async)?.title }}
           </h2>
         </div>
@@ -102,6 +107,7 @@ type Return = unknown;
             <tealui-button
               color="secondary"
               ghost="true"
+              [size]="isLargeModal ? 'large' : 'medium'"
               (click)="onCancel()"
             >
               {{ (options$ | async)?.closeLabel || 'Close' }}
@@ -112,6 +118,7 @@ type Return = unknown;
             <tealui-button
               color="secondary"
               ghost="true"
+              [size]="isLargeModal ? 'large' : 'medium'"
               (click)="onStopEdit()"
             >
               {{ (options$ | async)?.cancelLabel || 'Cancel' }}
@@ -124,6 +131,7 @@ type Return = unknown;
               icon="monoEdit"
               [disabled]="(isEditEnabled$ | async) !== true"
               [loading]="(isEditing$ | async) === true"
+              [size]="isLargeModal ? 'large' : 'medium'"
               (click)="onEdit()"
             >
               {{ (options$ | async)?.editLabel || 'Edit' }}
@@ -135,6 +143,7 @@ type Return = unknown;
               [color]="(options$ | async)?.color"
               [disabled]="(isSubmitEnabled$ | async) !== true"
               [loading]="(isSubmiting$ | async) === true"
+              [size]="isLargeModal ? 'large' : 'medium'"
               (click)="onSubmit()"
             >
               {{ (options$ | async)?.submitLabel || 'Save' }}
@@ -206,6 +215,11 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     this.menu$,
   ]).pipe(map(([isEditing, menu]) => !isEditing && menu !== null && menu.items.length > 0));
 
+  get isLargeModal(): boolean {
+    const options = this.options$.getValue();
+    return options?.size === 'lg' || options?.size === 'xl' || options?.size === 'full';
+  }
+
   initInjection(
     component: Type<TealUIModalContentComponent<Return>>,
     options: TealUIModalOptions<Data>,
@@ -272,21 +286,22 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
       providers: [{ provide: 'initialData', useValue: options.data }],
     });
 
-    const componentRef: ComponentRef<TealUIModalContentComponent<Return>> = this.contentRef.createComponent(
-      component,
-      { injector },
-    );
+    const componentRef: ComponentRef<TealUIModalContentComponent<Return>> = component
+      ? this.contentRef?.createComponent(component, { injector })
+      : undefined;
 
-    this.componentInstance = componentRef.instance;
+    this.componentInstance = componentRef?.instance;
 
-    // allow the submit button to be disabled
-    if (this.componentInstance.canSubmit === undefined) {
-      // hide the submit button if canSubmit is undefined
-      this.showSubmit = false;
-    } else if (typeof this.componentInstance.canSubmit === 'boolean') {
-      this.isSubmitEnabled$ = of(this.componentInstance.canSubmit);
-    } else if (this.componentInstance.canSubmit instanceof Observable) {
-      this.isSubmitEnabled$ = this.componentInstance.canSubmit;
+    if (this.componentInstance) {
+      // allow the submit button to be disabled
+      if (this.componentInstance.canSubmit === undefined) {
+        // hide the submit button if canSubmit is undefined
+        this.showSubmit = false;
+      } else if (typeof this.componentInstance.canSubmit === 'boolean') {
+        this.isSubmitEnabled$ = of(this.componentInstance.canSubmit);
+      } else if (this.componentInstance.canSubmit instanceof Observable) {
+        this.isSubmitEnabled$ = this.componentInstance.canSubmit;
+      }
     }
 
     // allow the edit button to be disabled
@@ -323,9 +338,11 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   async onSubmit() {
     if (!this.componentInstance) {
-      // When there is only a description, the modal should close on the primary button
-      this.onCancel();
-      return;
+      // When there is only a description without form, return true
+      this.resolve(true);
+    } else {
+      const result = await this.componentInstance.submit();
+      this.resolve(result);
     }
 
     this.isEditing$.next(false);

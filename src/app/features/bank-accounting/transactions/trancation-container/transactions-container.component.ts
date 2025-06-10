@@ -181,7 +181,9 @@ export class TransactionsContainerComponent implements OnInit {
   }
 
   onSelectRefObject(refObject: SelectedRefObject): void {
-    this.matchingMediatorService.selectRefObject(refObject);
+    if (this.isViewMode) {
+      this.matchingMediatorService.selectRefObject(refObject);
+    }
     this.navigateQueryParams(
       {
         unitId: refObject?.id.toString(),
