@@ -29,11 +29,11 @@ export interface DocumentInterface {
 }
 
 export interface FileMetadata {
-  id: string;
+  id: number;
   name: string;
   contentType: string;
   fileKey: string;
-  location: string;
+  location?: string;
   fingerprint: string;
 }
 
