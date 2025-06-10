@@ -9,6 +9,7 @@ import {
   TealUIErrorComponent,
   TealUIHorizontalSelectBarComponent,
   TealUISpinnerComponent,
+  TealUITooltipComponent,
 } from '@teal-ui';
 
 const COMPONENTS_TO_EXPORT = [DocumentAssignComponent, DocumentAssignGridComponent];
@@ -24,6 +25,7 @@ const COMPONENTS_TO_EXPORT = [DocumentAssignComponent, DocumentAssignGridCompone
     TealUIErrorComponent,
     TealUICursorPaginatorComponent,
     TealUIButtonComponent,
+    TealUITooltipComponent,
   ],
 })
 export class DocumentAssignModule {}
