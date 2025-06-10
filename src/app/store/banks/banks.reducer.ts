@@ -27,6 +27,10 @@ const banksReducer = createReducer(
     ...state,
     isLoadingBankData: false,
   })),
+  on(actions.RefreshBankConnection, (state) => ({
+    ...state,
+    isLoadingRefreshConnection: true,
+  })),
   on(actions.RefreshBankConnectionSuccess, (state) => ({
     ...state,
     isLoadingRefreshConnection: false,
