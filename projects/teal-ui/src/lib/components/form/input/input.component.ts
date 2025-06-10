@@ -332,9 +332,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
     }),
   );
 
-  inputClasses = computed(() => inputVariance({
-    height: this.height(),
-  }));
+  inputClasses = computed(() =>
+    inputVariance({
+      height: this.height(),
+    }),
+  );
 
   clearClasses = computed(() =>
     clearVariance({

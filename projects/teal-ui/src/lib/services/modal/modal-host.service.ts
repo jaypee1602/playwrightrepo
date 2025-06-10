@@ -9,7 +9,7 @@ import { normalizeClassInput } from './utils';
 export class TealUIModalHostService {
   private currentOverlayRef: OverlayRef[] = [];
 
-  constructor(private overlay: Overlay) { }
+  constructor(private overlay: Overlay) {}
 
   openModal<Data, Return>(
     component: Type<TealUIModalContentComponent<Return>>,

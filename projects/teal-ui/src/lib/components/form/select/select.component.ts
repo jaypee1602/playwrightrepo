@@ -242,7 +242,7 @@ class TealUISelectPopoverComponent {
         @if (!attrAriaDisabled()) {
           <ng-icon class="tw-mr-2 tw-pr-1 tw-select-none" name="monoChevronDown" />
         }
-        
+
         @if (label() && !ghost()) {
           <label [class]="labelClasses()">{{ label() }}{{ required() ? ' *' : '' }}</label>
         }
@@ -395,9 +395,11 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   displaySelected(_selected: TealUISelectOption['value'][]) {
     const _cut = this.cut();
     const _options = this.options() ?? [];
-    const _selectedOptions = (_selected ?? []).map((value) => _options.find((option) => { 
-      return (option.value ?? "").toString() === (value ?? "").toString(); 
-    }));
+    const _selectedOptions = (_selected ?? []).map((value) =>
+      _options.find((option) => {
+        return (option.value ?? '').toString() === (value ?? '').toString();
+      }),
+    );
     const prepared = _cut(_selectedOptions);
     if (this.inputRef?.nativeElement) this.inputRef.nativeElement.value = prepared;
   }
@@ -483,7 +485,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
 
   // Clearable
   checkClearable() {
-    const hasValue = (this._selected()?.length) > 0;
+    const hasValue = this._selected()?.length > 0;
     const isDisabled = this.disabled() || this._disabled;
     const isClearable = this.clearable();
     this.canClear.set(hasValue && !isDisabled && isClearable);

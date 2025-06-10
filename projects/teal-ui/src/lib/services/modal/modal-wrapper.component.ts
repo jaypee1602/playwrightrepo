@@ -14,13 +14,20 @@ import {
   ViewContainerRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { TealUIIconComponent, TealUIPopoverComponent } from '@teal-ui';
 import { BehaviorSubject, combineLatest, map, Observable, of } from 'rxjs';
 import { TealUIButtonComponent } from '../../components/atomic/button/button.component';
 import { TealUIMenuPopoverComponent } from './modal-menu.components';
-import { TealUIModalContentComponent, TealUIModalMenu, TealUIModalMenuCallback, TealUIModalMenuItem, TealUIModalMenuItemEditKey, TealUIModalOptions } from './modal.service';
+import {
+  TealUIModalContentComponent,
+  TealUIModalMenuCallback,
+  TealUIModalMenuItem,
+  TealUIModalMenuItemEditKey,
+  TealUIModalOptions,
+} from './modal.service';
 import { modalVariance } from './modal.variance';
 import { normalizeClassInput } from './utils';
+import { TealUIPopoverComponent } from '../../components/atomic/popover/popover.component';
+import { TealUIIconComponent } from '../../components/atomic/icon/icon.component';
 
 type Data = unknown;
 type Return = unknown;
@@ -77,11 +84,11 @@ type Return = unknown;
           @if (icon()) {
             <tealui-icon [name]="icon()" class="!tw-h-5 !tw-w-5 !tw-fill-teal-900" />
           }
-          <h2 
-            id="modal-title" 
+          <h2
+            id="modal-title"
             class="tw-text-base !tw-font-medium tw-leading-none tw-p-0 tw-m-0"
             [ngClass]="{ 'tw-text-xl': isLargeModal }"
-           >
+          >
             {{ (options$ | async)?.title }}
           </h2>
         </div>
@@ -91,7 +98,13 @@ type Return = unknown;
               <tealui-button ghost="true" icon="monoOptionsVertical" />
             </tealui-popover>
           }
-          <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
+          <tealui-button
+            class="-tw-mr-1"
+            color="secondary"
+            ghost="true"
+            (click)="onCancel()"
+            icon="matClose"
+          />
         </div>
       </div>
       <div class="tw-max-h-[80%] tw-overflow-y-auto tw-pt-1 tw-pr-4 -tw-mr-2">
@@ -103,7 +116,11 @@ type Return = unknown;
       </div>
       @if (pendingInit === null) {
         <div class="tw-mt-6 tw-pr-2 tw-flex tw-justify-end tw-gap-2">
-          @if ((isEditing$ | async) !== true && !(options$ | async)?.hideCloseButton && (showEdit$ | async) !== true) {
+          @if (
+            (isEditing$ | async) !== true &&
+            !(options$ | async)?.hideCloseButton &&
+            (showEdit$ | async) !== true
+          ) {
             <tealui-button
               color="secondary"
               ghost="true"
@@ -163,7 +180,6 @@ type Return = unknown;
   },
 })
 export class TealUIModalWrapperComponent implements AfterViewInit {
-
   menuContentClass = TealUIMenuPopoverComponent;
 
   @ViewChild('modalContent', { read: ViewContainerRef }) contentRef!: ViewContainerRef;
@@ -188,7 +204,7 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   menu$ = new BehaviorSubject<{
     items: TealUIModalMenuItem[];
-    onMenuItemClick?: TealUIModalMenuCallback
+    onMenuItemClick?: TealUIModalMenuCallback;
   } | null>(null);
 
   protected pendingInit: {
@@ -197,7 +213,7 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     resolve: (value: Return | undefined) => void;
   } | null = null;
 
-  constructor(private hostRef: ElementRef<HTMLElement>) { }
+  constructor(private hostRef: ElementRef<HTMLElement>) {}
 
   get modalClass(): string {
     const options = this.options$.getValue();
@@ -210,10 +226,9 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     ].join(' ');
   }
 
-  showMenu$ = combineLatest([
-    this.isEditing$,
-    this.menu$,
-  ]).pipe(map(([isEditing, menu]) => !isEditing && menu !== null && menu.items.length > 0));
+  showMenu$ = combineLatest([this.isEditing$, this.menu$]).pipe(
+    map(([isEditing, menu]) => !isEditing && menu !== null && menu.items.length > 0),
+  );
 
   get isLargeModal(): boolean {
     const options = this.options$.getValue();
@@ -234,13 +249,16 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     });
 
     if (!this.pendingInit) return;
-    const { component, options: { menu, ...options }, resolve } = this.pendingInit;
+    const {
+      component,
+      options: { menu, ...options },
+      resolve,
+    } = this.pendingInit;
 
     if (menu !== undefined && menu.length > 0) {
       this.menu$.next({
         items: menu,
         onMenuItemClick: async (item: TealUIModalMenuItem) => {
-
           if (item.id === TealUIModalMenuItemEditKey) {
             await this.onEdit();
           } else if (this.componentInstance?.onMenuItemClick) {

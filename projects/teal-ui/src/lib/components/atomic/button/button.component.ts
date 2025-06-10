@@ -13,7 +13,7 @@ import {
 import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
 import { provideIcons } from '../../../common/provide-icons';
-import { TealUISpinnerComponent } from '@teal-ui';
+import { TealUISpinnerComponent } from '../spinner/spinner.component';
 
 const button = cva(['tealui-button'], {
   variants: {

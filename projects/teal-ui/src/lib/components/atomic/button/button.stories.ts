@@ -202,9 +202,6 @@ export const Loading: Story = {
     icon: 'matPlus',
     loading: true,
   },
-  play: async ({ canvasElement }) => {
-    // expect(getComputedStyle(canvasElement.querySelector('tealui-button')).pointerEvents).toBe('none');
-  },
 };
 
 export const Round: Story = {

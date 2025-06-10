@@ -46,9 +46,8 @@ export class TealUIFilterMenuComponent<
   C extends FilterMenuConfig,
   T = string | string[] | number[] | boolean[] | Date[] | string[],
 > {
-
-  color = input<ButtonProps["color"]>('grey');
-  activeColor = input<ButtonProps["color"]>('primary');
+  color = input<ButtonProps['color']>('grey');
+  activeColor = input<ButtonProps['color']>('primary');
 
   icon = input<string>('monoFilterAlt');
   ghost = input<boolean>(true);

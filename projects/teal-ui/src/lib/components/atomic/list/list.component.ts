@@ -35,14 +35,14 @@ import { TealUISpinnerComponent } from '../spinner/spinner.component';
         }
       } @empty {
         <tealui-list-item
-            [size]="size()"
-            readonly="tue"
-            key="empty"
-            [description]="emptyDescription()"
-            [label]="emptyText()"
-            [progress]="false"
-            icon="monoDocumentEmpty"
-            color="grey-dashed"
+          [size]="size()"
+          readonly="tue"
+          key="empty"
+          [description]="emptyDescription()"
+          [label]="emptyText()"
+          [progress]="false"
+          icon="monoDocumentEmpty"
+          color="grey-dashed"
         />
       }
     </div>

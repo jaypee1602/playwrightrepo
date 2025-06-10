@@ -9,11 +9,13 @@ export interface TealUIModalMenuItem {
   icon?: string;
 }
 
-export const TealUIModalMenuItemEditKey = "edit";
-export const TealUIModalMenuItemCallback = "close";
+export const TealUIModalMenuItemEditKey = 'edit';
+export const TealUIModalMenuItemCallback = 'close';
 
 export type TealUIModalMenu = TealUIModalMenuItem[];
-export type TealUIModalMenuCallback = (item: TealUIModalMenuItem) => Promise<void> | Promise<typeof TealUIModalMenuItemCallback>;
+export type TealUIModalMenuCallback = (
+  item: TealUIModalMenuItem,
+) => Promise<void> | Promise<typeof TealUIModalMenuItemCallback>;
 
 export interface TealUIModalOptions<Data> {
   data?: Data;
@@ -33,7 +35,7 @@ export interface TealUIModalOptions<Data> {
   hideCloseButton?: boolean;
   disableClose?: boolean;
   edit?: boolean;
-  menu?: TealUIModalMenu
+  menu?: TealUIModalMenu;
 }
 
 @Injectable({ providedIn: 'root' })

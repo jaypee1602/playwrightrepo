@@ -1,8 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { argsToTemplate, type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
-import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
+import { argsToTemplate, type Meta, type StoryObj } from '@storybook/angular';
+import { fn } from '@storybook/test';
 
 import { TealUIImageInputComponent } from '@teal-ui';
 
@@ -73,8 +70,7 @@ export default meta;
 type Story = StoryObj<TealUIImageInputComponent>;
 
 export const Default: Story = {
-  args: {
-  },
+  args: {},
 };
 
 export const WithValue: Story = {

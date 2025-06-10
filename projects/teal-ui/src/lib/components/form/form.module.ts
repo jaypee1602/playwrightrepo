@@ -5,7 +5,12 @@ import { TealUIInputComponent } from './input/input.component';
 import { TealUISelectComponent } from './select/select.component';
 import { TealUIImageInputComponent } from './image-input/image-input.component';
 
-const components = [TealUISelectComponent, TealUIInputComponent, TealUIDateInputComponent, TealUIImageInputComponent];
+const components = [
+  TealUISelectComponent,
+  TealUIInputComponent,
+  TealUIDateInputComponent,
+  TealUIImageInputComponent,
+];
 
 @NgModule({
   imports: [CommonModule, ...components],

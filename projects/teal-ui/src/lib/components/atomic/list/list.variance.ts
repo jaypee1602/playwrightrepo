@@ -21,7 +21,9 @@ export const ListItemVariance = cva(
         danger: ['tw-border-solid tw-border-tomato-700 tw-fill-tomato-700'],
         warning: ['tw-border-solid tw-border-banana-600 tw-fill-banana-600'],
         grey: ['tw-border-solid tw-border-teal-grey-800 tw-fill-teal-grey-800'],
-        "grey-dashed": ['tw-border-dashed tw-border-teal-grey-500 tw-fill-teal-grey-600 !tw-text-teal-grey-600'],
+        'grey-dashed': [
+          'tw-border-dashed tw-border-teal-grey-500 tw-fill-teal-grey-600 !tw-text-teal-grey-600',
+        ],
       },
       disabled: {
         true: '',
