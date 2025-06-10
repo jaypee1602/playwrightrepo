@@ -8,7 +8,6 @@ import {
   LocalStoreService,
   ConfirmDialogService,
   FinApiService,
-  UtilsService,
 } from '@app/shared/services/local';
 import { isMyUserAdmin } from '@app/store/my-user';
 import { getIsLoadingBankData, getIsLoadingRefreshAllConnections } from '@app/store/banks/banks.selectors';
@@ -20,7 +19,6 @@ import { TranslateService } from '@ngx-translate/core';
 import {
   ActionItemsApiService,
   BankAccountsApiService,
-  BankApiService,
   RefObjectsApiService,
 } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
@@ -79,8 +77,6 @@ export class PaymentsComponent {
 
   webFormUri: string;
 
-  refreshLoader: boolean;
-
   warningItem = signal<ActionItem>(undefined);
 
   isWarningVisible = computed(
@@ -109,8 +105,6 @@ export class PaymentsComponent {
     private actionItemsFacadeService: ActionItemsFacadeService,
     private actionItemsApiService: ActionItemsApiService,
     private finApiService: FinApiService,
-    private bankApiService: BankApiService,
-    private utilsService: UtilsService,
   ) {
     this.loadActionItems();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -183,7 +177,7 @@ export class PaymentsComponent {
       });
   }
 
-  private triggerBankLogin(): Observable<{ webFormUri?: string }> {
+  private triggerBankLogin(): Observable<any> {
     return this.actionItemsApiService.actionItemTriggerBankLogin(this.warningItem()?.id);
   }
 
@@ -223,7 +217,7 @@ export class PaymentsComponent {
   }
 
   private getBankConnections() {
-    this.bankAccountsGraphqlService.bankAccountById(this.selectedBankId?.toString()).subscribe((res) => {
+    this.bankAccountsGraphqlService.getBankConnections().subscribe((res) => {
       this.bankConnections.update(() => res);
       this.isLoading = false;
       this.selectedBankConnection = this.bankConnections().find(
@@ -311,30 +305,5 @@ export class PaymentsComponent {
       return this.confirmDialogService.open('views.dialogues.confirmUnsavedPaymentAccountsChange');
     }
     return true;
-  }
-
-  onRefresh() {
-    this.refreshLoader = true;
-    this.bankApiService.refreshBankConnections(this.selectedBankId).subscribe({
-      next: (result) => {
-        this.fetchBankAccountById();
-        this.notificationService.open(result.message);
-      },
-      error: (error) => {
-        if (error && error.status === 418) {
-          this.utilsService.handleTeapotError(error.error);
-        }
-      },
-    });
-  }
-
-  fetchBankAccountById() {
-    this.bankAccountsGraphqlService
-      .bankAccountById(this.selectedBankId.toString())
-      .pipe(untilDestroyed(this))
-      .subscribe((bankConnection) => {
-        this.refreshLoader = false;
-        this.bankConnections.update(() => bankConnection);
-      });
   }
 }
