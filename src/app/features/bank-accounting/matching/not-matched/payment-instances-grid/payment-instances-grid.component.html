@@ -185,10 +185,7 @@
           <i class="mi-options-vertical"></i>
         </button>
         <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">
-          <button
-            mat-menu-item
-            (click)="onDisplaySummary(paymentInstance?.document?.id); $event.stopPropagation()"
-          >
+          <button mat-menu-item (click)="onDisplaySummary(paymentInstance?.document?.id)">
             <i class="mi-document"></i>
             <span class="ml-2" translate> views.matching.documentAssign.showDocument</span>
           </button>

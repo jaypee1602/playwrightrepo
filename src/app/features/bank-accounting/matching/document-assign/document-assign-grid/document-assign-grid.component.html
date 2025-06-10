@@ -76,7 +76,14 @@
             | localizedCurrency: element.node.paymentInstances[0]?.currency
         }}
       </span>
-      <mat-icon (click)="deleteMatching.emit(element)">link_off</mat-icon>
+
+      <tealui-button
+        [ghost]="true"
+        [icon]="'matLinkOff'"
+        [size]="'small'"
+        (click)="deleteMatching.emit(element)"
+      >
+      </tealui-button>
     </td>
   </ng-container>
 

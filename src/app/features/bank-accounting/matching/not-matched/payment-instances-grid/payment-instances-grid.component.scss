@@ -90,3 +90,7 @@ td.mat-mdc-cell {
     margin-left: 5px;
   }
 }
+
+.mat-mdc-menu-item:not([disabled]):hover {
+  background-color: #F0F2F2;
+}

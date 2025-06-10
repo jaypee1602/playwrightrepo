@@ -963,7 +963,7 @@ Emails from other senders will be automatically rejected to protect your data.`,
       openTransactions: 'Unallocated revenue',
       matchingTab: 'Allocated revenue',
       transactionAssignTab: 'Allocated recenue without receipt',
-      revenueWithoutTransaction: 'Zugeordnete Umsätze ohne Transaktion',
+      revenueWithoutTransaction: 'Allocated revenue without transaction',
       transaction: 'Bank transactions',
       belege: 'Recorded revenue (receipt)',
       diffAction: {
