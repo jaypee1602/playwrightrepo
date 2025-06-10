@@ -3,12 +3,12 @@
 exports[`Composite/Filter Menu _Date smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <tealui-button size="small"
-                       class="tw-ml-1 active ghost horizontal secondary small tealui-button"
+                       class="!tw-h-full tw-ml-1 active ghost horizontal primary small tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -42,12 +42,12 @@ exports[`Composite/Filter Menu _Date smoke-test 1`] = `
 exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <tealui-button size="small"
-                       class="tw-ml-1 ghost grey horizontal small tealui-button"
+                       class="!tw-h-full tw-ml-1 ghost grey horizontal small tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -81,12 +81,12 @@ exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 exports[`Composite/Filter Menu Number smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <tealui-button size="small"
-                       class="tw-ml-1 ghost grey horizontal small tealui-button"
+                       class="!tw-h-full tw-ml-1 ghost grey horizontal small tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -120,12 +120,12 @@ exports[`Composite/Filter Menu Number smoke-test 1`] = `
 exports[`Composite/Filter Menu Select smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <tealui-button size="small"
-                       class="tw-ml-1 ghost grey horizontal small tealui-button"
+                       class="!tw-h-full tw-ml-1 ghost grey horizontal small tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -159,12 +159,12 @@ exports[`Composite/Filter Menu Select smoke-test 1`] = `
 exports[`Composite/Filter Menu Text smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <tealui-button size="small"
-                       class="tw-ml-1 ghost grey horizontal small tealui-button"
+                       class="!tw-h-full tw-ml-1 ghost grey horizontal small tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"

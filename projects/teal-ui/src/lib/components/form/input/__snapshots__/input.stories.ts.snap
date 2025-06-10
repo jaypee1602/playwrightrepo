@@ -8,6 +8,7 @@ exports[`Form/Input Background smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -56,6 +57,7 @@ exports[`Form/Input Clearable play-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -104,6 +106,7 @@ exports[`Form/Input Currency play-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -155,6 +158,7 @@ exports[`Form/Input Default smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
              placeholder="Type something..."
@@ -230,6 +234,7 @@ exports[`Form/Input Disabled play-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
              disabled="true"
@@ -280,6 +285,7 @@ exports[`Form/Input Ghost smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -328,6 +334,7 @@ exports[`Form/Input Hint smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -399,6 +406,7 @@ exports[`Form/Input IBAN play-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="iban"
       >
@@ -447,6 +455,7 @@ exports[`Form/Input Label smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -497,7 +506,7 @@ exports[`Form/Input LeadingIcon smoke-test 1`] = `
          class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
     >
       <ng-icon role="img"
-               class="tw-ml-1 tw-pl-1 tw-select-none"
+               class="tw-ml-1 tw-pr-0 tw-select-none"
                aria-hidden="true"
       >
         <svg viewbox="0 0 24 24"
@@ -512,6 +521,7 @@ exports[`Form/Input LeadingIcon smoke-test 1`] = `
       </ng-icon>
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -558,11 +568,12 @@ exports[`Form/Input LeadingText smoke-test 1`] = `
     <div tabindex="0"
          class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
     >
-      <span class="tw-ml-1 tw-pl-1 tw-select-none">
+      <span class="tw-ml-1 tw-pr-0 tw-select-none">
         Min
       </span>
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -611,6 +622,7 @@ exports[`Form/Input LocaleNumber smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -659,6 +671,7 @@ exports[`Form/Input Placeholder smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
              placeholder="Type something..."
@@ -717,9 +730,11 @@ exports[`Form/Input ReactiveForms smoke-test 1`] = `
           >
             <input role="input"
                    tabindex="0"
+                   autocomplete="off"
                    class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                    type="text"
                    formcontrolname="greeting"
+                   name="greeting"
             >
             <div class="tw-inline">
               <tealui-button name="clear"
@@ -810,9 +825,11 @@ exports[`Form/Input ReactiveForms smoke-test 1`] = `
           >
             <input role="input"
                    tabindex="0"
+                   autocomplete="off"
                    class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                    type="text"
                    formcontrolname="num"
+                   name="num"
             >
             <div class="tw-inline">
               <tealui-button name="clear"
@@ -887,6 +904,7 @@ exports[`Form/Input TrailingIcon smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >
@@ -949,6 +967,7 @@ exports[`Form/Input TrailingText smoke-test 1`] = `
     >
       <input role="input"
              tabindex="0"
+             autocomplete="off"
              class="!tw-border-none !tw-outline-none tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
              type="text"
       >

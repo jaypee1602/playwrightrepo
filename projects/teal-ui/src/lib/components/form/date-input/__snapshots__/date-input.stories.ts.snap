@@ -5,10 +5,10 @@ exports[`Form/Date Input Background smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-blueberry-100 tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -60,10 +60,10 @@ exports[`Form/Date Input Clearable play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -115,10 +115,10 @@ exports[`Form/Date Input Day play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -170,10 +170,10 @@ exports[`Form/Date Input DayRange play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -225,10 +225,10 @@ exports[`Form/Date Input Disabled smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-status-disabled-text tw-cursor-not-allowed tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-status-disabled-text">
           <input role="input"
@@ -282,10 +282,10 @@ exports[`Form/Date Input Ghost smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="!tw-border-transparent placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -337,10 +337,10 @@ exports[`Form/Date Input Hint smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -415,10 +415,10 @@ exports[`Form/Date Input Label smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -473,10 +473,10 @@ exports[`Form/Date Input LeadingIcon smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <ng-icon role="img"
@@ -542,10 +542,10 @@ exports[`Form/Date Input LeadingText smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <span class="tw-ml-1 tw-pl-1 tw-select-none">
@@ -600,10 +600,10 @@ exports[`Form/Date Input Locale smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -655,10 +655,10 @@ exports[`Form/Date Input Month play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -710,10 +710,10 @@ exports[`Form/Date Input MonthRange play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -765,10 +765,10 @@ exports[`Form/Date Input Placeholder smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -887,10 +887,10 @@ exports[`Form/Date Input TrailingIcon smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -956,10 +956,10 @@ exports[`Form/Date Input TrailingText smoke-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -1014,10 +1014,10 @@ exports[`Form/Date Input Year play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"
@@ -1069,10 +1069,10 @@ exports[`Form/Date Input YearRange play-test 1`] = `
   <tealui-date-input class="tw-relative tw-flex tw-flex-col">
     <tealui-popover width="md"
                     height="md"
-                    class="tw-bg-inherit"
+                    class="tw-bg-inherit tw-h-full"
     >
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-input tw-bg-white tw-border tw-border-solid tw-border-teal-900 tw-cursor-text tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900">
           <input role="input"

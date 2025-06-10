@@ -2,7 +2,7 @@
 
 exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border tw-border-solid tw-border-teal-850 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-rounded-lg">
+  <tealui-button-group class="tealui-button-group tw-block tw-border tw-border-solid tw-border-teal-850 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-p-0.5 tw-rounded-lg tw-space-x-0">
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronLeft"
@@ -61,7 +61,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
 
 exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button ghost="true"
                    size="medium"
                    icon="matKeyboardDoubleArrowLeft"
@@ -176,7 +176,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
 
 exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button ghost="true"
                    size="large"
                    icon="matChevronLeft"
@@ -235,7 +235,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
 
 exports[`Atomic/Button Group LineNavigation smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="*:!tw-bg-transparent *:!tw-border-t tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-850 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="*:!tw-bg-transparent *:!tw-border-t tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-850 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronLeft"
@@ -294,7 +294,7 @@ exports[`Atomic/Button Group LineNavigation smoke-test 1`] = `
 
 exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronLeft"
@@ -353,7 +353,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
 
 exports[`Atomic/Button Group Switch smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button color="primary"
                    size="medium"
                    aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -388,7 +388,7 @@ exports[`Atomic/Button Group Switch smoke-test 1`] = `
 
 exports[`Atomic/Button Group SwitchWithBorder smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-850 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-850 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button color="primary"
                    size="medium"
                    aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -423,7 +423,7 @@ exports[`Atomic/Button Group SwitchWithBorder smoke-test 1`] = `
 
 exports[`Atomic/Button Group TextNavigation smoke-test 1`] = `
 <storybook-root>
-  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start">
+  <tealui-button-group class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0">
     <tealui-button ghost="true"
                    size="medium"
                    aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -460,7 +460,7 @@ exports[`Atomic/Button Group Width smoke-test 1`] = `
 <storybook-root>
   <div class="tw-block tw-p-8 tw-space-y-4">
     <tealui-button-group width="full"
-                         class="*:!tw-bg-transparent *:!tw-border-t tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start"
+                         class="*:!tw-bg-transparent *:!tw-border-t tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0"
     >
       <tealui-button ghost="true"
                      aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -529,7 +529,7 @@ exports[`Atomic/Button Group Width smoke-test 1`] = `
       </tealui-button>
     </tealui-button-group>
     <tealui-button-group width="fill"
-                         class="*:!tw-bg-transparent *:!tw-border-t tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-stretch"
+                         class="*:!tw-bg-transparent *:!tw-border-t tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-stretch tw-space-x-0"
     >
       <tealui-button ghost="true"
                      aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -598,7 +598,7 @@ exports[`Atomic/Button Group Width smoke-test 1`] = `
       </tealui-button>
     </tealui-button-group>
     <tealui-button-group width="auto"
-                         class="*:!tw-bg-transparent *:!tw-border-t *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-grey-500 tw-gap-x-0 tw-h-fit tw-w-fit"
+                         class="*:!tw-bg-transparent *:!tw-border-t *:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-b tw-border-l-0 tw-border-r-0 tw-border-solid tw-border-t-0 tw-border-teal-grey-500 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button ghost="true"
                      aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"

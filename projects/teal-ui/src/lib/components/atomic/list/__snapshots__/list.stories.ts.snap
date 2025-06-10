@@ -5,7 +5,7 @@ exports[`Atomic/List Default smoke-test 1`] = `
   <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
     <tealui-list>
       <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item1"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -24,11 +24,11 @@ exports[`Atomic/List Default smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 1
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Description 1
             </span>
           </div>
@@ -59,7 +59,7 @@ exports[`Atomic/List Default smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item2"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -78,11 +78,11 @@ exports[`Atomic/List Default smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 2
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Description 2
             </span>
           </div>
@@ -113,7 +113,7 @@ exports[`Atomic/List Default smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item3"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -132,11 +132,11 @@ exports[`Atomic/List Default smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 3
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Description 3
             </span>
           </div>
@@ -178,8 +178,36 @@ exports[`Atomic/List Empty smoke-test 1`] = `
   <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
     <tealui-list>
       <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
-        <div>
-        </div>
+        <tealui-list-item readonly="tue"
+                          key="empty"
+                          icon="monoDocumentEmpty"
+                          color="grey-dashed"
+                          class="tw-relative tw-select-none tw-min-h-8 !tw-text-teal-grey-600 tw-border tw-border-1 tw-border-dashed tw-border-teal-grey-500 tw-fill-teal-grey-600 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="empty"
+                          data-readonly="tue"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              No items found.
+            </span>
+          </div>
+        </tealui-list-item>
       </div>
     </tealui-list>
   </div>
@@ -191,7 +219,7 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
   <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
     <tealui-list>
       <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-850 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-850 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-850 tw-cursor-pointer tw-fill-teal-850 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item1"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -210,11 +238,11 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Default
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               A deletable item with a icon
             </span>
           </div>
@@ -245,7 +273,7 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item1"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -264,11 +292,11 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Grey
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               A deletable item with a icon
             </span>
           </div>
@@ -299,7 +327,7 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-banana-600 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-banana-600 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-banana-600 tw-border-solid tw-cursor-pointer tw-fill-banana-600 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item2"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -318,11 +346,11 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Warning
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               A item with warning color
             </span>
           </div>
@@ -353,7 +381,7 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-tomato-700 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-tomato-700 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-tomato-700 tw-cursor-pointer tw-fill-tomato-700 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item3"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -372,11 +400,11 @@ exports[`Atomic/List ItemColors smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Warning
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               A item with danger color
             </span>
           </div>
@@ -418,7 +446,7 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
   <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
     <tealui-list>
       <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="default"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -437,11 +465,11 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Default
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               A deletable item with a icon
             </span>
           </div>
@@ -472,7 +500,7 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-not-allowed tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-not-allowed tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="disbaled"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -491,11 +519,11 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Disbaled
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               A disabled item
             </span>
           </div>
@@ -526,7 +554,7 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-default tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-default tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="Unmutal"
                           data-readonly="true"
         >
@@ -546,16 +574,16 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Unmutal
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               An unmutal item
             </span>
           </div>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item4"
         >
           <tealui-spinner class="tealui-spinner tw-text-teal-900">
@@ -590,16 +618,16 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </g>
             </svg>
           </tealui-spinner>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Upload
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Init upload a file
             </span>
           </div>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item4"
         >
           <tealui-spinner class="tealui-spinner tw-text-teal-900">
@@ -634,16 +662,16 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </g>
             </svg>
           </tealui-spinner>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Uploading
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               During uploading a file
             </span>
           </div>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item4"
         >
           <tealui-spinner class="tealui-spinner tw-text-kiwi-700">
@@ -684,16 +712,16 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </g>
             </svg>
           </tealui-spinner>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Complete
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Complete upload a file
             </span>
           </div>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-tomato-700 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-tomato-700 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-tomato-700 tw-cursor-pointer tw-fill-tomato-700 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item4"
         >
           <tealui-spinner class="!tw-text-tomato-700 tealui-spinner tw-text-teal-900">
@@ -735,11 +763,11 @@ exports[`Atomic/List ItemStates smoke-test 1`] = `
               </g>
             </svg>
           </tealui-spinner>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Failed
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Failing upload a file
             </span>
           </div>
@@ -793,7 +821,7 @@ exports[`Atomic/List Size smoke-test 1`] = `
   <div class="tw-w-[476px] tw-flex tw-flex-row tw-items-stretch tw-gap-8">
     <tealui-list size="small">
       <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-2 tw-py-0 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-2 tw-py-0 tw-rounded-lg"
                           data-key="item1"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -812,8 +840,8 @@ exports[`Atomic/List Size smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 1
             </span>
           </div>
@@ -844,7 +872,7 @@ exports[`Atomic/List Size smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-2 tw-py-0 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-2 tw-py-0 tw-rounded-lg"
                           data-key="item2"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -863,8 +891,8 @@ exports[`Atomic/List Size smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 2
             </span>
           </div>
@@ -895,7 +923,7 @@ exports[`Atomic/List Size smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-2 tw-py-0 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-2 tw-py-0 tw-rounded-lg"
                           data-key="item3"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -914,8 +942,8 @@ exports[`Atomic/List Size smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 3
             </span>
           </div>
@@ -950,7 +978,7 @@ exports[`Atomic/List Size smoke-test 1`] = `
     </tealui-list>
     <tealui-list size="medium">
       <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item1"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -969,11 +997,11 @@ exports[`Atomic/List Size smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 1
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Description 1
             </span>
           </div>
@@ -1004,7 +1032,7 @@ exports[`Atomic/List Size smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item2"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -1023,11 +1051,11 @@ exports[`Atomic/List Size smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 2
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Description 2
             </span>
           </div>
@@ -1058,7 +1086,7 @@ exports[`Atomic/List Size smoke-test 1`] = `
             </div>
           </tealui-button>
         </tealui-list-item>
-        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-outline tw-outline-1 tw-outline-teal-grey-800 tw-px-4 tw-py-2 tw-rounded-lg"
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
                           data-key="item3"
         >
           <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
@@ -1077,11 +1105,11 @@ exports[`Atomic/List Size smoke-test 1`] = `
               </svg>
             </ng-icon>
           </tealui-icon>
-          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-1 tw-gap-1">
-            <span class="tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
               Item 3
             </span>
-            <span class="tw-text-teal-grey-800 tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
               Description 3
             </span>
           </div>

@@ -9,9 +9,9 @@ exports[`Composite/Order Select Order smoke-test 1`] = `
                    checkmark="false"
                    class="tw-relative tw-flex tw-flex-col tw-bg-inherit"
     >
-      <tealui-popover class="tw-bg-inherit">
+      <tealui-popover class="tw-bg-inherit tw-h-full">
         <div tabindex="0"
-             class="popover-trigger tw-bg-inherit"
+             class="popover-trigger tw-bg-inherit tw-h-full"
         >
           <div tabindex="0"
                class="!tw-border-transparent placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -19,6 +19,7 @@ exports[`Composite/Order Select Order smoke-test 1`] = `
             <input role="input"
                    tabindex="0"
                    type="text"
+                   autocomplete="off"
                    class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                    name="order"
                    readonly="true"

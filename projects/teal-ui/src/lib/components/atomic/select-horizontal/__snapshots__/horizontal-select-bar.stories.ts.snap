@@ -4,7 +4,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
 <storybook-root>
   <tealui-horizontal-select-bar class="fit-content tealui-horizontal-select-bar">
     <tealui-button-group width="full"
-                         class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start"
+                         class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0"
     >
       <tealui-button ghost="true"
                      aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"

@@ -357,6 +357,58 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
 </storybook-root>
 `;
 
+exports[`Atomic/Button Loading smoke-test 1`] = `
+<storybook-root>
+  <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 disabled="true"
+                 aria-disabled="true"
+                 role="button"
+                 class="disabled horizontal medium primary tealui-button"
+  >
+    <tealui-spinner size="4"
+                    class="tw-mr-1 tealui-spinner tw-text-teal-900"
+    >
+      <svg fill="none"
+           class="tw-block tw-rounded-full tw-text-inherit tw-animate-spin"
+           width="16"
+           height="16"
+           viewbox="0 0 16 16"
+           data-failed="false"
+           data-complete="false"
+      >
+        <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                stroke-width="2"
+                cx="8"
+                cy="8"
+                r="8"
+        >
+        </circle>
+        <circle stroke-linecap="round"
+                class="tw-text-inherit tw-stroke-current tw-transition-all"
+                stroke-width="2"
+                stroke-dasharray="50.26548245743669"
+                stroke-dashoffset="17.09026403552847"
+                cx="8"
+                cy="8"
+                r="8"
+                style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+        >
+        </circle>
+        <g class="tw-origin-center"
+           style="scale: 0.4; transform: translate(-4px, -3px);"
+        >
+        </g>
+      </svg>
+    </tealui-spinner>
+    <div class="content">
+      Test
+    </div>
+  </tealui-button>
+</storybook-root>
+`;
+
 exports[`Atomic/Button Round smoke-test 1`] = `
 <storybook-root>
   <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"

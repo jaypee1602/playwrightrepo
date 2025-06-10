@@ -4,7 +4,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="*:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-w-fit"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -93,7 +93,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="*:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-w-fit"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -182,7 +182,7 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="*:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-w-fit"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -271,7 +271,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="*:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-w-fit"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
