@@ -65,10 +65,10 @@ export class FinancialAssetAddModalComponent {
   submitting = signal(false);
 
   constructor(
-    private translateService: TranslateService,
-    private service: FinancialAssetsService,
-    private refObjectService: RefObjectService,
-    private uploadService: UploadService,
+    private readonly translateService: TranslateService,
+    private readonly service: FinancialAssetsService,
+    private readonly refObjectService: RefObjectService,
+    private readonly uploadService: UploadService,
   ) {}
 
   units$ = this.refObjectService.refObjects$.pipe(

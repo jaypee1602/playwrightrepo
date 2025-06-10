@@ -409,9 +409,9 @@ export class FinancialAssetFormComponent implements OnChanges {
   formChangedSubcription: Subscription | null = null;
 
   constructor(
-    private fb: FormBuilder,
-    private translate: TranslateService,
-    private modalService: TealUIModalService,
+    private readonly fb: FormBuilder,
+    private readonly translate: TranslateService,
+    private readonly modalService: TealUIModalService,
   ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {

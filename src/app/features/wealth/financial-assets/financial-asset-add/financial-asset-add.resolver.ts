@@ -8,7 +8,7 @@ import { of } from 'rxjs';
   providedIn: 'root',
 })
 export class FinancialAssetAddComponentResolver implements Resolve<TealUIModalOptions<void>> {
-  constructor(private translate: TranslateService) {}
+  constructor(private readonly translate: TranslateService) {}
 
   resolve() {
     return of({

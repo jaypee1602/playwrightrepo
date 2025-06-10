@@ -283,8 +283,8 @@ export class FinancialAssetComponent {
   });
 
   constructor(
-    private translate: TranslateService,
-    private router: Router,
+    private readonly translate: TranslateService,
+    private readonly router: Router,
   ) {}
 
   protected image = computed(() => {

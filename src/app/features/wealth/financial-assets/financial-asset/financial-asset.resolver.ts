@@ -17,8 +17,8 @@ interface Data {
 })
 export class FinancialAssetComponentResolver implements Resolve<TealUIModalOptions<Data>> {
   constructor(
-    private service: FinancialAssetsService,
-    private translate: TranslateService,
+    private readonly service: FinancialAssetsService,
+    private readonly translate: TranslateService,
   ) {}
 
   resolve(route: ActivatedRouteSnapshot) {

@@ -41,9 +41,9 @@ export class FinancialAssetCardComponent {
   documents = output<number>();
 
   constructor(
-    private translateService: TranslateService,
-    private localizedCurrency: LocalizedCurrencyPipe,
-    private localizedDatePipe: LocalizedDatePipe,
+    private readonly translateService: TranslateService,
+    private readonly localizedCurrency: LocalizedCurrencyPipe,
+    private readonly localizedDatePipe: LocalizedDatePipe,
   ) {}
 
   public onEditClick(): void {

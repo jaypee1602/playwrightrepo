@@ -50,8 +50,8 @@ const CREATE_QUERY_MAP: Record<FinancialAssetType, [string, TypedDocumentNode]> 
 })
 export class FinancialAssetsService {
   constructor(
-    private apollo: Apollo,
-    private http: HttpClient,
+    private readonly apollo: Apollo,
+    private readonly http: HttpClient,
   ) {}
 
   fetchOverview(params: FinancialAssetsParams) {

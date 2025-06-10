@@ -236,12 +236,12 @@ export class FinancialAssetsGridComponent {
   reload$ = new BehaviorSubject<number>(0);
 
   constructor(
-    private service: FinancialAssetsService,
-    private queryParameter: QueryParameterService<FinancialAssetsParams>,
-    private router: Router,
-    private activeRoute: ActivatedRoute,
-    private translate: TranslateService,
-    private refObjectService: RefObjectService,
+    private readonly service: FinancialAssetsService,
+    private readonly queryParameter: QueryParameterService<FinancialAssetsParams>,
+    private readonly router: Router,
+    private readonly activeRoute: ActivatedRoute,
+    private readonly translate: TranslateService,
+    private readonly refObjectService: RefObjectService,
   ) {
     this.router.events
       .pipe(

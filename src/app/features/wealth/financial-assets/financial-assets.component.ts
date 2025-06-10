@@ -28,7 +28,7 @@ export class FinancialAssetsComponent {
   // use signal for loading state when modal is open
   loading = signal(false);
 
-  constructor(private router: Router) {
+  constructor(private readonly router: Router) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.loading.set(true);
