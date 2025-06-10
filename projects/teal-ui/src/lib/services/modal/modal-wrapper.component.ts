@@ -39,12 +39,7 @@ type Return = unknown;
         <h2
           id="modal-title"
           class="tw-text-base tw-mt-1 !tw-font-medium"
-          [ngClass]="{
-            'tw-text-xl':
-              (options$ | async)?.size === 'lg' ||
-              (options$ | async)?.size === 'xl' ||
-              (options$ | async)?.size === 'full',
-          }"
+          [ngClass]="{ 'tw-text-xl': isLargeModal }"
         >
           {{ (options$ | async)?.title }}
         </h2>
@@ -59,11 +54,13 @@ type Return = unknown;
         <tealui-button
           color="secondary"
           ghost="true"
+          [size]="isLargeModal ? 'large' : 'medium'"
           *ngIf="!(options$ | async)?.hideCloseButton"
           (click)="onCancel()"
           >{{ (options$ | async)?.closeLabel || 'Close' }}
         </tealui-button>
         <tealui-button
+          [size]="isLargeModal ? 'large' : 'medium'"
           [color]="(options$ | async)?.color"
           *ngIf="showSubmit"
           [disabled]="(isSubmitEnabled$ | async) !== true"
@@ -112,6 +109,11 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
       }),
       normalizeClassInput(options?.panelClass),
     ].join(' ');
+  }
+
+  get isLargeModal(): boolean {
+    const options = this.options$.getValue();
+    return options?.size === 'lg' || options?.size === 'xl' || options?.size === 'full';
   }
 
   initInjection(

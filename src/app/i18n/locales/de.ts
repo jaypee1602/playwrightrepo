@@ -1020,6 +1020,7 @@ E-Mails von anderen Absendern werden automatisch abgelehnt, um Ihre Daten zu sch
         amount: 'Betrag',
         resolveBooking: 'Buchung auflösen',
         deleteNotification: 'Buchung wurde aufgelöst',
+        undoBooking: 'Buchung auflösen',
         resolveBookingDesc:
           'Sind Sie sicher, dass Sie diese Buchung auflösen möchten? <br> Der Beleg wird anschließend wieder in der Liste der nicht zugeordneten Umsätze angezeigt.',
       },
