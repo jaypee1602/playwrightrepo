@@ -6,3 +6,4 @@ export * from './reporting.query';
 export * from './partner.query';
 export * from './transaction.query';
 export * from './document.query';
+export * from './document-assign.query';

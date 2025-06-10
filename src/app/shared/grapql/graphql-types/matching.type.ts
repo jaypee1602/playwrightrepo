@@ -7,7 +7,7 @@ export interface MatchingConnection {
   pageInfo: PageInfo;
 }
 
-interface MatchingEdge {
+export interface MatchingEdge {
   node: Matching;
   cursor: string;
 }
