@@ -1,9 +1,12 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Injectable, Pipe, PipeTransform } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { LanguageService } from '@app/shared/services/local';
 
 @Pipe({
   name: 'localizedDate',
+})
+@Injectable({
+  providedIn: 'root',
 })
 export class LocalizedDatePipe implements PipeTransform {
   constructor(private languageService: LanguageService) {}

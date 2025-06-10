@@ -15,6 +15,17 @@ export interface DocumentInterface {
   contractNumber: string;
 
   partner: Partner;
+
+  fileMeta: FileMetadata;
+}
+
+export interface FileMetadata {
+  id: string;
+  name: string;
+  contentType: string;
+  fileKey: string;
+  location: string;
+  fingerprint: string;
 }
 
 export interface UpdateDocumentInput {

@@ -33,13 +33,25 @@ type Return = unknown;
       role="document"
       aria-labelledby="modal-title"
       aria-describedby="modal-description"
+      [style.width]="(options$ | async)?.width"
     >
       <div class="tw-flex tw-flex-row tw-justify-between tw-items-center tw-mb-6">
-        <h2 id="modal-title" class="tw-text-base tw-mt-1 !tw-font-medium">{{ (options$ | async)?.title }}</h2>
+        <h2
+          id="modal-title"
+          class="tw-text-base tw-mt-1 !tw-font-medium"
+          [ngClass]="{
+            'tw-text-xl':
+              (options$ | async)?.size === 'lg' ||
+              (options$ | async)?.size === 'xl' ||
+              (options$ | async)?.size === 'full',
+          }"
+        >
+          {{ (options$ | async)?.title }}
+        </h2>
         <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
       </div>
       @if ((options$ | async)?.description) {
-        <p class="tw-text-sm tw-font-normal">{{ (options$ | async)?.description }}</p>
+        <p class="tw-text-sm tw-font-normal" [innerHTML]="(options$ | async)?.description"></p>
       } @else {
         <ng-template #modalContent></ng-template>
       }
@@ -144,21 +156,22 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
       providers: [{ provide: 'initialData', useValue: options.data }],
     });
 
-    const componentRef: ComponentRef<TealUIModalContentComponent<Return>> = this.contentRef.createComponent(
-      component,
-      { injector },
-    );
+    const componentRef: ComponentRef<TealUIModalContentComponent<Return>> = component
+      ? this.contentRef?.createComponent(component, { injector })
+      : undefined;
 
-    this.componentInstance = componentRef.instance;
+    this.componentInstance = componentRef?.instance;
 
-    // allow the submit button to be disabled
-    if (this.componentInstance.canSubmit === undefined) {
-      // hide the submit button if canSubmit is undefined
-      this.showSubmit = false;
-    } else if (typeof this.componentInstance.canSubmit === 'boolean') {
-      this.isSubmitEnabled$ = of(this.componentInstance.canSubmit);
-    } else if (this.componentInstance.canSubmit instanceof Observable) {
-      this.isSubmitEnabled$ = this.componentInstance.canSubmit;
+    if (this.componentInstance) {
+      // allow the submit button to be disabled
+      if (this.componentInstance.canSubmit === undefined) {
+        // hide the submit button if canSubmit is undefined
+        this.showSubmit = false;
+      } else if (typeof this.componentInstance.canSubmit === 'boolean') {
+        this.isSubmitEnabled$ = of(this.componentInstance.canSubmit);
+      } else if (this.componentInstance.canSubmit instanceof Observable) {
+        this.isSubmitEnabled$ = this.componentInstance.canSubmit;
+      }
     }
 
     this.overlayRef?.backdropClick().subscribe(() => {
@@ -177,12 +190,12 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   async onSubmit() {
     if (!this.componentInstance) {
-      // When there is only a description, the modal should close on the primary button
-      this.onCancel();
-      return;
+      // When there is only a description without form, return true
+      this.resolve(true);
+    } else {
+      const result = await this.componentInstance.submit();
+      this.resolve(result);
     }
-    const result = await this.componentInstance.submit();
-    this.resolve(result);
     this.cleanup();
   }
 

@@ -16,6 +16,8 @@ import { MatchingMediatorService } from './matching-mediator.service';
 export class MatchingComponent implements OnInit {
   public routesList: typeof routesList;
 
+  public hideBankFilter: boolean;
+
   constructor(
     public matchingMediatorService: MatchingMediatorService,
     private router: Router,
@@ -27,6 +29,7 @@ export class MatchingComponent implements OnInit {
 
   public ngOnInit(): void {
     this.routesList = routesList;
+    this.hideBankFilter = this.router.url.indexOf(this.routesList.documentAssign) > -1;
     this.router.events
       .pipe(
         untilDestroyed(this),
@@ -36,6 +39,7 @@ export class MatchingComponent implements OnInit {
         if (!this.activatedRoute.snapshot.queryParamMap?.keys?.length) {
           this.onChangeTabs();
         }
+        this.hideBankFilter = this.router.url.indexOf(this.routesList.documentAssign) > -1;
       });
   }
 

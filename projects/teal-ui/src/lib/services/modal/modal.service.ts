@@ -14,6 +14,7 @@ export interface TealUIModalOptions<Data> {
   backdropClass?: string | string[];
   size?: ModalVarianceProps['size'];
   color?: ModalVarianceProps['color'];
+  width?: string;
   hideCloseButton?: boolean;
   disableClose?: boolean;
 }

@@ -356,7 +356,8 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
 
   ngAfterViewInit(): void {
     this.checkClearable();
-    this.updateSelected(this.value());
+    const value = this.value() ? this.value() : this._selected();
+    this.updateSelected(value);
   }
 
   ngOnInit() {
@@ -489,7 +490,7 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
   // Reactive Forms
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   writeValue(obj: any): void {
-    this.setSelected(obj);
+    this.setSelected(obj ? obj : []);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

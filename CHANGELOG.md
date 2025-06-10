@@ -22,7 +22,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Dashboard: Fix Labels on 'General' Tab [WEB-1575]
 - fix: Translations: English labels for contract types fallback to German [WEB-1581]
 - fix: Account Sheets: Cost Centers are displaying wrong information [WEB-1510]
-
+### Added
+- feat: Matching: Match document to internal account (Verrechnungskonto) [WEB-1483]
+- feat: Matching: Display document-assigns in separate tab [WEB-1484]
 
 ## 3.61.0
 ### Added
