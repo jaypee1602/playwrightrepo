@@ -4,6 +4,7 @@ import { SharedModule } from '@app/shared/shared.module';
 import { DocumentAssignGridComponent } from '@app/features/bank-accounting/matching/document-assign/document-assign-grid/document-assign-grid.component';
 import { DocumentAssignComponent } from '@app/features/bank-accounting/matching/document-assign/document-assign.component';
 import {
+  TealUIButtonComponent,
   TealUICursorPaginatorComponent,
   TealUIErrorComponent,
   TealUIHorizontalSelectBarComponent,
@@ -22,6 +23,7 @@ const COMPONENTS_TO_EXPORT = [DocumentAssignComponent, DocumentAssignGridCompone
     TealUISpinnerComponent,
     TealUIErrorComponent,
     TealUICursorPaginatorComponent,
+    TealUIButtonComponent,
   ],
 })
 export class DocumentAssignModule {}

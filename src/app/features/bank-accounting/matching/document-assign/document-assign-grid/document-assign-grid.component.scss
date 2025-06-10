@@ -46,10 +46,11 @@
       }
     }
     td.cl-amount {
-      mat-icon {
+      span {
+        line-height: 30px;
+      }
+      tealui-button {
         float: right;
-        font-size: 15px;
-        cursor: pointer;
       }
     }
   }
