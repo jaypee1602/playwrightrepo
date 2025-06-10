@@ -545,7 +545,6 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
     selected: this._selected,
     noEntries: this.searchNoEntries(),
     selectionChanged: (selected: TealUISelectOption['value'][]) => {
-      debugger;
       this.setSelected(selected);
       this._touched = true;
     },
@@ -553,7 +552,6 @@ export class TealUISelectComponent implements ControlValueAccessor, OnInit, Afte
 
   popoverOpenChange(e) {
     if (e === false && this._touched === true) {
-      debugger;
       const selected = this._selected();
       if (this.multiple()) {
         this.changed.emit(selected);
