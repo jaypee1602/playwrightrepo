@@ -178,13 +178,6 @@
         <button
           mat-icon-button
           disableRipple
-          (click)="onDisplaySummary(paymentInstance?.document?.id); $event.stopPropagation()"
-        >
-          <i class="mi-circle-information"></i>
-        </button>
-        <button
-          mat-icon-button
-          disableRipple
           [matMenuTriggerFor]="paymentInstancesMenu"
           (click)="$event.stopPropagation()"
           aria-label="payment instances action menu"
@@ -192,9 +185,20 @@
           <i class="mi-options-vertical"></i>
         </button>
         <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">
+          <button
+            mat-menu-item
+            (click)="onDisplaySummary(paymentInstance?.document?.id); $event.stopPropagation()"
+          >
+            <i class="mi-document"></i>
+            <span class="ml-2" translate> views.matching.documentAssign.showDocument</span>
+          </button>
+          <button mat-menu-item (click)="openBookingWithoutTransaction(paymentInstance)">
+            <i class="mi-link"></i>
+            <span class="ml-2" translate> views.matching.documentAssign.bookWithoutTransaction</span>
+          </button>
           <button mat-menu-item (click)="onNotPaidPaymentInstance(paymentInstance?.id)">
             <i class="mi-credit-card"></i>
-            <span translate> views.matching.paymentInstance.changePaymentStatusNP</span>
+            <span class="ml-2" translate> views.matching.paymentInstance.changePaymentStatusNP</span>
           </button>
         </mat-menu>
       </td>

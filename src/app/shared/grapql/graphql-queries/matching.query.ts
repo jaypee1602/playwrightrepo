@@ -1,8 +1,8 @@
 import { gql } from 'apollo-angular';
 
 export const MATCHING_MONTHS = gql`
-  query matchingMonths($unitId: ID!) {
-    matchingMonths(unitId: $unitId)
+  query matchingMonths($unitId: ID!, $withoutTransactions: Boolean) {
+    matchingMonths(unitId: $unitId, withoutTransactions: $withoutTransactions)
   }
 `;
 
@@ -56,6 +56,51 @@ export const MATCHINGS = gql`
           }
           journalEntries {
             id
+          }
+        }
+        cursor
+      }
+      pageInfo {
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+    }
+  }
+`;
+
+export const DOCUMENT_ASSIGN = gql`
+  query matchings($input: MatchingSearchInput) {
+    matchings(searchInput: $input) {
+      edges {
+        node {
+          id
+          paymentInstances {
+            dueDate
+            currency
+            document {
+              invoiceNumber
+              category
+              partner {
+                name
+                company
+              }
+            }
+            financialAccounting {
+              totalDueAmount
+            }
+          }
+          journalEntries {
+            bookingDate
+            debitPositions {
+              type
+              bookingAccountId
+            }
+            creditPositions {
+              type
+              bookingAccountId
+            }
           }
         }
         cursor

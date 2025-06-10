@@ -73,10 +73,11 @@ export class MatchedComponent implements OnInit {
       .getMatching({
         unitId: this.matchingMediatorService.selectedRefObject?.id.toString(),
         month: this.selectedMatchedTab,
+        withoutTransactions: false,
         pageContext: {
           cursor: pagingInfo ? pagingInfo?.cursor : null,
           pageType: pagingInfo ? pagingInfo?.pageType : PageType.Next,
-          pageSize: 10,
+          pageSize: 1,
         },
       })
       .valueChanges.pipe(
