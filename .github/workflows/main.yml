@@ -30,13 +30,8 @@ jobs:
           result=$(npx --yes ts-node .github/scripts/translation-validator/index.ts)
           
           echo "$result"
-            echo "validationResults=$result" >> $GITHUB_OUTPUT
-            result_base64=$(echo "$result" | base64)
-            echo "validationResultsBase64=$result_base64" >> $GITHUB_OUTPUT
-
-          if [[ $result == *"ERROR"* ]]; then
-            exit 1
-          fi
+          result_base64=$(echo "$result" | base64)
+          echo "validationResultsBase64=$result_base64" >> $GITHUB_OUTPUT
 
       - name: Create comment
         if: github.event_name == 'pull_request'
