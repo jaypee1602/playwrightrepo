@@ -19,10 +19,20 @@ const meta: Meta<TealUIButtonComponent> = {
       defaultValue: 'medium',
       description: 'Size of the button',
     },
+    active: {
+      control: { type: 'boolean' },
+      defaultValue: false,
+      description: 'If the button is active',
+    },
     disabled: {
       control: { type: 'boolean' },
       defaultValue: false,
       description: 'If the button is disabled',
+    },
+    loading: {
+      control: { type: 'boolean' },
+      defaultValue: false,
+      description: 'If the button is loading',
     },
     ghost: {
       control: { type: 'boolean' },
@@ -157,6 +167,23 @@ export const Icon: Story = {
   }),
 };
 
+export const Vertical: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    icon: 'matPlus',
+    orientation: 'vertical',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-button ${argsToTemplate(args)}>
+        Test
+      </tealui-button>
+    `,
+  }),
+};
+
 export const Disabled: Story = {
   args: {
     color: 'primary',
@@ -165,6 +192,15 @@ export const Disabled: Story = {
   },
   play: async ({ canvasElement }) => {
     expect(getComputedStyle(canvasElement.querySelector('tealui-button')).pointerEvents).toBe('none');
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    icon: 'matPlus',
+    loading: true,
   },
 };
 

@@ -1,6 +1,15 @@
 import { Categories, InfoUnitStatusString } from '@app/shared/models';
 import { PageInfo, Partner } from '@app/shared/grapql/graphql-types/index';
 
+export interface FileMetadata {
+  id: number;
+  name: string;
+  contentType: string;
+  fileKey: string;
+  location?: string;
+  fingerprint: string;
+}
+
 export interface DocumentInterface {
   id: string;
   category: Categories;
@@ -20,11 +29,11 @@ export interface DocumentInterface {
 }
 
 export interface FileMetadata {
-  id: string;
+  id: number;
   name: string;
   contentType: string;
   fileKey: string;
-  location: string;
+  location?: string;
   fingerprint: string;
 }
 

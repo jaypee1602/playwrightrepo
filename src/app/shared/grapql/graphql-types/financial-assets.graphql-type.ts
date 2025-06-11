@@ -1,5 +1,6 @@
 import { FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { PageInfo, PageOrder, PageType } from './general.type.type';
+import { DocumentInterface } from './documents.type';
 
 export interface FinancialAssetSearchInput {
   unitId?: number;
@@ -113,7 +114,7 @@ export interface RetirementProvisionFinancialAsset {
 }
 
 export interface FinancialAsset {
-  id: string;
+  id: number;
   name: string;
   unitId: string;
   notes?: string;
@@ -132,6 +133,20 @@ export interface FinancialAsset {
   maturityBenefit?: number;
   repurchaseValue?: number;
   imageUrl?: string;
+
+  originalMortgageAmount?: number;
+  currentLoanBalance?: number;
+  freeMortgageLien?: number;
+  shares?: number;
+  totalCost?: number;
+  wallet?: string;
+  yearOfConstruction?: number;
+  surfaceArea?: number;
+  numberOfResidentialUnits?: number;
+
+  documents?: {
+    edges: { node: DocumentInterface }[];
+  };
 
   // frontend only
   unitName?: string;

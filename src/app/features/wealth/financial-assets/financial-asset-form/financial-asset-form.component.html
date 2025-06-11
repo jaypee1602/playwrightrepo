@@ -1,0 +1,324 @@
+@if (form) {
+  <form [formGroup]="form" class="tw-flex tw-flex-col tw-items-stretch tw-w-full tw-gap-y-4 tw-pb-4">
+    <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+      <span translate>financialAssets.finAsset</span>
+    </p>
+
+    <div
+      class="tw-pb-2 tw-gap-y-3 tw-flex tw-flex-col tw-items-stretch tw-w-full tw-border-solid tw-border-teal-grey-300 tw-border-t-0 tw-border-b tw-border-x-0 last:tw-border-b-0 empty:tw-hidden"
+    >
+      @if (hasControl('name')) {
+        <tealui-input
+          type="text"
+          formControlName="name"
+          [required]="isRequired('name')"
+          [label]="getLabel('name')"
+          [error]="getError('name')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('location')) {
+        <tealui-input
+          type="text"
+          formControlName="location"
+          [required]="isRequired('location')"
+          [label]="getLabel('location')"
+          [error]="getError('location')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('unitId')) {
+        <tealui-select
+          class="tw-bg-white"
+          formControlName="unitId"
+          name="unitId"
+          searchable="true"
+          clearable="false"
+          [options]="units()"
+          [required]="isRequired('unitId')"
+          [label]="getLabel('unitId')"
+          [error]="getError('unitId')"
+          [disabled]="submitting() || asset()?.id !== undefined"
+        />
+      }
+    </div>
+
+    <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+      <span translate>financialAssets.assetDetails</span>
+    </p>
+
+    <div
+      class="tw-pb-2 tw-gap-y-3 tw-flex tw-flex-col tw-items-stretch tw-w-full tw-border-solid tw-border-teal-grey-300 tw-border-t-0 tw-border-b tw-border-x-0 last:tw-border-b-0 empty:tw-hidden"
+    >
+      @if (hasControl('acquisitionValue')) {
+        <tealui-input
+          type="number"
+          trailing="€"
+          formControlName="acquisitionValue"
+          [required]="isRequired('acquisitionValue')"
+          [label]="getLabel('acquisitionValue')"
+          [error]="getError('acquisitionValue')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('marketValue')) {
+        <tealui-input
+          type="number"
+          trailing="€"
+          formControlName="marketValue"
+          [required]="isRequired('marketValue')"
+          [label]="getLabel('marketValue')"
+          [error]="getError('marketValue')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('acquisitionDate')) {
+        <tealui-date-input
+          formControlName="acquisitionDate"
+          [required]="isRequired('acquisitionDate')"
+          [label]="getLabel('acquisitionDate')"
+          [error]="getError('acquisitionDate')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('wallet')) {
+        <tealui-input
+          type="text"
+          formControlName="wallet"
+          [required]="isRequired('wallet')"
+          [label]="getLabel('wallet')"
+          [error]="getError('wallet')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('tokenValue')) {
+        <tealui-input
+          type="number"
+          trailing="€"
+          formControlName="tokenValue"
+          [required]="isRequired('tokenValue')"
+          [label]="getLabel('tokenValue')"
+          [error]="getError('tokenValue')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('tokenAmount')) {
+        <tealui-input
+          type="number"
+          formControlName="tokenAmount"
+          [required]="isRequired('tokenAmount')"
+          [label]="getLabel('tokenAmount')"
+          [error]="getError('tokenAmount')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('maturityBenefit')) {
+        <tealui-input
+          type="number"
+          formControlName="maturityBenefit"
+          [required]="isRequired('maturityBenefit')"
+          [label]="getLabel('maturityBenefit')"
+          [error]="getError('maturityBenefit')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('repurchaseValue')) {
+        <tealui-input
+          type="number"
+          trailing="€"
+          formControlName="repurchaseValue"
+          [required]="isRequired('repurchaseValue')"
+          [label]="getLabel('repurchaseValue')"
+          [error]="getError('repurchaseValue')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('yearOfConstruction')) {
+        <tealui-input
+          type="number"
+          formControlName="yearOfConstruction"
+          [required]="isRequired('yearOfConstruction')"
+          [label]="getLabel('yearOfConstruction')"
+          [error]="getError('yearOfConstruction')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('surfaceArea')) {
+        <tealui-input
+          type="number"
+          trailing="m²"
+          formControlName="surfaceArea"
+          [required]="isRequired('surfaceArea')"
+          [label]="getLabel('surfaceArea')"
+          [error]="getError('surfaceArea')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('numberOfResidentialUnits')) {
+        <tealui-input
+          type="number"
+          formControlName="numberOfResidentialUnits"
+          [required]="isRequired('numberOfResidentialUnits')"
+          [label]="getLabel('numberOfResidentialUnits')"
+          [error]="getError('numberOfResidentialUnits')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('provider')) {
+        <tealui-input
+          type="text"
+          formControlName="provider"
+          [required]="isRequired('provider')"
+          [label]="getLabel('provider')"
+          [error]="getError('provider')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('shares')) {
+        <tealui-input
+          type="number"
+          formControlName="shares"
+          [required]="isRequired('shares')"
+          [label]="getLabel('shares')"
+          [error]="getError('shares')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('originalMortgageAmount')) {
+        <tealui-input
+          type="number"
+          formControlName="originalMortgageAmount"
+          [required]="isRequired('originalMortgageAmount')"
+          [label]="getLabel('originalMortgageAmount')"
+          [error]="getError('originalMortgageAmount')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('currentLoanBalance')) {
+        <tealui-input
+          type="number"
+          formControlName="currentLoanBalance"
+          [required]="isRequired('currentLoanBalance')"
+          [label]="getLabel('currentLoanBalance')"
+          [error]="getError('currentLoanBalance')"
+          [disabled]="submitting()"
+        />
+      }
+
+      @if (hasControl('freeMortgageLien')) {
+        <tealui-input
+          type="number"
+          formControlName="freeMortgageLien"
+          [required]="isRequired('freeMortgageLien')"
+          [label]="getLabel('freeMortgageLien')"
+          [error]="getError('freeMortgageLien')"
+          [disabled]="submitting()"
+        />
+      }
+    </div>
+
+    <div class="tw-pb-2 tw-gap-y-3 tw-flex tw-flex-col tw-items-stretch tw-w-full empty:tw-hidden">
+      @if (hasControl('notes')) {
+        <tealui-input
+          type="text"
+          formControlName="notes"
+          [multiline]="true"
+          [required]="isRequired('notes')"
+          [label]="getLabel('notes')"
+          [error]="getError('notes')"
+          [disabled]="submitting()"
+        />
+      }
+    </div>
+
+    @if (hasControl('documents')) {
+      <div class="tw-pb-4 tw-gap-y-4 tw-grid tw-w-full empty:tw-hidden">
+        <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+          <span translate>financialAssets.documents.documents</span>
+        </p>
+
+        <tealui-list
+          class=""
+          [loading]="false"
+          [items]="documents"
+          [emptyText]="'financialAssets.documents.empty' | translate"
+          [emptyDescription]="'financialAssets.documents.empty_description' | translate"
+          (itemDeleted)="documentDeleted($event)"
+          (itemSelected)="documentSelected($event)"
+          [disabled]="submitting()"
+        />
+
+        <input
+          #fileInput
+          type="file"
+          class="tw-hidden"
+          [multiple]="true"
+          [maxLength]="10"
+          accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+          (change)="onUploadFileChange($event)"
+          [disabled]="submitting()"
+        />
+
+        <tealui-button
+          class="tw-justify-self-end"
+          color="secondary"
+          icon="monoAdd"
+          (click)="selectUploadDocument()"
+          [disabled]="submitting()"
+        >
+          <span translate>financialAssets.documents.add</span>
+        </tealui-button>
+      </div>
+    }
+
+    @if (hasControl('profilePicture')) {
+      <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+        <span translate>financialAssets.profile_picture.profile_picture</span>
+      </p>
+
+      <div class="tw-pb-4 tw-gap-y-4 tw-grid tw-w-full empty:tw-hidden">
+        <tealui-image-input
+          formControlName="profilePicture"
+          [value]="profilePictureUrl()"
+          [clearable]="true"
+          [clear]="'financialAssets.profile_picture.clear' | translate"
+          [error]="getError('profilePicture')"
+          [placeholder]="'financialAssets.profile_picture.placeholder' | translate"
+          [progress]="isUploading(profilePicture)"
+          (changed)="onUploadProfilePictureChange($event)"
+          [disabled]="submitting()"
+        />
+      </div>
+    }
+
+    @if (showDangerZone()) {
+      <div class="tw-flex tw-items-stretch tw-justify-end tw-w-full empty:tw-hidden">
+        <tealui-button
+          class="tw-justify-self-end"
+          color="danger"
+          ghost="true"
+          icon="monoArchive"
+          (click)="archiveAsset()"
+        >
+          <span translate>financialAssets.archive</span>
+        </tealui-button>
+      </div>
+    }
+  </form>
+}

@@ -87,7 +87,7 @@ class TealUIDatePopoverComponent {
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'tealui-input',
+  selector: 'tealui-date-input',
   template: `
     <tealui-popover
       width="md"

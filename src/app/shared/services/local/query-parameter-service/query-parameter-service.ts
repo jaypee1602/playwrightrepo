@@ -32,6 +32,10 @@ export class QueryParameterService<T extends Params> {
     return this.route.queryParams;
   }
 
+  getParams() {
+    return this.chachedQueryParams.value;
+  }
+
   getParam(key: keyof T) {
     return this.chachedQueryParams.value[key as string];
   }

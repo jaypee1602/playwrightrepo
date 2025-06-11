@@ -108,7 +108,7 @@ export const Default: Story = {
     await userEvent.click(within(root).queryByText('Option 2'));
 
     // onChange should be called
-    await waitFor(() => expect(args.changed).toHaveBeenCalledWith(['2']));
+    await waitFor(() => expect(args.changed).toHaveBeenCalledWith('2'));
 
     // input should display the selected option
     expect(input).toHaveValue('Option 2');
@@ -203,7 +203,7 @@ export const Clearable: Story = {
     await userEvent.click(canvas.getByRole('button'));
 
     // onChange should be called
-    await waitFor(() => expect(args.changed).toHaveBeenCalledWith([]));
+    await waitFor(() => expect(args.changed).toHaveBeenCalledWith(null));
 
     // input should display the selected option
     expect(input).toHaveValue('');
@@ -435,7 +435,7 @@ export const Search: Story = {
     await userEvent.click(within(root).queryByText('Option 21'));
 
     // onChange should be called
-    await waitFor(() => expect(args.changed).toHaveBeenCalledWith(['21']));
+    await waitFor(() => expect(args.changed).toHaveBeenCalledWith('21'));
 
     // input should display the selected option
     expect(input).toHaveValue('Option 21');

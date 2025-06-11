@@ -24,6 +24,7 @@ import {
   clearVariance,
   hintVariance,
   hostVariance,
+  InputInputProps,
   InputProps,
   inputVariance,
   labelVariance,
@@ -47,33 +48,65 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
       (keypress.enter)="inputRef.nativeElement.focus()"
     >
       @if (leading()) {
-        <span class="tw-ml-1 tw-pl-1 tw-select-none">{{ leading() }}</span>
+        <span class="tw-ml-1 tw-pr-0 tw-select-none">{{ leading() }}</span>
       }
+
       @if (leadingIcon()) {
-        <ng-icon class="tw-ml-1 tw-pl-1 tw-select-none" [name]="leadingIcon()" />
+        <ng-icon class="tw-ml-1 tw-pr-0 tw-select-none" [name]="leadingIcon()" />
       }
-      <input
-        #inputEl
-        role="input"
-        tabindex="0"
-        [class]="inputClasses()"
-        [attr.name]="name()"
-        [attr.type]="_type()"
-        [attr.min]="min()"
-        [attr.max]="max()"
-        [attr.disabled]="attrAriaDisabled()"
-        [attr.aria-disabled]="attrAriaDisabled()"
-        [attr.formControlName]="formControlName()"
-        [attr.placeholder]="placeholder()"
-        [attr.pattern]="pattern()"
-        [attr.aria-invalid]="attrAriaInvalid()"
-        [attr.aria-errormessage]="attrAriaErrorMessage()"
-        (blur)="formatInput($event)"
-        (input)="onInput()"
-        (keydown.enter)="formatInput($event)"
-        (keydown.arrowup)="arrowUp($event)"
-        (keydown.arrowdown)="arrowDown($event)"
-      />
+
+      @if (multiline()) {
+        <textarea
+          #inputEl
+          rows="5"
+          role="input"
+          tabindex="0"
+          [class]="inputClasses()"
+          [class.tw-resize-none]="true"
+          [attr.name]="name()"
+          [attr.type]="_type()"
+          [attr.min]="min()"
+          [attr.max]="max()"
+          [attr.disabled]="attrAriaDisabled()"
+          [attr.aria-disabled]="attrAriaDisabled()"
+          [attr.formControlName]="formControlName()"
+          [attr.placeholder]="placeholder()"
+          [attr.pattern]="pattern()"
+          [attr.aria-invalid]="attrAriaInvalid()"
+          [attr.aria-errormessage]="attrAriaErrorMessage()"
+          (blur)="formatInput($event)"
+          (input)="onInput()"
+          (keydown.enter)="formatInput($event)"
+          (keydown.arrowup)="arrowUp($event)"
+          (keydown.arrowdown)="arrowDown($event)"
+        ></textarea>
+      } @else {
+        <input
+          #inputEl
+          role="input"
+          tabindex="0"
+          autocomplete="off"
+          [class]="inputClasses()"
+          [attr.name]="name()"
+          [attr.type]="_type()"
+          [attr.min]="min()"
+          [attr.max]="max()"
+          [attr.disabled]="attrAriaDisabled()"
+          [attr.aria-disabled]="attrAriaDisabled()"
+          [attr.formControlName]="formControlName()"
+          [attr.name]="formControlName()"
+          [attr.placeholder]="placeholder()"
+          [attr.pattern]="pattern()"
+          [attr.aria-invalid]="attrAriaInvalid()"
+          [attr.aria-errormessage]="attrAriaErrorMessage()"
+          (blur)="formatInput($event)"
+          (input)="onInput()"
+          (keydown.enter)="formatInput($event)"
+          (keydown.arrowup)="arrowUp($event)"
+          (keydown.arrowdown)="arrowDown($event)"
+        />
+      }
+
       <div class="tw-inline">
         <tealui-button
           name="clear"
@@ -86,13 +119,16 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           (click)="clear()"
         />
       </div>
+
       @if (trailing()) {
         <span class="tw-text-teal-grey-900 tw-mr-2 tw-pr-1 tw-select-none">{{ trailing() }}</span>
       }
+
       @if (trailingIcon()) {
         <ng-icon class="tw-mr-2 tw-pr-1 tw-select-none" [name]="trailingIcon()" />
       }
-      @if (label() && !ghost()) {
+
+      @if (hasLabel()) {
         <label [class]="labelClasses()">{{ label() }}{{ required() ? ' *' : '' }}</label>
       }
     </div>
@@ -127,6 +163,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   @ViewChild('inputEl') inputRef: ElementRef<HTMLInputElement>;
 
   protected inputValue = '';
+
+  multiline = input<boolean>(false);
+
+  /**  */
+  height = input<InputInputProps['height']>('medium');
 
   /** The internal name of the input, often used in form submissions. */
   name = input<string | undefined>(undefined);
@@ -210,7 +251,8 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   changed = output<string | number>();
 
   private _disabled = false;
-  private _touched = false;
+  // private _touched = false;
+  private _touched = signal(false);
   protected canClear = signal(false);
   protected _type = computed(() => (this.type() === 'number' ? 'text' : this.type()));
   protected _onTouched = new EventEmitter();
@@ -227,7 +269,9 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       },
     );
 
-    this._onTouched.subscribe(() => (this._touched = true));
+    this._onTouched.subscribe(() => {
+      this._touched.set(true);
+    });
   }
 
   ngAfterViewInit(): void {
@@ -269,7 +313,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   });
 
   hasError = computed(() => {
-    if (this._touched !== true) return false;
+    if (this._touched() !== true) return false;
     const error = this.error();
     if (error === true) return true;
     if (typeof error === 'string') return true;
@@ -284,10 +328,15 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       error: this.hasError() ?? false,
       ghost: this.ghost() ?? false,
       disabled: this.attrDisabled() ?? false,
+      label: this.hasLabel() ?? false,
     }),
   );
 
-  inputClasses = computed(() => inputVariance());
+  inputClasses = computed(() =>
+    inputVariance({
+      height: this.height(),
+    }),
+  );
 
   clearClasses = computed(() =>
     clearVariance({
@@ -315,6 +364,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   attrAriaDisabled = computed(() => (this.disabled() || this._disabled ? true : null));
   attrAriaInvalid = computed(() => (this.hasError() ? true : null));
   attrAriaErrorMessage = computed(() => (this.hasError() ? this.errorMessage() : null));
+
+  // Label
+  hasLabel = computed(() => {
+    return this.label() && !this.ghost();
+  });
 
   // Clearable
   checkClearable() {

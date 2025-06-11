@@ -3,9 +3,9 @@
 exports[`Form/Select Background smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-blueberry-100 tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -13,6 +13,7 @@ exports[`Form/Select Background smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -30,7 +31,7 @@ exports[`Form/Select Background smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -75,9 +76,9 @@ exports[`Form/Select Background smoke-test 1`] = `
 exports[`Form/Select Clearable play-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -85,6 +86,7 @@ exports[`Form/Select Clearable play-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -102,7 +104,7 @@ exports[`Form/Select Clearable play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -147,9 +149,9 @@ exports[`Form/Select Clearable play-test 1`] = `
 exports[`Form/Select Default play-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -157,6 +159,7 @@ exports[`Form/Select Default play-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -174,7 +177,7 @@ exports[`Form/Select Default play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -219,9 +222,9 @@ exports[`Form/Select Default play-test 1`] = `
 exports[`Form/Select Disabled play-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-status-disabled-text tw-cursor-not-allowed tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-status-disabled-text"
@@ -229,6 +232,7 @@ exports[`Form/Select Disabled play-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  disabled="true"
@@ -248,7 +252,7 @@ exports[`Form/Select Disabled play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost primary small tealui-button icon-only"
+                           class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -268,21 +272,6 @@ exports[`Form/Select Disabled play-test 1`] = `
               </div>
             </tealui-button>
           </div>
-          <ng-icon role="img"
-                   name="monoChevronDown"
-                   class="tw-mr-2 tw-pr-1 tw-select-none"
-                   aria-hidden="true"
-          >
-            <svg viewbox="0 0 24 24"
-                 fill="none"
-                 xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M5.293 9.293a1 1 0 0 1 1.414 0L12 14.586l5.293-5.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 0 1 0-1.414z"
-                    fill="currentColor"
-              >
-              </path>
-            </svg>
-          </ng-icon>
         </div>
       </div>
     </tealui-popover>
@@ -293,9 +282,9 @@ exports[`Form/Select Disabled play-test 1`] = `
 exports[`Form/Select Ghost smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="!tw-border-transparent placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -303,6 +292,7 @@ exports[`Form/Select Ghost smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -320,7 +310,7 @@ exports[`Form/Select Ghost smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -365,9 +355,9 @@ exports[`Form/Select Ghost smoke-test 1`] = `
 exports[`Form/Select Hint smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -375,6 +365,7 @@ exports[`Form/Select Hint smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -392,7 +383,7 @@ exports[`Form/Select Hint smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -460,9 +451,9 @@ exports[`Form/Select Hint smoke-test 1`] = `
 exports[`Form/Select Label smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -470,6 +461,7 @@ exports[`Form/Select Label smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -487,7 +479,7 @@ exports[`Form/Select Label smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -535,9 +527,9 @@ exports[`Form/Select Label smoke-test 1`] = `
 exports[`Form/Select LeadingIcon smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -559,6 +551,7 @@ exports[`Form/Select LeadingIcon smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -576,7 +569,7 @@ exports[`Form/Select LeadingIcon smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -621,9 +614,9 @@ exports[`Form/Select LeadingIcon smoke-test 1`] = `
 exports[`Form/Select LeadingText smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -634,6 +627,7 @@ exports[`Form/Select LeadingText smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -651,7 +645,7 @@ exports[`Form/Select LeadingText smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -696,9 +690,9 @@ exports[`Form/Select LeadingText smoke-test 1`] = `
 exports[`Form/Select Multiple play-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -706,6 +700,7 @@ exports[`Form/Select Multiple play-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -723,7 +718,7 @@ exports[`Form/Select Multiple play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -768,9 +763,9 @@ exports[`Form/Select Multiple play-test 1`] = `
 exports[`Form/Select NoItems play-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -778,6 +773,7 @@ exports[`Form/Select NoItems play-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -795,7 +791,7 @@ exports[`Form/Select NoItems play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -840,9 +836,9 @@ exports[`Form/Select NoItems play-test 1`] = `
 exports[`Form/Select OptionStates smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -850,6 +846,7 @@ exports[`Form/Select OptionStates smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -867,7 +864,7 @@ exports[`Form/Select OptionStates smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -912,9 +909,9 @@ exports[`Form/Select OptionStates smoke-test 1`] = `
 exports[`Form/Select OptionWithHighlightStates smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -922,6 +919,7 @@ exports[`Form/Select OptionWithHighlightStates smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -939,7 +937,7 @@ exports[`Form/Select OptionWithHighlightStates smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -984,9 +982,9 @@ exports[`Form/Select OptionWithHighlightStates smoke-test 1`] = `
 exports[`Form/Select OptionWithLabel smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -994,6 +992,7 @@ exports[`Form/Select OptionWithLabel smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -1011,7 +1010,7 @@ exports[`Form/Select OptionWithLabel smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -1056,9 +1055,9 @@ exports[`Form/Select OptionWithLabel smoke-test 1`] = `
 exports[`Form/Select Placeholder smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -1066,6 +1065,7 @@ exports[`Form/Select Placeholder smoke-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  readonly="true"
@@ -1083,7 +1083,7 @@ exports[`Form/Select Placeholder smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -1134,11 +1134,11 @@ exports[`Form/Select ReactiveForms smoke-test 1`] = `
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-2">
         <tealui-select formcontrolname="greeting"
                        hint="Greeting"
-                       class="tw-relative tw-flex tw-flex-col tw-bg-inherit"
+                       class="tw-relative tw-flex tw-flex-col tw-bg-inherit ng-untouched ng-pristine ng-valid"
         >
-          <tealui-popover class="tw-bg-inherit">
+          <tealui-popover class="tw-bg-inherit tw-h-full">
             <div tabindex="0"
-                 class="popover-trigger tw-bg-inherit"
+                 class="popover-trigger tw-bg-inherit tw-h-full"
             >
               <div tabindex="0"
                    class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -1146,6 +1146,7 @@ exports[`Form/Select ReactiveForms smoke-test 1`] = `
                 <input role="input"
                        tabindex="0"
                        type="text"
+                       autocomplete="off"
                        class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                        readonly="true"
                        formcontrolname="greeting"
@@ -1162,7 +1163,7 @@ exports[`Form/Select ReactiveForms smoke-test 1`] = `
                                  disabled="true"
                                  aria-disabled="true"
                                  role="button"
-                                 class="ghost primary small tealui-button icon-only"
+                                 class="ghost horizontal primary small tealui-button"
                   >
                     <ng-icon role="img"
                              class="icon leading-icon"
@@ -1239,7 +1240,7 @@ exports[`Form/Select ReactiveForms smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="medium primary tealui-button"
+                       class="horizontal medium primary tealui-button"
         >
           <div class="content">
             Set Greeting
@@ -1254,9 +1255,9 @@ exports[`Form/Select ReactiveForms smoke-test 1`] = `
 exports[`Form/Select Search play-test 1`] = `
 <storybook-root>
   <tealui-select class="tw-relative tw-flex tw-flex-col tw-bg-inherit">
-    <tealui-popover class="tw-bg-inherit">
+    <tealui-popover class="tw-bg-inherit tw-h-full">
       <div tabindex="0"
-           class="popover-trigger tw-bg-inherit"
+           class="popover-trigger tw-bg-inherit tw-h-full"
       >
         <div tabindex="0"
              class="has-[:focus]:tw-border-teal-800 hover:tw-border-teal-700 placeholder:tw-text-teal-grey-700 tealui-select tw-bg-inherit tw-border tw-border-solid tw-border-teal-900 tw-cursor-pointer tw-flex tw-gap-[0.21rem] tw-items-center tw-p-[0.21rem] tw-relative tw-rounded-lg tw-text-sm tw-text-teal-900"
@@ -1264,6 +1265,7 @@ exports[`Form/Select Search play-test 1`] = `
           <input role="input"
                  tabindex="0"
                  type="text"
+                 autocomplete="off"
                  class="!tw-border-none !tw-outline-none focus:tw-cursor-text tw-appearance-none tw-bg-transparent tw-cursor-[inherit] tw-flex-1 tw-inline tw-pl-2 tw-pr-0 tw-py-2 tw-text-inherit"
                  name="test"
                  placeholder="Select an option"
@@ -1280,7 +1282,7 @@ exports[`Form/Select Search play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost primary small tealui-button icon-only"
+                           class="ghost horizontal primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"

@@ -1,0 +1,1147 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/List Default smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
+    <tealui-list>
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item1"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 1
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Description 1
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item2"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 2
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Description 2
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item3"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 3
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Description 3
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+      </div>
+    </tealui-list>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/List Empty smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
+    <tealui-list>
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item readonly="tue"
+                          key="empty"
+                          icon="monoDocumentEmpty"
+                          color="grey-dashed"
+                          class="tw-relative tw-select-none tw-min-h-8 !tw-text-teal-grey-600 tw-border tw-border-1 tw-border-dashed tw-border-teal-grey-500 tw-fill-teal-grey-600 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="empty"
+                          data-readonly="tue"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              No items found.
+            </span>
+          </div>
+        </tealui-list-item>
+      </div>
+    </tealui-list>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/List ItemColors smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
+    <tealui-list>
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-850 tw-cursor-pointer tw-fill-teal-850 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item1"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Default
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              A deletable item with a icon
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item1"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Grey
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              A deletable item with a icon
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-banana-600 tw-border-solid tw-cursor-pointer tw-fill-banana-600 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item2"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Warning
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              A item with warning color
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-tomato-700 tw-cursor-pointer tw-fill-tomato-700 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item3"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Warning
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              A item with danger color
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+      </div>
+    </tealui-list>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/List ItemStates smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
+    <tealui-list>
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="default"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Default
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              A deletable item with a icon
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-not-allowed tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="disbaled"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Disbaled
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              A disabled item
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only disabled ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-default tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="Unmutal"
+                          data-readonly="true"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Unmutal
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              An unmutal item
+            </span>
+          </div>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item4"
+        >
+          <tealui-spinner class="tealui-spinner tw-text-teal-900">
+            <svg fill="none"
+                 class="tw-block tw-rounded-full tw-text-inherit tw-animate-spin"
+                 width="20"
+                 height="20"
+                 viewbox="0 0 20 20"
+                 data-complete="false"
+            >
+              <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                      stroke-width="3"
+                      cx="10"
+                      cy="10"
+                      r="10"
+              >
+              </circle>
+              <circle stroke-linecap="round"
+                      class="tw-text-inherit tw-stroke-current tw-transition-all"
+                      stroke-width="3"
+                      stroke-dasharray="62.83185307179586"
+                      stroke-dashoffset="21.362830044410593"
+                      cx="10"
+                      cy="10"
+                      r="10"
+                      style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+              >
+              </circle>
+              <g class="tw-origin-center"
+                 style="scale: 0.5; transform: translate(-2px, -1px);"
+              >
+              </g>
+            </svg>
+          </tealui-spinner>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Upload
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Init upload a file
+            </span>
+          </div>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item4"
+        >
+          <tealui-spinner class="tealui-spinner tw-text-teal-900">
+            <svg fill="none"
+                 class="tw-block tw-rounded-full tw-text-inherit"
+                 width="20"
+                 height="20"
+                 viewbox="0 0 20 20"
+                 data-complete="false"
+            >
+              <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                      stroke-width="3"
+                      cx="10"
+                      cy="10"
+                      r="10"
+              >
+              </circle>
+              <circle stroke-linecap="round"
+                      class="tw-text-inherit tw-stroke-current tw-transition-all"
+                      stroke-width="3"
+                      stroke-dasharray="62.83185307179586"
+                      stroke-dashoffset="37.69911184307752"
+                      cx="10"
+                      cy="10"
+                      r="10"
+                      style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+              >
+              </circle>
+              <g class="tw-origin-center"
+                 style="scale: 0.5; transform: translate(-2px, -1px);"
+              >
+              </g>
+            </svg>
+          </tealui-spinner>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Uploading
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              During uploading a file
+            </span>
+          </div>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item4"
+        >
+          <tealui-spinner class="tealui-spinner tw-text-kiwi-700">
+            <svg fill="none"
+                 class="tw-block tw-rounded-full tw-text-inherit"
+                 width="20"
+                 height="20"
+                 viewbox="0 0 20 20"
+                 data-complete="true"
+            >
+              <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                      stroke-width="3"
+                      cx="10"
+                      cy="10"
+                      r="10"
+              >
+              </circle>
+              <circle stroke-linecap="round"
+                      class="tw-text-inherit tw-stroke-current tw-transition-all"
+                      stroke-width="3"
+                      stroke-dasharray="62.83185307179586"
+                      stroke-dashoffset="0"
+                      cx="10"
+                      cy="10"
+                      r="10"
+                      style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+              >
+              </circle>
+              <g class="tw-origin-center"
+                 style="scale: 0.5; transform: translate(-2px, -1px);"
+              >
+                <path stroke-linecap="round"
+                      d="M20.664 5.253a1 1 0 0 1 .083 1.411l-10.666 12a1 1 0 0 1-1.495 0l-5.333-6a1 1 0 0 1 1.494-1.328l4.586 5.159 9.92-11.16a1 1 0 0 1 1.411-.082z"
+                      class="tw-text-inherit tw-fill-current"
+                      stroke-width="3"
+                >
+                </path>
+              </g>
+            </svg>
+          </tealui-spinner>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Complete
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Complete upload a file
+            </span>
+          </div>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-tomato-700 tw-cursor-pointer tw-fill-tomato-700 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item4"
+        >
+          <tealui-spinner class="!tw-text-tomato-700 tealui-spinner tw-text-teal-900">
+            <svg fill="none"
+                 class="tw-block tw-rounded-full tw-text-inherit"
+                 width="20"
+                 height="20"
+                 viewbox="0 0 20 20"
+                 data-failed="true"
+                 data-complete="true"
+            >
+              <circle class="tw-text-gray-200 dark:tw-text-gray-700 tw-stroke-current"
+                      stroke-width="3"
+                      cx="10"
+                      cy="10"
+                      r="10"
+              >
+              </circle>
+              <circle stroke-linecap="round"
+                      class="tw-text-inherit tw-stroke-current tw-transition-all"
+                      stroke-width="3"
+                      stroke-dasharray="62.83185307179586"
+                      stroke-dashoffset="0"
+                      cx="10"
+                      cy="10"
+                      r="10"
+                      style="transition-duration: 0.3s; transform: rotate(-90deg); transform-origin: 50% 50%;"
+              >
+              </circle>
+              <g class="tw-origin-center"
+                 style="scale: 0.5; transform: translate(-2px, -1px);"
+              >
+                <path stroke-linecap="round"
+                      d="M12 14a1 1 0 0 1-1-1V7a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1zm-1.5 2.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0z"
+                      class="tw-text-inherit tw-fill-current"
+                      stroke-width="3"
+                >
+                </path>
+              </g>
+            </svg>
+          </tealui-spinner>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Failed
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Failing upload a file
+            </span>
+          </div>
+        </tealui-list-item>
+      </div>
+    </tealui-list>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/List Loading smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-w-[476px] tw-flex tw-flex-col tw-items-stretch tw-gap-2">
+    <tealui-list>
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item-skeleton class="tw-relative tw-flex tw-flex-row tw-h-14 tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg">
+          <tealui-skeleton width="full"
+                           height="full"
+                           class="animated height-full skeleton tealui-skeleton width-full"
+          >
+            <div>
+            </div>
+          </tealui-skeleton>
+        </tealui-list-item-skeleton>
+        <tealui-list-item-skeleton class="tw-relative tw-flex tw-flex-row tw-h-14 tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg">
+          <tealui-skeleton width="full"
+                           height="full"
+                           class="animated height-full skeleton tealui-skeleton width-full"
+          >
+            <div>
+            </div>
+          </tealui-skeleton>
+        </tealui-list-item-skeleton>
+        <tealui-list-item-skeleton class="tw-relative tw-flex tw-flex-row tw-h-14 tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg">
+          <tealui-skeleton width="full"
+                           height="full"
+                           class="animated height-full skeleton tealui-skeleton width-full"
+          >
+            <div>
+            </div>
+          </tealui-skeleton>
+        </tealui-list-item-skeleton>
+      </div>
+    </tealui-list>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/List Size smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-w-[476px] tw-flex tw-flex-row tw-items-stretch tw-gap-8">
+    <tealui-list size="small">
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-2 tw-py-0 tw-rounded-lg"
+                          data-key="item1"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 1
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-2 tw-py-0 tw-rounded-lg"
+                          data-key="item2"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 2
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-2 tw-py-0 tw-rounded-lg"
+                          data-key="item3"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 3
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+      </div>
+    </tealui-list>
+    <tealui-list size="medium">
+      <div class="tw-list-none tw-flex tw-flex-col tw-items-stretch tw-gap-4">
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item1"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 1
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Description 1
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item2"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 2
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Description 2
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+        <tealui-list-item class="tw-relative tw-select-none tw-min-h-8 tw-border tw-border-1 tw-border-solid tw-border-teal-grey-800 tw-cursor-pointer tw-fill-teal-grey-800 tw-flex tw-flex-row tw-gap-3 tw-items-center tw-px-4 tw-py-2 tw-rounded-lg"
+                          data-key="item3"
+        >
+          <tealui-icon class="!tw-h-5 !tw-w-5 !tw-fill-inherit">
+            <ng-icon role="img"
+                     aria-hidden="true"
+                     class="!tw-fill-inherit !tw-h-5 !tw-w-5"
+            >
+              <svg viewbox="0 0 24 24"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4 4a2 2 0 0 1 2-2h8a1 1 0 0 1 .707.293l5 5A1 1 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm13.586 4L14 4.414V8h3.586zM12 4H6v16h12V10h-5a1 1 0 0 1-1-1V4zm-4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1z"
+                      fill="currentColor"
+                >
+                </path>
+              </svg>
+            </ng-icon>
+          </tealui-icon>
+          <div class="tw-flex-1 tw-flex tw-flex-col tw-py-2 tw-gap-1">
+            <span class="tw-text-sm tw-font-normal tw-leading-none tw-select-none">
+              Item 3
+            </span>
+            <span class="tw-text-xs tw-font-normal tw-leading-none tw-select-none">
+              Description 3
+            </span>
+          </div>
+          <tealui-button color="secondary"
+                         ghost="true"
+                         icon="matClose"
+                         class="icon-only ghost horizontal medium secondary tealui-button"
+                         aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                         disabled="true"
+                         aria-disabled="true"
+                         role="button"
+          >
+            <ng-icon role="img"
+                     class="icon leading-icon"
+                     aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 24 24"
+                   fill="currentColor"
+              >
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+                </path>
+              </svg>
+            </ng-icon>
+            <div class="content">
+            </div>
+          </tealui-button>
+        </tealui-list-item>
+      </div>
+    </tealui-list>
+  </div>
+</storybook-root>
+`;

@@ -7,7 +7,7 @@ import { normalizeClassInput } from './utils';
 
 @Injectable({ providedIn: 'root' })
 export class TealUIModalHostService {
-  private currentOverlayRef: OverlayRef | null = null;
+  private currentOverlayRef: OverlayRef[] = [];
 
   constructor(private overlay: Overlay) {}
 
@@ -15,12 +15,12 @@ export class TealUIModalHostService {
     component: Type<TealUIModalContentComponent<Return>>,
     options: TealUIModalOptions<Data>,
   ): Promise<Return> {
-    if (this.currentOverlayRef) {
-      throw new Error('A modal is already open. Please close it before opening a new one.');
-    }
+    // if (this.currentOverlayRef) {
+    //   throw new Error('A modal is already open. Please close it before opening a new one.');
+    // }
 
     const overlayRef = this.createOverlay(options);
-    this.currentOverlayRef = overlayRef;
+    this.currentOverlayRef.push(overlayRef);
 
     return new Promise<Return>((resolve) => {
       const portal = new ComponentPortal(TealUIModalWrapperComponent);
@@ -30,15 +30,19 @@ export class TealUIModalHostService {
 
       wrapperRef.instance.initInjection(component, options, (result: Return) => {
         resolve(result);
-        this.disposeOverlay();
+        overlayRef.dispose();
       });
     });
   }
 
-  private disposeOverlay() {
-    if (this.currentOverlayRef) {
-      this.currentOverlayRef.dispose();
-      this.currentOverlayRef = null;
+  closeModal(): void {
+    this.disposeTopOverlay();
+  }
+
+  private disposeTopOverlay() {
+    const overlay = this.currentOverlayRef.length > 0 ? this.currentOverlayRef.pop() : null;
+    if (overlay) {
+      overlay.dispose();
     }
   }
 

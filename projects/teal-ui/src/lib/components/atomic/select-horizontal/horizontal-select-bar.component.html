@@ -1,8 +1,7 @@
-<tealui-button-group ghost="true" spacing="medium">
+<tealui-button-group width="full">
   <tealui-button
     *ngFor="let option of options"
     ghost="true"
-    [class]="itemClasses(option)"
     [active]="active(option)"
     [name]="option.value"
     [disabled]="option.disabled"

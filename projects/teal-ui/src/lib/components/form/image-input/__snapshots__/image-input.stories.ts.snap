@@ -1,0 +1,173 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Form/Image Input Clearable smoke-test 1`] = `
+<storybook-root>
+  <tealui-image-input>
+    <div tabindex="0"
+         class="tw-aspect-[12/7] tw-bg-center tw-bg-cover tw-bg-no-repeat tw-border tw-border-1 tw-border-solid tw-border-teal-850 tw-cursor-inherit tw-cursor-pointer tw-fill-teal-850 tw-flex tw-flex-col tw-group tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg tw-text-teal-850 tw-w-96"
+         style="background-image: url(&quot;https://picsum.photos/1200/700&quot;);"
+    >
+      <div appdnd
+           class="group-hover:tw-backdrop-blur group-hover:tw-flex tw-bg-white/50 tw-flex-1 tw-flex-col tw-hidden tw-items-center tw-justify-center tw-px-4 tw-py-8 tw-text-center"
+           data-error="false"
+           data-readonly="false"
+           data-empty="false"
+      >
+        <input type="file"
+               accept="image/bmp, image/jpeg, image/png, image/tiff"
+               class="tw-hidden"
+        >
+        <tealui-icon class="!tw-h-8 !tw-w-8 !tw-fill-inherit">
+          <ng-icon role="img"
+                   aria-hidden="true"
+                   class="!tw-fill-inherit !tw-h-8 !tw-w-8"
+          >
+            <svg viewbox="0 0 24 24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M11 4a4 4 0 0 0-3.999 4.102 1 1 0 0 1-.75.992A3.002 3.002 0 0 0 7 15h1a1 1 0 1 1 0 2H7a5 5 0 0 1-1.97-9.596 6 6 0 0 1 11.169-2.4A6 6 0 0 1 16 17a1 1 0 1 1 0-2 4 4 0 1 0-.328-7.987 1 1 0 0 1-.999-.6A4.001 4.001 0 0 0 11 4zm.293 5.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1-1.414 1.414L13 12.414V20a1 1 0 1 1-2 0v-7.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2z"
+                    fill="currentColor"
+              >
+              </path>
+            </svg>
+          </ng-icon>
+        </tealui-icon>
+        <p class="tw-m-0 tw-p-0">
+          Drag the files here or click here to select files
+        </p>
+        <p tabindex="0"
+           class="tw-m-0 tw-p-2 tw-mt-6 tw-text-xs hover:tw-underline"
+        >
+          Clear
+        </p>
+      </div>
+    </div>
+  </tealui-image-input>
+</storybook-root>
+`;
+
+exports[`Form/Image Input Default smoke-test 1`] = `
+<storybook-root>
+  <tealui-image-input>
+    <div tabindex="0"
+         class="tw-aspect-[12/7] tw-bg-center tw-bg-cover tw-bg-no-repeat tw-border tw-border-1 tw-border-dashed tw-border-teal-850 tw-cursor-inherit tw-cursor-pointer tw-fill-teal-850 tw-flex tw-flex-col tw-group tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg tw-text-teal-850 tw-w-96"
+    >
+      <div appdnd
+           class="tw-bg-white/50 tw-flex tw-flex-1 tw-flex-col tw-items-center tw-justify-center tw-px-4 tw-py-8 tw-text-center"
+           data-error="false"
+           data-readonly="false"
+           data-empty="true"
+      >
+        <input type="file"
+               accept="image/bmp, image/jpeg, image/png, image/tiff"
+               class="tw-hidden"
+        >
+        <tealui-icon class="!tw-h-8 !tw-w-8 !tw-fill-inherit">
+          <ng-icon role="img"
+                   aria-hidden="true"
+                   class="!tw-fill-inherit !tw-h-8 !tw-w-8"
+          >
+            <svg viewbox="0 0 24 24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M11 4a4 4 0 0 0-3.999 4.102 1 1 0 0 1-.75.992A3.002 3.002 0 0 0 7 15h1a1 1 0 1 1 0 2H7a5 5 0 0 1-1.97-9.596 6 6 0 0 1 11.169-2.4A6 6 0 0 1 16 17a1 1 0 1 1 0-2 4 4 0 1 0-.328-7.987 1 1 0 0 1-.999-.6A4.001 4.001 0 0 0 11 4zm.293 5.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1-1.414 1.414L13 12.414V20a1 1 0 1 1-2 0v-7.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2z"
+                    fill="currentColor"
+              >
+              </path>
+            </svg>
+          </ng-icon>
+        </tealui-icon>
+        <p class="tw-m-0 tw-p-0">
+          Drag the files here or click here to select files
+        </p>
+      </div>
+    </div>
+  </tealui-image-input>
+</storybook-root>
+`;
+
+exports[`Form/Image Input Readonly smoke-test 1`] = `
+<storybook-root>
+  <tealui-image-input>
+    <div tabindex="0"
+         class="tw-aspect-[12/7] tw-bg-center tw-bg-cover tw-bg-no-repeat tw-border tw-border-1 tw-border-solid tw-border-teal-850 tw-cursor-inherit tw-fill-teal-850 tw-flex tw-flex-col tw-group tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg tw-text-teal-850 tw-w-96"
+         style="background-image: url(&quot;https://picsum.photos/1200/700&quot;);"
+    >
+      <div appdnd
+           class="!tw-hidden tw-bg-white/50 tw-flex-1 tw-flex-col tw-items-center tw-justify-center tw-px-4 tw-py-8 tw-text-center"
+           data-error="false"
+           data-readonly="true"
+           data-empty="false"
+      >
+        <input type="file"
+               accept="image/bmp, image/jpeg, image/png, image/tiff"
+               class="tw-hidden"
+        >
+        <tealui-icon class="!tw-h-8 !tw-w-8 !tw-fill-inherit">
+          <ng-icon role="img"
+                   aria-hidden="true"
+                   class="!tw-fill-inherit !tw-h-8 !tw-w-8"
+          >
+            <svg viewbox="0 0 24 24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M11 4a4 4 0 0 0-3.999 4.102 1 1 0 0 1-.75.992A3.002 3.002 0 0 0 7 15h1a1 1 0 1 1 0 2H7a5 5 0 0 1-1.97-9.596 6 6 0 0 1 11.169-2.4A6 6 0 0 1 16 17a1 1 0 1 1 0-2 4 4 0 1 0-.328-7.987 1 1 0 0 1-.999-.6A4.001 4.001 0 0 0 11 4zm.293 5.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1-1.414 1.414L13 12.414V20a1 1 0 1 1-2 0v-7.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2z"
+                    fill="currentColor"
+              >
+              </path>
+            </svg>
+          </ng-icon>
+        </tealui-icon>
+        <p class="tw-m-0 tw-p-0">
+          Drag the files here or click here to select files
+        </p>
+      </div>
+    </div>
+  </tealui-image-input>
+</storybook-root>
+`;
+
+exports[`Form/Image Input WithValue smoke-test 1`] = `
+<storybook-root>
+  <tealui-image-input>
+    <div tabindex="0"
+         class="tw-aspect-[12/7] tw-bg-center tw-bg-cover tw-bg-no-repeat tw-border tw-border-1 tw-border-solid tw-border-teal-850 tw-cursor-inherit tw-cursor-pointer tw-fill-teal-850 tw-flex tw-flex-col tw-group tw-items-stretch tw-justify-stretch tw-overflow-hidden tw-rounded-lg tw-text-teal-850 tw-w-96"
+         style="background-image: url(&quot;https://picsum.photos/1200/700&quot;);"
+    >
+      <div appdnd
+           class="group-hover:tw-backdrop-blur group-hover:tw-flex tw-bg-white/50 tw-flex-1 tw-flex-col tw-hidden tw-items-center tw-justify-center tw-px-4 tw-py-8 tw-text-center"
+           data-error="false"
+           data-readonly="false"
+           data-empty="false"
+      >
+        <input type="file"
+               accept="image/bmp, image/jpeg, image/png, image/tiff"
+               class="tw-hidden"
+        >
+        <tealui-icon class="!tw-h-8 !tw-w-8 !tw-fill-inherit">
+          <ng-icon role="img"
+                   aria-hidden="true"
+                   class="!tw-fill-inherit !tw-h-8 !tw-w-8"
+          >
+            <svg viewbox="0 0 24 24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M11 4a4 4 0 0 0-3.999 4.102 1 1 0 0 1-.75.992A3.002 3.002 0 0 0 7 15h1a1 1 0 1 1 0 2H7a5 5 0 0 1-1.97-9.596 6 6 0 0 1 11.169-2.4A6 6 0 0 1 16 17a1 1 0 1 1 0-2 4 4 0 1 0-.328-7.987 1 1 0 0 1-.999-.6A4.001 4.001 0 0 0 11 4zm.293 5.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1-1.414 1.414L13 12.414V20a1 1 0 1 1-2 0v-7.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2z"
+                    fill="currentColor"
+              >
+              </path>
+            </svg>
+          </ng-icon>
+        </tealui-icon>
+        <p class="tw-m-0 tw-p-0">
+          Drag the files here or click here to select files
+        </p>
+      </div>
+    </div>
+  </tealui-image-input>
+</storybook-root>
+`;
