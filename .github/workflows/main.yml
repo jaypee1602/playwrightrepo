@@ -28,14 +28,9 @@ jobs:
         id: validate
         run: |
           result=$(npx --yes ts-node .github/scripts/translation-validator/index.ts)
-          
           echo "$result"
-          
-          result_base64=$(echo "$result" | base64)
-          echo "validationResultsBase64<<EOF" >> $GITHUB_OUTPUT
-          echo "$result_base64" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
+          echo "$result" > result.txt
+         
       - name: Create comment
         if: github.event_name == 'pull_request'
         uses: peter-evans/create-or-update-comment@v4
@@ -43,9 +38,7 @@ jobs:
         with:
           issue-number: ${{ github.event.pull_request.number }}
           token: ${{ secrets.GITHUB_TOKEN }}
-          body: |
-            ## Translation Validation Results
-            $(echo ${{ steps.validate.outputs.validationResultsBase64 }} | base64 --decode)
+          body-path: result.txt
 
   test:
     runs-on: ubuntu-latest
