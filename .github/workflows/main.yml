@@ -12,6 +12,36 @@ on:
       - develop
 
 jobs:
+  validate-translation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.11'
+          cache: 'npm'
+          cache-dependency-path: 'package-lock.json'
+
+      - name: Validate
+        id: validate
+        run: |
+          result=$(npx --yes ts-node .github/scripts/translation-validator/index.ts)
+          echo "$result"
+
+          echo "# Translation Validation Result" > result.md
+          echo "$result" >> result.md
+         
+      - name: Create comment
+        if: github.event_name == 'pull_request'
+        uses: peter-evans/create-or-update-comment@v4
+        id: create_comment
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          body-path: result.md
+
   test:
     runs-on: ubuntu-latest
     steps:
