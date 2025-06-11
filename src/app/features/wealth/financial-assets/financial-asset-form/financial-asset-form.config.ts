@@ -52,43 +52,64 @@ export const financialAssetsFormConfig = (
   checkAssetName: AssetNameCheckFunction,
 ): FinancialAssetsFormTypeConfig => {
   const c: FinancialAssetsFormConfig = {
-    [FinancialAssetTypeEnum.VEHICLE]: createFinancialAssetSchema(FinancialAssetTypeEnum.VEHICLE, checkAssetName).extend({
+    [FinancialAssetTypeEnum.VEHICLE]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.VEHICLE,
+      checkAssetName,
+    ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().min(0).describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.YACHT]: createFinancialAssetSchema(FinancialAssetTypeEnum.YACHT, checkAssetName).extend({
+    [FinancialAssetTypeEnum.YACHT]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.YACHT,
+      checkAssetName,
+    ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.JEWELRY]: createFinancialAssetSchema(FinancialAssetTypeEnum.JEWELRY, checkAssetName).extend({
+    [FinancialAssetTypeEnum.JEWELRY]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.JEWELRY,
+      checkAssetName,
+    ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.PRECIOUS_METAL]: createFinancialAssetSchema(FinancialAssetTypeEnum.PRECIOUS_METAL, checkAssetName).extend({
+    [FinancialAssetTypeEnum.PRECIOUS_METAL]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.PRECIOUS_METAL,
+      checkAssetName,
+    ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.ARTWORK]: createFinancialAssetSchema(FinancialAssetTypeEnum.ARTWORK, checkAssetName).extend({
+    [FinancialAssetTypeEnum.ARTWORK]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.ARTWORK,
+      checkAssetName,
+    ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.OTHER]: createFinancialAssetSchema(FinancialAssetTypeEnum.OTHER, checkAssetName).extend({
+    [FinancialAssetTypeEnum.OTHER]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.OTHER,
+      checkAssetName,
+    ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.REAL_ESTATE]: createFinancialAssetSchema(FinancialAssetTypeEnum.REAL_ESTATE, checkAssetName).extend({
+    [FinancialAssetTypeEnum.REAL_ESTATE]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.REAL_ESTATE,
+      checkAssetName,
+    ).extend({
       type: z.literal(FinancialAssetTypeEnum.REAL_ESTATE).describe('financialAssets.type'),
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
@@ -109,40 +130,58 @@ export const financialAssetsFormConfig = (
         .describe('financialAssets.numberOfResidentialUnits'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.LOAN]: createFinancialAssetSchema(FinancialAssetTypeEnum.LOAN, checkAssetName).extend({
+    [FinancialAssetTypeEnum.LOAN]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.LOAN,
+      checkAssetName,
+    ).extend({
       name: z.string().min(1).describe('financialAssets.name'),
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.BANK_ACCOUNT]: createFinancialAssetSchema(FinancialAssetTypeEnum.BANK_ACCOUNT, checkAssetName).extend({
+    [FinancialAssetTypeEnum.BANK_ACCOUNT]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.BANK_ACCOUNT,
+      checkAssetName,
+    ).extend({
       provider: z.string().nullable().optional().describe('financialAssets.provider'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: createFinancialAssetSchema(FinancialAssetTypeEnum.INVESTMENT_ACCOUNT, checkAssetName).extend({
+    [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
+      checkAssetName,
+    ).extend({
       provider: z.string().nullable().optional().describe('financialAssets.provider'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
       marketValue: z.number().describe('financialAssets.portfolioValue'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: createFinancialAssetSchema(FinancialAssetTypeEnum.CRYPTO_CURRENCY, checkAssetName).extend({
+    [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.CRYPTO_CURRENCY,
+      checkAssetName,
+    ).extend({
       wallet: z.string().nullable().optional().describe('financialAssets.cryptoWallet'),
       tokenValue: z.number().nullable().optional().describe('financialAssets.tokenValue'),
       tokenAmount: z.number().nullable().optional().describe('financialAssets.tokenAmount'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.investedAmount'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
-    [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: createFinancialAssetSchema(FinancialAssetTypeEnum.RETIREMENT_PROVISION, checkAssetName).extend({
+    [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.RETIREMENT_PROVISION,
+      checkAssetName,
+    ).extend({
       provider: z.string().nullable().optional().describe('financialAssets.provider'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.sumOfPayments'),
       maturityBenefit: z.number().nullable().optional().describe('financialAssets.maturityBenefit'),
       repurchaseValue: z.number().nullable().optional().describe('financialAssets.repurchaseValue'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.startDate'),
     }),
-    [FinancialAssetTypeEnum.PRIVATE_EQUITY]: createFinancialAssetSchema(FinancialAssetTypeEnum.PRIVATE_EQUITY, checkAssetName).extend({
+    [FinancialAssetTypeEnum.PRIVATE_EQUITY]: createFinancialAssetSchema(
+      FinancialAssetTypeEnum.PRIVATE_EQUITY,
+      checkAssetName,
+    ).extend({
       shares: z.number().nullable().optional().describe('financialAssets.shares'),
       marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.capitalAmount'),
