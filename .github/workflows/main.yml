@@ -27,9 +27,13 @@ jobs:
       - name: Validate
         id: validate
         run: |
-          result=$(npx ts-node .github/scripts/translation-validator/index.ts)
+          result=$(npx --yes ts-node .github/scripts/translation-validator/index.ts)
+          
           echo "$result"
-          echo "validationResults=$result" >> $GITHUB_OUTPUT
+            echo "validationResults=$result" >> $GITHUB_OUTPUT
+            result_base64=$(echo "$result" | base64)
+            echo "validationResultsBase64=$result_base64" >> $GITHUB_OUTPUT
+
           if [[ $result == *"ERROR"* ]]; then
             exit 1
           fi
@@ -43,7 +47,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           body: |
             ## Translation Validation Results
-            ${{ steps.validate.outputs.validationResults }}
+            $(echo ${{ steps.validate.outputs.validationResultsBase64 }} | base64 --decode)
 
   test:
     runs-on: ubuntu-latest
