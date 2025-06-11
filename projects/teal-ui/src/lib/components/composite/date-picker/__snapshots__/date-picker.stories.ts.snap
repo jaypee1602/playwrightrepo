@@ -12,7 +12,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -38,7 +38,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -51,7 +51,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           Jan
@@ -65,7 +65,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -114,7 +114,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </span>
         <tealui-button disabled="true"
                        ghost="true"
-                       class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
+                       class="!tw-w-[unset] tw-text-center disabled ghost horizontal medium primary tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -131,7 +131,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             30
@@ -143,7 +143,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             31
@@ -155,7 +155,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             1
@@ -167,7 +167,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2
@@ -179,7 +179,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             3
@@ -191,7 +191,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             4
@@ -203,7 +203,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             5
@@ -211,7 +211,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </tealui-button>
         <tealui-button disabled="true"
                        ghost="true"
-                       class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
+                       class="!tw-w-[unset] tw-text-center disabled ghost horizontal medium primary tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -228,7 +228,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             6
@@ -240,7 +240,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             7
@@ -252,7 +252,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             8
@@ -264,7 +264,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             9
@@ -276,7 +276,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             10
@@ -288,7 +288,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             11
@@ -300,7 +300,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             12
@@ -308,7 +308,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </tealui-button>
         <tealui-button disabled="true"
                        ghost="true"
-                       class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
+                       class="!tw-w-[unset] tw-text-center disabled ghost horizontal medium primary tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -325,7 +325,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             13
@@ -337,7 +337,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             14
@@ -349,7 +349,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             15
@@ -361,7 +361,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             16
@@ -373,7 +373,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             17
@@ -385,7 +385,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             18
@@ -397,7 +397,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             19
@@ -405,7 +405,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </tealui-button>
         <tealui-button disabled="true"
                        ghost="true"
-                       class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
+                       class="!tw-w-[unset] tw-text-center disabled ghost horizontal medium primary tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -422,7 +422,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             20
@@ -434,7 +434,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             21
@@ -446,7 +446,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             22
@@ -458,7 +458,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             23
@@ -470,7 +470,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             24
@@ -482,7 +482,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             25
@@ -494,7 +494,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             26
@@ -502,7 +502,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
         </tealui-button>
         <tealui-button disabled="true"
                        ghost="true"
-                       class="!tw-w-[unset] tw-text-center disabled ghost medium primary tealui-button"
+                       class="!tw-w-[unset] tw-text-center disabled ghost horizontal medium primary tealui-button"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -519,7 +519,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             27
@@ -531,7 +531,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             28
@@ -543,7 +543,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             29
@@ -555,7 +555,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             30
@@ -567,7 +567,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             31
@@ -579,7 +579,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             1
@@ -591,7 +591,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             2
@@ -615,7 +615,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -641,7 +641,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -654,7 +654,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           Jan
@@ -668,7 +668,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -719,7 +719,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             30
@@ -731,7 +731,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             31
@@ -743,7 +743,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-r-none !tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-r-none !tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             1
@@ -755,7 +755,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             2
@@ -767,7 +767,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             3
@@ -779,7 +779,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             4
@@ -791,7 +791,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             5
@@ -803,7 +803,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             6
@@ -815,7 +815,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             7
@@ -827,7 +827,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             8
@@ -839,7 +839,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             9
@@ -851,7 +851,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             10
@@ -863,7 +863,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             11
@@ -875,7 +875,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             12
@@ -887,7 +887,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             13
@@ -899,7 +899,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             14
@@ -911,7 +911,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             15
@@ -923,7 +923,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             16
@@ -935,7 +935,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             17
@@ -947,7 +947,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             18
@@ -959,7 +959,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             19
@@ -971,7 +971,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             20
@@ -983,7 +983,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             21
@@ -995,7 +995,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             22
@@ -1007,7 +1007,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             23
@@ -1019,7 +1019,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             24
@@ -1031,7 +1031,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             25
@@ -1043,7 +1043,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             26
@@ -1055,7 +1055,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             27
@@ -1067,7 +1067,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             28
@@ -1079,7 +1079,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             29
@@ -1091,7 +1091,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             30
@@ -1103,7 +1103,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             31
@@ -1115,7 +1115,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             1
@@ -1127,7 +1127,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             2
@@ -1151,7 +1151,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1177,7 +1177,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -1191,7 +1191,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1219,7 +1219,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Januar
@@ -1231,7 +1231,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Februar
@@ -1243,7 +1243,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             März
@@ -1255,7 +1255,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             April
@@ -1267,7 +1267,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Mai
@@ -1279,7 +1279,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Juni
@@ -1291,7 +1291,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Juli
@@ -1303,7 +1303,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             August
@@ -1315,7 +1315,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             September
@@ -1327,7 +1327,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Oktober
@@ -1339,7 +1339,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             November
@@ -1351,7 +1351,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Dezember
@@ -1375,7 +1375,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1401,7 +1401,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -1415,7 +1415,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1443,7 +1443,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-r-none !tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-r-none !tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Januar
@@ -1455,7 +1455,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             Februar
@@ -1467,7 +1467,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             März
@@ -1479,7 +1479,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             April
@@ -1491,7 +1491,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Mai
@@ -1503,7 +1503,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Juni
@@ -1515,7 +1515,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Juli
@@ -1527,7 +1527,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             August
@@ -1539,7 +1539,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             September
@@ -1551,7 +1551,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Oktober
@@ -1563,7 +1563,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             November
@@ -1575,7 +1575,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             Dezember
@@ -1599,7 +1599,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1626,7 +1626,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1654,7 +1654,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2016
@@ -1666,7 +1666,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2017
@@ -1678,7 +1678,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2018
@@ -1690,7 +1690,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2019
@@ -1702,7 +1702,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2020
@@ -1714,7 +1714,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2021
@@ -1726,7 +1726,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2022
@@ -1738,7 +1738,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2023
@@ -1750,7 +1750,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2024
@@ -1762,7 +1762,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2025
@@ -1774,7 +1774,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2026
@@ -1786,7 +1786,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2027
@@ -1810,7 +1810,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1837,7 +1837,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1865,7 +1865,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2016
@@ -1877,7 +1877,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2017
@@ -1889,7 +1889,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2018
@@ -1901,7 +1901,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2019
@@ -1913,7 +1913,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2020
@@ -1925,7 +1925,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2021
@@ -1937,7 +1937,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2022
@@ -1949,7 +1949,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-r-none !tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-r-none !tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2023
@@ -1961,7 +1961,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey medium tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] grey horizontal medium tealui-button tw-text-center"
         >
           <div class="content">
             2024
@@ -1973,7 +1973,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-w-[unset] medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-w-[unset] horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2025
@@ -1985,7 +1985,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2026
@@ -1997,7 +1997,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost medium primary tealui-button tw-text-center"
+                       class="!tw-rounded-l-none !tw-rounded-r-none !tw-w-[unset] ghost horizontal medium primary tealui-button tw-text-center"
         >
           <div class="content">
             2027

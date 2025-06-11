@@ -12,6 +12,7 @@ import { TealUISpinnerComponent } from './spinner/spinner.component';
 import { TealUISortComponent } from './sort/sort.component';
 import { TealUIPopoverComponent } from './popover/popover.component';
 import { TealUITooltipComponent } from './tooltip/tooltip.component';
+import { TealUIListComponent } from './list/list.component';
 
 const components = [
   TealUIButtonComponent,
@@ -25,6 +26,7 @@ const components = [
   TealUISortComponent,
   TealUIPopoverComponent,
   TealUITooltipComponent,
+  TealUIListComponent,
 ];
 
 @NgModule({

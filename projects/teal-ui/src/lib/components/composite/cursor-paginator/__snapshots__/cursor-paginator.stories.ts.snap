@@ -4,7 +4,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="button-group-border-ghost space-0 tealui-button-group"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -15,7 +15,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -41,7 +41,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -67,7 +67,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -93,7 +93,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="button-group-border-ghost space-0 tealui-button-group"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -104,7 +104,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -130,7 +130,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -156,7 +156,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button icon-only"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -182,7 +182,7 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="button-group-border-ghost space-0 tealui-button-group"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -193,7 +193,7 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button icon-only"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -219,7 +219,7 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button icon-only"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -245,7 +245,7 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button icon-only"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -271,7 +271,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
-                         class="button-group-border-ghost space-0 tealui-button-group"
+                         class="*:!tw-h-full *:!tw-inline-flex *:!tw-px-1.5 tealui-button-group tw-block tw-border-0 tw-gap-x-0 tw-h-fit tw-space-x-0 tw-w-fit"
     >
       <tealui-button name="first-page"
                      ghost="true"
@@ -282,7 +282,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button icon-only"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -308,7 +308,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button icon-only"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -334,7 +334,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button icon-only"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"

@@ -99,10 +99,10 @@ const meta: Meta<TealUIDateInputComponent> = {
     locale: 'de-DE',
     changed: fn(),
   },
-  render: (args) => ({
-    props: args,
-    template: `<tealui-input ${argsToTemplate(args)} />`,
-  }),
+  // render: (args) => ({
+  //   props: args,
+  //   template: `<tealui-input ${argsToTemplate(args)} />`,
+  // }),
 };
 
 export default meta;
