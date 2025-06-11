@@ -9,6 +9,16 @@ import { provideIcons } from '../../../common/provide-icons';
   template: `<ng-icon [class]="class()" [name]="name()" />`,
   imports: [CommonModule, NgIcon],
   viewProviders: [provideIcons()],
+  styles: [
+    `
+    :host {
+      svg {
+        fill: unset !important;
+        stroke: unset !important;
+      }
+    }
+    `,
+  ],
 })
 export class TealUIIconComponent {
   name = input.required<string>();

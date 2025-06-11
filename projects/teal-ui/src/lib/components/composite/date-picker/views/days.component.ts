@@ -47,12 +47,6 @@ import { TealUIButtonComponent } from '../../../atomic/button/button.component';
         </tealui-button>
       }
     }
-
-    <!--
-    @for (item of items(); track (item.date.getTime())) {
-        
-    }
-    -->
   `,
   host: {
     class: 'tw-flex-1 tw-grid tw-items-center tw-justify-items-stretch tw-px-2',
@@ -191,7 +185,7 @@ export class TealUIDatePickerDaysComponent {
     });
   });
 
-  onClick(day: Date) {
+  onClick(day: Date) {   
     if (this.range()) {
       if (!this.temp()) {
         // Set temp if range mode and temp is null
