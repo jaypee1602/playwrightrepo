@@ -25,7 +25,25 @@ jobs:
           cache-dependency-path: 'package-lock.json'
 
       - name: Validate
-        run: npx ts-node .github/scripts/translation-validator/index.ts
+        id: validate
+        run: |
+          result=$(npx ts-node .github/scripts/translation-validator/index.ts)
+          echo "$result"
+          echo "validationResults=$result" >> $GITHUB_OUTPUT
+          if [[ $result == *"ERROR"* ]]; then
+            exit 1
+          fi
+
+      - name: Create comment
+        if: github.event_name == 'pull_request'
+        uses: peter-evans/create-or-update-comment@v4
+        id: create_comment
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          body: |
+            ## Translation Validation Results
+            ${{ steps.validate.outputs.validationResults }}
 
   test:
     runs-on: ubuntu-latest
