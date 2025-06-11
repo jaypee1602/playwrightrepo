@@ -34,7 +34,7 @@ import { FinancialAssetItem, FinancialAssetsFormFields } from '../financial-asse
   host: {
     class: 'tw-space-y-8',
   },
-  templateUrl: "./financial-asset.component.html",
+  templateUrl: './financial-asset.component.html',
 })
 export class FinancialAssetComponent {
   asset = input.required<FinancialAssetItem | null>();
