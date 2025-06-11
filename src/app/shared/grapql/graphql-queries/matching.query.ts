@@ -81,6 +81,7 @@ export const DOCUMENT_ASSIGN = gql`
             currency
             document {
               invoiceNumber
+              contractNumber
               category
               partner {
                 name

@@ -1,10 +1,10 @@
 import { Component, EventEmitter, input, Input, OnChanges, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { JournalEntryStatus, PaymentAccountType, TransactionAssign, State } from '@app/shared/models';
+import { JournalEntryStatus, PaymentAccountType, State, TransactionAssign } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { MatchingConnection, MatchingEdge } from '@app/shared/grapql/graphql-types';
-import { UtilsService } from '@app/shared/services/local';
+import { InfoUnitService, UtilsService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-document-assign-grid',
@@ -36,7 +36,7 @@ export class DocumentAssignGridComponent implements OnChanges {
 
   constructor(
     private store: Store<State>,
-
+    protected infoUnitService: InfoUnitService,
     private utilsService: UtilsService,
   ) {
     this.journalEntryStatus = JournalEntryStatus;
@@ -62,5 +62,11 @@ export class DocumentAssignGridComponent implements OnChanges {
 
   public isExported(status: string) {
     return this.journalEntryStatus.EXPORTED === status;
+  }
+
+  public showDocumentNumber(document) {
+    return this.infoUnitService.isCategoryContract(document?.category)
+      ? document.contractNumber
+      : document.invoiceNumber;
   }
 }
