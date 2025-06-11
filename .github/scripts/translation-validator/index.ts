@@ -33,10 +33,10 @@ function compareTranslations(allLangs: Record<string, Translations>) {
     for (const [lang, keys] of Object.entries(allKeysPerLang)) {
         const missing = [...allKeysUnion].filter(key => !keys.has(key));
         if (missing.length > 0) {
-            console.log(`❌ Missing keys in "${lang}":`);
-            missing.forEach(k => console.log(`  - ${k}`));
+            console.log(`# ❌ Missing keys in "${lang}":`);
+            missing.forEach(k => console.log(`- ${k}`));
         } else {
-            console.log(`✅ "${lang}" has all keys.`);
+            console.log(`# ✅ "${lang}" has all keys.`);
         }
     }
 }

@@ -29,7 +29,9 @@ jobs:
         run: |
           result=$(npx --yes ts-node .github/scripts/translation-validator/index.ts)
           echo "$result"
-          echo "$result" > result.txt
+
+          echo "# Translation Validation Result" > result.md
+          echo "$result" >> result.md
          
       - name: Create comment
         if: github.event_name == 'pull_request'
