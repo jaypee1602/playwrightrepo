@@ -235,19 +235,19 @@ export const es = {
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
     paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
-      und der Zahlungsvorgang abgebrochen. Probiere es
-      erneut oder Zahle den Beleg anderweitig und markiere
-      ihn als “anderweitig bezahlt” über das Menü.`,
+        und der Zahlungsvorgang abgebrochen. Probiere es
+        erneut oder Zahle den Beleg anderweitig und markiere
+        ihn als “anderweitig bezahlt” über das Menü.`,
     paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung
-      bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
-      wird der Beleg hier nicht mehr angezeigt und befindet
-      sich in der Bankbuchhaltung.`,
+        bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
+        wird der Beleg hier nicht mehr angezeigt und befindet
+        sich in der Bankbuchhaltung.`,
   },
   wizard: {
     initialPageTitle: 'Mantenga siempre una visión de conjunto y póngaselo fácil.',
     initialPageDescription: `La gestión de activos, las finanzas y la contabilidad
-pueden ser complicadas, sobre todo si no lo tienes todo en un mismo sitio. Nosotros
-podemos hacerlo y ponerlo todo junto en unos pocos pasos.`,
+  pueden ser complicadas, sobre todo si no lo tienes todo en un mismo sitio. Nosotros
+  podemos hacerlo y ponerlo todo junto en unos pocos pasos.`,
     getStarted: 'Empiece ahora',
     continueLater: 'Continuar más tarde',
     importBank: 'Importar banco',
@@ -267,10 +267,10 @@ podemos hacerlo y ponerlo todo junto en unos pocos pasos.`,
       bankImportDescription: 'Le remitiremos a nuestro socio finAPI.',
       warningTitle: '¡Atención!',
       warningDescription: `Pulse el botón azul "Obtener más cuentas" para añadir cuentas como depósitos,
-préstamos, tarjetas de crédito y cuentas de dinero a la vista.`,
+  préstamos, tarjetas de crédito y cuentas de dinero a la vista.`,
       bankImportingMessage: `La importación de sus datos bancarios está en marcha... Hora de una breve pausa para el café.`,
       bankImportingInfo: `Estamos esperando los datos de nuestro socio finAPI.
-    Obtener toda la información bancaria generalmente lleva 10 minutos.`,
+      Obtener toda la información bancaria generalmente lleva 10 minutos.`,
       failedImportTitle: 'Lamentablemente, se ha producido un error.',
       failedImportDescription:
         'Inténtelo de nuevo. Si se vuelve a producir el error, póngase en contacto con nuestro equipo de asistencia.',
@@ -288,7 +288,7 @@ préstamos, tarjetas de crédito y cuentas de dinero a la vista.`,
       title: 'Crear usuario',
       header: '¿Quién debe tener acceso a su unidad?',
       description: `Facilite la gestión de sus activos y la colaboración con sus socios.
-Invite a todas las personas que le apoyan en su trabajo y asumen tareas.`,
+  Invite a todas las personas que le apoyan en su trabajo y asumen tareas.`,
       email: 'Correo electrónico',
       selectUsers: 'Seleccionar usuarios',
     },
@@ -296,13 +296,13 @@ Invite a todas las personas que le apoyan en su trabajo y asumen tareas.`,
       title: 'Asignación de derechos',
       header: '¿Quién puede ver las cuentas bancarias?',
       description: `Para asegurarse de que todo el mundo ve únicamente la información que le concierne, personalice
-los derechos de acceso a las cuentas bancarias en función de sus necesidades individuales.`,
+  los derechos de acceso a las cuentas bancarias en función de sus necesidades individuales.`,
       save: 'Guardar',
     },
     complete: {
       title: 'Ya está',
       description: `Una vez que haya creado su estructura básica, podrá empezar a gestionar sus activos,
-finanzas y contabilidad inmediatamente.`,
+  finanzas y contabilidad inmediatamente.`,
       info: 'Posibles pasos siguientes:',
       createMoreUnits: 'Crear más unidades',
       uploadDocuments: 'Cargar documentos',
@@ -453,7 +453,7 @@ finanzas y contabilidad inmediatamente.`,
       notification: {
         title: 'Importación de banco en progreso...',
         description: `La importación de tu conexión bancaria está siendo procesada actualmente por tu banco. Hasta que el proceso
-    se complete y tu conexión bancaria se importe correctamente, puede tomar un momento.`,
+      se complete y tu conexión bancaria se importe correctamente, puede tomar un momento.`,
         error: 'Algo está mal, el banco no se importó',
       },
     },
@@ -472,11 +472,11 @@ finanzas y contabilidad inmediatamente.`,
       permissionsFor: 'Permissions for',
       admin: 'Adminrechte',
       adminDescription: `Als Admin erhalten Nutzer globale Zugriffsrechte für die Verwaltung von
-        Einheiten, Vermögenswerten, Bankkonten und Nutzerrechten. Darüber hinaus verfügen sie über
-        alle Zugriffsrechtefür den Workflow, Zahlungsaufträge, Bankbuchhaltung sowie Buchhaltung.`,
+          Einheiten, Vermögenswerten, Bankkonten und Nutzerrechten. Darüber hinaus verfügen sie über
+          alle Zugriffsrechtefür den Workflow, Zahlungsaufträge, Bankbuchhaltung sowie Buchhaltung.`,
       removeAdminPermissionTitle: 'Sicher, dass die Admin Rechte entzogen werden sollen?',
       removeAdminPermissionDescription: `Durch die Änderungen werden erteilte Zugriffsrechte
-        entzogen und müssen gegebenenfalls neu vergeben werden.`,
+          entzogen und müssen gegebenenfalls neu vergeben werden.`,
     },
     refObject: {
       enterprise: 'Empresa',
@@ -560,15 +560,15 @@ finanzas y contabilidad inmediatamente.`,
       assignDialog: {
         title: 'Contabilidad bancaria sin comprobante',
         IGTaxAccountGroupWarning: `Se produce una adquisición intracomunitaria cuando
-    se entregan bienes de un estado de la UE a otro
-    estado de la UE. Aquí se renuncia al impuesto sobre el volumen de negocios de importación
-    en la aduana y en su lugar se debe realizar un impuesto sobre las adquisiciones.`,
+      se entregan bienes de un estado de la UE a otro
+      estado de la UE. Aquí se renuncia al impuesto sobre el volumen de negocios de importación
+      en la aduana y en su lugar se debe realizar un impuesto sobre las adquisiciones.`,
         RCTaxAccountGroupWarning: `Con el procedimiento de inversión del sujeto pasivo,
-el proveedor del servicio solo puede cobrar al cliente la tarifa neta
-    y el destinatario debe pagar el impuesto sobre el volumen de negocios a la oficina tributaria.
-En caso de deducción del impuesto previo,
-    el impuesto sobre el volumen de negocios se puede deducir de inmediato como impuesto previo.
-Nosotros liquidaremos eso directamente en la herramienta.`,
+  el proveedor del servicio solo puede cobrar al cliente la tarifa neta
+      y el destinatario debe pagar el impuesto sobre el volumen de negocios a la oficina tributaria.
+  En caso de deducción del impuesto previo,
+      el impuesto sobre el volumen de negocios se puede deducir de inmediato como impuesto previo.
+  Nosotros liquidaremos eso directamente en la herramienta.`,
         subTitle: 'Por favor, asigne una cuenta contable adecuada a la transacción:',
         saveAction: 'Crear contabilidad bancaria para la transacción',
       },
@@ -579,7 +579,7 @@ Nosotros liquidaremos eso directamente en la herramienta.`,
     payInfoUnit: {
       title: 'Transferencias bancarias',
       noPaymentAccounts: `Actualmente no hay ninguna cuenta bancaria almacenada. Para pagar sus
-facturas, añada una cuenta bancaria para el espacio de trabajo.`,
+  facturas, añada una cuenta bancaria para el espacio de trabajo.`,
       noInfoUnitsWithRequiredStatus: 'No hay unidades de información con el estado requerido',
       bankAccountsList: 'Datos bancarios',
       selectAccToPay: 'Seleccione una cuenta para el pago de los bonos seleccionados.',
@@ -731,7 +731,7 @@ facturas, añada una cuenta bancaria para el espacio de trabajo.`,
         totalAmountEditInfoSuccess:
           'La información de reserva se puede cambiar libremente siempre y cuando el importe total de la reserva sea el mismo.',
         totalAmountEditInfoWarning: `El nuevo importe no coincide con el importe original.
-Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
+  Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
         payedOn: 'Pagado el',
         notPayed: 'No pagado.',
         historyTitle: 'Historial',
@@ -1174,8 +1174,8 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     otherAsset: 'Otro bien',
     archiveConfirmTitle: '¿Realmente quieres archivar el activo?',
     archiveConfirmTextContent: `
-      La información del activo se almacenará en la página de Archivo y aún se podrá ver.
-      \nEl activo se desactivará para contabilidad y administración.`,
+        La información del activo se almacenará en la página de Archivo y aún se podrá ver.
+        \nEl activo se desactivará para contabilidad y administración.`,
     archive: 'Archivar',
     archived: 'Archivado',
     active: 'Activo',
@@ -1214,7 +1214,7 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
   sessions: {
     expired: 'Su sesión ha expirado...',
     inactivity_message: `Nos hemos dado cuenta de que has estado inactivo durante un tiempo. Para proteger sus datos,
-     hemos cerrado su sesión por razones de seguridad. Por favor, inicia sesión de nuevo si quieres continuar.`,
+       hemos cerrado su sesión por razones de seguridad. Por favor, inicia sesión de nuevo si quieres continuar.`,
     login: 'acceso',
   },
   positionsGrid: {
@@ -1228,9 +1228,9 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
   userRights: {
     userManagement: 'Administración de usuarios',
     userManagementDescription: `
-      Facilita la gestión de tus activos y colabora con tus socios.
-      Añade a todas las personas que te apoyan en tu trabajo y asumen tareas.
-    `,
+        Facilita la gestión de tus activos y colabora con tus socios.
+        Añade a todas las personas que te apoyan en tu trabajo y asumen tareas.
+      `,
     addUser: 'Añadir usuarios',
     addedOn: 'Añadido en',
     usersAndRightsManagement: 'Gestión de usuarios y derechos',
@@ -1261,7 +1261,7 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     noBanksText:
       'A Aún no se han asignado cuentas bancarias a esta unidad. Importe ahora sus cuentas bancarias para esta unidad o asigne a la unidad los datos bancarios ya importados.',
     importNewBanksText: `Importa ahora tus cuentas bancarias para esta entidad
-      o asigna conexiones bancarias ya importadas a la entidad.`,
+        o asigna conexiones bancarias ya importadas a la entidad.`,
     resetPermissionsText: '¿Realmente quieres revocar todos los derechos del usuario?',
     confirmRedirectText: '¿Quieres proceder y descartar los cambios?',
   },
@@ -1273,13 +1273,13 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
     description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
-      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+        Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
       'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',
     warning: 'Warnung',
     warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
-      kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
+        kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
   wealthWidget: {
     totalAssets: 'Gesamtvermögen',
