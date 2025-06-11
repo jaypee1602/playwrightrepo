@@ -3,11 +3,19 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { TranslateModule } from '@ngx-translate/core';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { DocumentAssignGridComponent } from './document-assign-grid.component';
+import { HttpClientModule } from '@angular/common/http';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('TransactionAssignsGridComponent', () => {
   const createComponent = createComponentFactory({
     component: DocumentAssignGridComponent,
-    imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), JournalEntriesGridModule],
+    imports: [
+      SharedTestModule.forRoot(),
+      HttpClientModule,
+      ApolloTestingModule,
+      TranslateModule.forRoot(),
+      JournalEntriesGridModule,
+    ],
   });
 
   let spectator: Spectator<DocumentAssignGridComponent>;
