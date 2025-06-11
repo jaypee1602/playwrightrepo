@@ -217,7 +217,7 @@ export class PaymentInstancesGridComponent implements OnInit {
       })
       .then((result) => {
         this.documentAssignService
-          .createDocumentAssign(paymentInstance.id.toString(), result?.assignType[0])
+          .createDocumentAssign(paymentInstance.id.toString(), result?.assignType)
           .subscribe(() => {
             this.createBooking.emit(paymentInstance?.id.toString());
             this.toastNotificationsService.addToast({
