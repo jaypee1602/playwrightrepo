@@ -25,37 +25,7 @@ import { IconMap } from '../icon-map';
   selector: 'do-financial-asset-add',
   standalone: true,
   imports: [CommonModule, TranslateModule, TealUIButtonComponent, FinancialAssetFormComponent],
-  template: `
-    @if (type() === null) {
-      <p>
-        <span translate>financialAssets.addAssetDescription</span>
-      </p>
-      <div class="tw-grid tw-grid-cols-1 xl:tw-grid-cols-3 tw-gap-4 tw-auto-rows-fr">
-        @for (t of types; track t.value) {
-          <tealui-button
-            class="!tw-w-full !tw-h-full"
-            color="secondary"
-            orientation="vertical"
-            [icon]="t.icon"
-            [active]="t.value === type()"
-            (click)="setType(t.value)"
-            [attr.data-cy]="'asset-type_' + t.value"
-          >
-            {{ t.label }}
-          </tealui-button>
-        }
-      </div>
-    } @else {
-      <do-financial-assets-form
-        #form
-        [units]="units$ | async"
-        [asset]="asset()"
-        [checkAssetName]="checkAssetName.bind(this)"
-        [submitting]="submitting()"
-        (canSubmit)="canSubmitChanged($event)"
-      />
-    }
-  `,
+  templateUrl: './financial-asset-add.component.html',
 })
 export class FinancialAssetAddModalComponent {
   @ViewChild('form') form: FinancialAssetFormComponent;

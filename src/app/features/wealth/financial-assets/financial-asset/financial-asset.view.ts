@@ -41,22 +41,7 @@ interface FinancialAssetModalComponentParams {
     FinancialAssetFormComponent,
     FinancialAssetComponent,
   ],
-  template: `
-    <ng-container *ngIf="(edit$ | async) === true; else viewMode">
-      <do-financial-assets-form
-        #form
-        [units]="units$ | async"
-        [asset]="asset()"
-        [checkAssetName]="checkAssetName.bind(this)"
-        [submitting]="submitting()"
-        (canSubmit)="canSubmitChanged($event)"
-        (archive)="archive()"
-      />
-    </ng-container>
-    <ng-template #viewMode>
-      <do-financial-asset [asset]="asset()" [units]="units$ | async" />
-    </ng-template>
-  `,
+  templateUrl: './financial-asset.view.html',
 })
 export class FinancialAssetModalComponent implements OnDestroy, TealUIModalContentComponent {
   @ViewChild('form') form: FinancialAssetFormComponent;
