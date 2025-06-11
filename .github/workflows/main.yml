@@ -29,6 +29,13 @@ jobs:
           npm ci --no-audit --no-fund --silent
           npm install --no-audit --no-fund --silent @rollup/rollup-linux-x64-gnu
 
+      - name: Check i18n Files
+        uses: Drafteame/json-diff-action@v0.1.2
+        with:
+          files: |
+            src/app/i18n/locales/de.ts
+            src/app/i18n/locales/en.ts
+
       - name: Build
         run: npm run build
 
