@@ -15,7 +15,7 @@
       <span translate>views.matching.documentAssign.reference</span>
     </th>
     <td mat-cell *matCellDef="let element">
-      {{ element.node.paymentInstances[0]?.document.invoiceNumber }}
+      {{ showDocumentNumber(element.node.paymentInstances[0]?.document) }}
     </td>
   </ng-container>
 
