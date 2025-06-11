@@ -11,12 +11,12 @@ import { provideIcons } from '../../../common/provide-icons';
   viewProviders: [provideIcons()],
   styles: [
     `
-    :host {
-      svg {
-        fill: unset !important;
-        stroke: unset !important;
+      :host {
+        svg {
+          fill: unset !important;
+          stroke: unset !important;
+        }
       }
-    }
     `,
   ],
 })

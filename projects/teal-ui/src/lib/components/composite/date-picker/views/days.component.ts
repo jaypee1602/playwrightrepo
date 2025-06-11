@@ -185,7 +185,7 @@ export class TealUIDatePickerDaysComponent {
     });
   });
 
-  onClick(day: Date) {   
+  onClick(day: Date) {
     if (this.range()) {
       if (!this.temp()) {
         // Set temp if range mode and temp is null

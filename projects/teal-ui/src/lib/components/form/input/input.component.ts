@@ -252,7 +252,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   private _touched = signal(false);
   protected canClear = signal(false);
   protected _type = computed(() => (this.type() === 'number' ? 'text' : this.type()));
-  protected _pattern = computed(() => (this.type() === 'number' ? '[0-9]\,\.' : undefined));
+  protected _pattern = computed(() => (this.type() === 'number' ? '[0-9],.' : undefined));
   protected _onTouched = new EventEmitter();
 
   constructor() {
