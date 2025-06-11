@@ -20,6 +20,7 @@
 } @else {
   <do-financial-assets-form
     #form
+    syncAcquisitionAndMarketValue="true"
     [units]="units$ | async"
     [asset]="asset()"
     [checkAssetName]="checkAssetName.bind(this)"

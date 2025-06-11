@@ -71,7 +71,7 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           [attr.aria-disabled]="attrAriaDisabled()"
           [attr.formControlName]="formControlName()"
           [attr.placeholder]="placeholder()"
-          [attr.pattern]="pattern()"
+          [attr.pattern]="_pattern()"
           [attr.aria-invalid]="attrAriaInvalid()"
           [attr.aria-errormessage]="attrAriaErrorMessage()"
           (blur)="formatInput($event)"
@@ -96,7 +96,7 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           [attr.formControlName]="formControlName()"
           [attr.name]="formControlName()"
           [attr.placeholder]="placeholder()"
-          [attr.pattern]="pattern()"
+          [attr.pattern]="_pattern()"
           [attr.aria-invalid]="attrAriaInvalid()"
           [attr.aria-errormessage]="attrAriaErrorMessage()"
           (blur)="formatInput($event)"
@@ -190,9 +190,6 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   /** Indicates whether the field is required. */
   required = input<boolean>(false);
 
-  /** A regex pattern to validate the input against. */
-  pattern = input<string | undefined>(undefined);
-
   /** Minimum allowed numeric value (for number inputs). */
   min = input<number | undefined>(undefined);
 
@@ -255,6 +252,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   private _touched = signal(false);
   protected canClear = signal(false);
   protected _type = computed(() => (this.type() === 'number' ? 'text' : this.type()));
+  protected _pattern = computed(() => (this.type() === 'number' ? '[0-9],.' : undefined));
   protected _onTouched = new EventEmitter();
 
   constructor() {

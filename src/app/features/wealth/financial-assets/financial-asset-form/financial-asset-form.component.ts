@@ -17,6 +17,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
   TealUIButtonComponent,
   TealUIDateInputComponent,
+  TealUIIconComponent,
   TealUIImageInputComponent,
   TealUIInputComponent,
   TealUIListComponent,
@@ -36,6 +37,7 @@ import {
   financialAssetsFormConfig,
   FinancialAssetsFormTypeConfig,
 } from './financial-asset-form.config';
+import { IconMap } from '../icon-map';
 
 @UntilDestroy()
 @Component({
@@ -52,6 +54,7 @@ import {
     TealUIListComponent,
     TealUIImageInputComponent,
     TealUISelectComponent,
+    TealUIIconComponent,
   ],
   templateUrl: './financial-asset-form.component.html',
 })
@@ -65,11 +68,17 @@ export class FinancialAssetFormComponent implements OnChanges {
 
   canSubmit = output<boolean>();
 
+  syncAcquisitionAndMarketValue = input<boolean>(false);
+
   submitting = input<boolean>(false);
   asset = input.required<FinancialAssetItem | null>();
   units = input.required<{ value: number; text: string }[]>();
   checkAssetName = input.required<AssetNameCheckFunction>();
 
+  icon = computed(() => (this.asset()?.type ? (IconMap[this.asset()?.type] ?? 'monoFog') : 'monoFog'));
+  title = computed(() =>
+    this.asset()?.type ? `financialAssets.types.${this.asset().type}` : 'financialAssets.finAsset',
+  );
   errors = signal<Partial<Record<FinancialAssetsFormFields, string | null>>>({});
 
   showDangerZone = computed(() => {
@@ -135,23 +144,45 @@ export class FinancialAssetFormComponent implements OnChanges {
     if (this.asset()) {
       this.form.patchValue({
         ...this.asset(),
-        documents: this.asset().documents.edges.map((doc) => doc.node),
+        documents: this.asset()?.documents?.edges.map((doc) => doc.node) ?? [],
       });
     }
   }
 
-  async checkForm() {
-    const dirty = this.form.dirty;
-
-    const errors = await this.zConfig
+  validateForm() {
+    return this.zConfig
       .parseAsync(this.form.value)
       .then(() => [])
       .catch(({ errors }) => errors);
+  }
+
+  doSyncAcquisitionAndMarketValue() {
+    this.form.patchValue(
+      {
+        marketValue: this.form.get('acquisitionValue')?.value,
+      },
+      {
+        emitEvent: false,
+      },
+    );
+  }
+
+  async checkForm() {
+    if (this.syncAcquisitionAndMarketValue()) {
+      this.doSyncAcquisitionAndMarketValue();
+    }
+
+    const dirty = this.form.dirty;
+    const errors = await this.validateForm();
 
     const errorMap = errors.reduce(
       (acc, error) => {
-        const field = error.path[0] as FinancialAssetsFormFields;
-        acc[field] = this.translate.instant(error.message);
+        const field = error.path[0] as keyof FinancialAssetsFormFields;
+
+        acc[field] = this.translate.instant(`form.errors.${error.code}`, {
+          field: this.getLabel(field),
+        });
+
         return acc;
       },
       {} as Partial<Record<FinancialAssetsFormFields, string | null>>,

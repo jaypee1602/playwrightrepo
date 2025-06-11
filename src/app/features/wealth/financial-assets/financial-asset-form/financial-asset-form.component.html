@@ -1,8 +1,11 @@
 @if (form) {
   <form [formGroup]="form" class="tw-flex tw-flex-col tw-items-stretch tw-w-full tw-gap-y-4 tw-pb-4">
-    <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
-      <span translate>financialAssets.finAsset</span>
-    </p>
+    <div class="tw-flex tw-items-center tw-gap-2">
+      <tealui-icon [name]="icon()" class="!tw-h-6 !tw-w-6 !tw-fill-teal-grey-700" />
+      <p class="tw-m-0 tw-text-base tw-leading-0 tw-font-mediumtw-leading-normal">
+        <span translate>{{ title() }}</span>
+      </p>
+    </div>
 
     <div
       class="tw-pb-2 tw-gap-y-3 tw-flex tw-flex-col tw-items-stretch tw-w-full tw-border-solid tw-border-teal-grey-300 tw-border-t-0 tw-border-b tw-border-x-0 last:tw-border-b-0 empty:tw-hidden"
@@ -45,7 +48,7 @@
       }
     </div>
 
-    <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+    <p class="tw-m-0 tw-text-color-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
       <span translate>financialAssets.assetDetails</span>
     </p>
 
@@ -249,7 +252,7 @@
 
     @if (hasControl('documents')) {
       <div class="tw-pb-4 tw-gap-y-4 tw-grid tw-w-full empty:tw-hidden">
-        <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+        <p class="tw-m-0 tw-text-color-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
           <span translate>financialAssets.documents.documents</span>
         </p>
 
@@ -288,7 +291,7 @@
     }
 
     @if (hasControl('profilePicture')) {
-      <p class="tw-m-0 tw-text-color-primary-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
+      <p class="tw-m-0 tw-text-color-teal-900 tw-text-base tw-font-mediumtw-leading-normal">
         <span translate>financialAssets.profile_picture.profile_picture</span>
       </p>
 

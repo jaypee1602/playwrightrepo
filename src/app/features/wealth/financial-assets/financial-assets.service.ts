@@ -149,7 +149,7 @@ export class FinancialAssetsService {
       })
       .pipe(
         map(({ data, errors }) => {
-          if (errors?.length !== 0) return null;
+          if ((errors?.length ?? 0) !== 0) return null;
           const result = data[path];
           return result?.id;
         }),
@@ -167,7 +167,7 @@ export class FinancialAssetsService {
         },
       })
       .pipe(
-        map(({ errors }) => errors?.length !== 0),
+        map(({ errors }) => (errors?.length ?? 0) !== 0),
         catchError(() => of(false)),
       );
   }
@@ -212,7 +212,7 @@ export class FinancialAssetsService {
         },
       })
       .pipe(
-        map(({ errors }) => errors?.length !== 0),
+        map(({ errors }) => (errors?.length ?? 0) !== 0),
         catchError(() => of(false)),
       );
   }

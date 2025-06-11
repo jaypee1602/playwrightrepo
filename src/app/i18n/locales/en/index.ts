@@ -1,8 +1,10 @@
 import { accountSheets } from './account-sheets';
 import { actions } from './actions';
 import { financialAssets } from './financial-assets';
+import { form } from './form';
 
 export const en = {
+  form,
   messages: {
     nameAlreadyExists: 'The name already exists. Please choose a different name.',
   },

@@ -55,44 +55,44 @@ export const financialAssetsFormConfig = (
     [FinancialAssetTypeEnum.VEHICLE]: createFinancialAssetSchema(checkAssetName).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.YACHT]: createFinancialAssetSchema(checkAssetName).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.JEWELRY]: createFinancialAssetSchema(checkAssetName).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.PRECIOUS_METAL]: createFinancialAssetSchema(checkAssetName).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.ARTWORK]: createFinancialAssetSchema(checkAssetName).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.OTHER]: createFinancialAssetSchema(checkAssetName).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.REAL_ESTATE]: createFinancialAssetSchema(checkAssetName).extend({
       type: z.literal(FinancialAssetTypeEnum.REAL_ESTATE).describe('financialAssets.type'),
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       originalMortgageAmount: z
         .number()
         .nullable()
@@ -113,19 +113,19 @@ export const financialAssetsFormConfig = (
       name: z.string().min(1).describe('financialAssets.name'),
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.BANK_ACCOUNT]: createFinancialAssetSchema(checkAssetName).extend({
       provider: z.string().nullable().optional().describe('financialAssets.provider'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: createFinancialAssetSchema(checkAssetName).extend({
       provider: z.string().nullable().optional().describe('financialAssets.provider'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.purchasePrice'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.portfolioValue'),
+      marketValue: z.number().describe('financialAssets.portfolioValue'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: createFinancialAssetSchema(checkAssetName).extend({
@@ -144,7 +144,7 @@ export const financialAssetsFormConfig = (
     }),
     [FinancialAssetTypeEnum.PRIVATE_EQUITY]: createFinancialAssetSchema(checkAssetName).extend({
       shares: z.number().nullable().optional().describe('financialAssets.shares'),
-      marketValue: z.number().nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z.number().describe('financialAssets.marketValueEur'),
       acquisitionValue: z.number().nullable().optional().describe('financialAssets.capitalAmount'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.startDate'),
     }),
