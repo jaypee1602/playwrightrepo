@@ -45,6 +45,9 @@
       <span translate>views.matching.documentAssign.bookingAccount</span>
     </th>
     <td mat-cell *matCellDef="let element">
+      <span class="tw-font-medium">{{
+        element.node.journalEntries[0]?.debitPositions[0]?.bookingAccountId
+      }}</span>
       {{ element.node.journalEntries[0]?.debitPositions[0]?.bookingAccountId | accountName | async }}
     </td>
   </ng-container>
@@ -55,6 +58,9 @@
       <span translate>views.matching.documentAssign.counterAccount</span>
     </th>
     <td mat-cell *matCellDef="let element">
+      <span class="tw-font-medium">{{
+        element.node.journalEntries[0]?.creditPositions[0]?.bookingAccountId
+      }}</span>
       {{ element.node.journalEntries[0]?.creditPositions[0]?.bookingAccountId | accountName | async }}
     </td>
   </ng-container>
