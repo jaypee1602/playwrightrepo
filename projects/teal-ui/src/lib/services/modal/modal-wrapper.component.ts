@@ -218,7 +218,7 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     resolve: (value: Return | undefined) => void;
   } | null = null;
 
-  constructor(private hostRef: ElementRef<HTMLElement>) {}
+  constructor(private hostRef: ElementRef<HTMLElement>) { }
 
   get modalClass(): string {
     const options = this.options$.getValue();
@@ -360,18 +360,18 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
   }
 
   async onSubmit() {
+    let result;
+
     if (!this.componentInstance) {
       // When there is only a description without form, return true
-      this.resolve(true);
+      result = true;
     } else {
-      const result = await this.componentInstance.submit();
-      this.resolve(result);
+      // when there is a form, call the submit method
+      this.isEditing$.next(false);
+      this.isSubmiting$.next(true);
+      result = await this.componentInstance.submit();
+      this.isSubmiting$.next(false);
     }
-
-    this.isEditing$.next(false);
-    this.isSubmiting$.next(true);
-    const result = await this.componentInstance.submit();
-    this.isSubmiting$.next(false);
 
     this.resolve(result);
     this.cleanup();
