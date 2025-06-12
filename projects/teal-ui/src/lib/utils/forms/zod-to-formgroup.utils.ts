@@ -36,36 +36,10 @@ function convertZodValidatorsToAngular(
     validators.push(Validators.required);
   }
 
-  // String-Validierung
-  if (zodType instanceof z.ZodString) {
-    validators.push(Validators.required);
-  }
-
-  // Number-Validierung
-  if (zodType instanceof z.ZodNumber) {
-    validators.push(Validators.required);
-
-    if (zodType._def.checks) {
-      zodType._def.checks.forEach((check) => {
-        if (check.kind === 'min') {
-          validators.push(Validators.min(check.value));
-        }
-        if (check.kind === 'max') {
-          validators.push(Validators.max(check.value));
-        }
-      });
-    }
-  }
-
   // Array-Validierung
   if (zodType instanceof z.ZodArray) {
     const itemValidators = convertZodValidatorsToAngular(fb, zodType._def.type);
     validators.push(Validators.required, arrayValidator(itemValidators));
-  }
-
-  // Enum-Validierung
-  if (zodType instanceof z.ZodEnum) {
-    validators.push(Validators.required);
   }
 
   // Union-Validierung

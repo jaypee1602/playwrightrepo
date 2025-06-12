@@ -8,5 +8,6 @@ export const form = {
     invalid_url: 'Die URL ist ungültig',
     invalid_date: 'Das Datum ist ungültig',
     invalid_number: 'Die Zahl ist ungültig',
+    unique: 'Die Eingabe muss eindeutig sein und wird bereits verwendet',
   },
 };

@@ -157,14 +157,16 @@ export class FinancialAssetFormComponent implements OnChanges {
   }
 
   doSyncAcquisitionAndMarketValue() {
-    this.form.patchValue(
-      {
-        marketValue: this.form.get('acquisitionValue')?.value,
-      },
-      {
-        emitEvent: false,
-      },
-    );
+    if (this.form.get('acquisitionValue')?.value) {
+      this.form.patchValue(
+        {
+          marketValue: this.form.get('acquisitionValue')?.value,
+        },
+        {
+          emitEvent: false,
+        },
+      );
+    }
   }
 
   async checkForm() {
@@ -178,8 +180,10 @@ export class FinancialAssetFormComponent implements OnChanges {
     const errorMap = errors.reduce(
       (acc, error) => {
         const field = error.path[0] as keyof FinancialAssetsFormFields;
+        const translationKey =
+          error.code === 'custom' ? `form.errors.${error.message}` : `form.errors.${error.code}`;
 
-        acc[field] = this.translate.instant(`form.errors.${error.code}`, {
+        acc[field] = this.translate.instant(translationKey, {
           field: this.getLabel(field),
         });
 
