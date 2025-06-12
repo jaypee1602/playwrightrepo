@@ -17,10 +17,15 @@ import {
   archiveFinancialAssetMutation,
   createFinancialAssetArtworkMutation,
   createFinancialAssetBankAccountMutation,
+  createFinancialAssetCryptoCurrencyMutation,
+  createFinancialAssetInvestmentAccountMutation,
   createFinancialAssetJewelryMutation,
   createFinancialAssetLoanMutation,
+  createFinancialAssetOtherMutation,
   createFinancialAssetPreciousMetalMutation,
+  createFinancialAssetPrivateEquityMutation,
   createFinancialAssetRealEstateMutation,
+  createFinancialAssetRetirementProvisionMutation,
   createFinancialAssetVehicleMutation,
   createFinancialAssetYachtMutation,
   financialAssetNameCheckQuery,
@@ -29,20 +34,27 @@ import {
   updateFinancialAssetMutation,
 } from './financial-assets.queries';
 
+// This is required until graphql will provide a unified way to create financial assets
 const CREATE_QUERY_MAP: Record<FinancialAssetType, [string, TypedDocumentNode]> = {
   VEHICLE: ['createFinancialAssetVehicle', createFinancialAssetVehicleMutation],
   YACHT: ['createFinancialAssetYacht', createFinancialAssetYachtMutation],
   JEWELRY: ['createFinancialAssetJewelry', createFinancialAssetJewelryMutation],
   PRECIOUS_METAL: ['createFinancialAssetPreciousMetal', createFinancialAssetPreciousMetalMutation],
   ARTWORK: ['createFinancialAssetArtwork', createFinancialAssetArtworkMutation],
-  OTHER: ['createFinancialAssetArtwork', createFinancialAssetArtworkMutation],
+  OTHER: ['createFinancialAssetOther', createFinancialAssetOtherMutation],
   REAL_ESTATE: ['createFinancialAssetRealEstate', createFinancialAssetRealEstateMutation],
   LOAN: ['createFinancialAssetLoan', createFinancialAssetLoanMutation],
   BANK_ACCOUNT: ['createFinancialAssetBankAccount', createFinancialAssetBankAccountMutation],
-  INVESTMENT_ACCOUNT: ['createFinancialAssetBankAccount', createFinancialAssetBankAccountMutation],
-  CRYPTO_CURRENCY: ['createFinancialAssetBankAccount', createFinancialAssetBankAccountMutation],
-  RETIREMENT_PROVISION: ['createFinancialAssetBankAccount', createFinancialAssetBankAccountMutation],
-  PRIVATE_EQUITY: ['createFinancialAssetBankAccount', createFinancialAssetBankAccountMutation],
+  INVESTMENT_ACCOUNT: [
+    'createFinancialAssetInvestmentAccount',
+    createFinancialAssetInvestmentAccountMutation,
+  ],
+  CRYPTO_CURRENCY: ['createFinancialAssetCryptoCurrency', createFinancialAssetCryptoCurrencyMutation],
+  RETIREMENT_PROVISION: [
+    'createFinancialAssetRetirementProvision',
+    createFinancialAssetRetirementProvisionMutation,
+  ],
+  PRIVATE_EQUITY: ['createFinancialAssetPrivateEquity', createFinancialAssetPrivateEquityMutation],
 };
 
 @Injectable({
@@ -135,6 +147,7 @@ export class FinancialAssetsService {
 
   createItem(type: FinancialAssetType, data: FinancialAssetCreateData): Observable<number> {
     const [path, mutation] = CREATE_QUERY_MAP[type];
+
     return this.apollo
       .mutate({
         mutation,
@@ -143,7 +156,7 @@ export class FinancialAssetsService {
             ...data,
             acquisitionDate: data.acquisitionDate
               ? formatISO(new Date(data.acquisitionDate), { representation: 'date' })
-              : null,
+              : undefined,
           },
         },
       })

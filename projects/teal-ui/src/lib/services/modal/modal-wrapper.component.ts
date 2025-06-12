@@ -99,6 +99,7 @@ type Return = unknown;
             </tealui-popover>
           }
           <tealui-button
+            data-cy="button_modal_header_close"
             class="-tw-mr-1"
             color="secondary"
             ghost="true"
@@ -122,6 +123,7 @@ type Return = unknown;
             (showEdit$ | async) !== true
           ) {
             <tealui-button
+              data-cy="button_modal_close"
               color="secondary"
               ghost="true"
               [size]="isLargeModal ? 'large' : 'medium'"
@@ -133,6 +135,7 @@ type Return = unknown;
 
           @if ((isEditing$ | async) === true) {
             <tealui-button
+              data-cy="button_modal_cancel_edit"
               color="secondary"
               ghost="true"
               [size]="isLargeModal ? 'large' : 'medium'"
@@ -144,6 +147,7 @@ type Return = unknown;
 
           @if ((showEdit$ | async) === true && (isEditing$ | async) !== true) {
             <tealui-button
+              data-cy="button_modal_edit"
               color="secondary"
               icon="monoEdit"
               [disabled]="(isEditEnabled$ | async) !== true"
@@ -157,6 +161,7 @@ type Return = unknown;
 
           @if ((showSubmit && (showEdit$ | async) !== true) || (isEditing$ | async) === true) {
             <tealui-button
+              data-cy="button_modal_submit"
               [color]="(options$ | async)?.color"
               [disabled]="(isSubmitEnabled$ | async) !== true"
               [loading]="(isSubmiting$ | async) === true"
@@ -355,18 +360,18 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
   }
 
   async onSubmit() {
+    let result;
+
     if (!this.componentInstance) {
       // When there is only a description without form, return true
-      this.resolve(true);
+      result = true;
     } else {
-      const result = await this.componentInstance.submit();
-      this.resolve(result);
+      // when there is a form, call the submit method
+      this.isEditing$.next(false);
+      this.isSubmiting$.next(true);
+      result = await this.componentInstance.submit();
+      this.isSubmiting$.next(false);
     }
-
-    this.isEditing$.next(false);
-    this.isSubmiting$.next(true);
-    const result = await this.componentInstance.submit();
-    this.isSubmiting$.next(false);
 
     this.resolve(result);
     this.cleanup();

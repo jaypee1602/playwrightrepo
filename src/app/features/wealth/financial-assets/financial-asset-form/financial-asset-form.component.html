@@ -14,6 +14,7 @@
         <tealui-input
           type="text"
           formControlName="name"
+          name="name"
           [required]="isRequired('name')"
           [label]="getLabel('name')"
           [error]="getError('name')"
@@ -25,6 +26,7 @@
         <tealui-input
           type="text"
           formControlName="location"
+          name="location"
           [required]="isRequired('location')"
           [label]="getLabel('location')"
           [error]="getError('location')"
@@ -58,6 +60,7 @@
       @if (hasControl('acquisitionValue')) {
         <tealui-input
           type="number"
+          name="acquisitionValue"
           trailing="€"
           formControlName="acquisitionValue"
           [required]="isRequired('acquisitionValue')"
@@ -71,6 +74,7 @@
         <tealui-input
           type="number"
           trailing="€"
+          name="marketValue"
           formControlName="marketValue"
           [required]="isRequired('marketValue')"
           [label]="getLabel('marketValue')"
@@ -82,6 +86,7 @@
       @if (hasControl('acquisitionDate')) {
         <tealui-date-input
           formControlName="acquisitionDate"
+          name="acquisitionDate"
           [required]="isRequired('acquisitionDate')"
           [label]="getLabel('acquisitionDate')"
           [error]="getError('acquisitionDate')"
@@ -93,6 +98,7 @@
         <tealui-input
           type="text"
           formControlName="wallet"
+          name="wallet"
           [required]="isRequired('wallet')"
           [label]="getLabel('wallet')"
           [error]="getError('wallet')"
@@ -105,6 +111,7 @@
           type="number"
           trailing="€"
           formControlName="tokenValue"
+          name="tokenValue"
           [required]="isRequired('tokenValue')"
           [label]="getLabel('tokenValue')"
           [error]="getError('tokenValue')"
@@ -116,6 +123,7 @@
         <tealui-input
           type="number"
           formControlName="tokenAmount"
+          name="tokenAmount"
           [required]="isRequired('tokenAmount')"
           [label]="getLabel('tokenAmount')"
           [error]="getError('tokenAmount')"
@@ -127,6 +135,7 @@
         <tealui-input
           type="number"
           formControlName="maturityBenefit"
+          name="maturityBenefit"
           [required]="isRequired('maturityBenefit')"
           [label]="getLabel('maturityBenefit')"
           [error]="getError('maturityBenefit')"
@@ -139,6 +148,7 @@
           type="number"
           trailing="€"
           formControlName="repurchaseValue"
+          name="repurchaseValue"
           [required]="isRequired('repurchaseValue')"
           [label]="getLabel('repurchaseValue')"
           [error]="getError('repurchaseValue')"
@@ -150,6 +160,7 @@
         <tealui-input
           type="number"
           formControlName="yearOfConstruction"
+          name="yearOfConstruction"
           [required]="isRequired('yearOfConstruction')"
           [label]="getLabel('yearOfConstruction')"
           [error]="getError('yearOfConstruction')"
@@ -162,6 +173,7 @@
           type="number"
           trailing="m²"
           formControlName="surfaceArea"
+          name="surfaceArea"
           [required]="isRequired('surfaceArea')"
           [label]="getLabel('surfaceArea')"
           [error]="getError('surfaceArea')"
@@ -173,6 +185,7 @@
         <tealui-input
           type="number"
           formControlName="numberOfResidentialUnits"
+          name="numberOfResidentialUnits"
           [required]="isRequired('numberOfResidentialUnits')"
           [label]="getLabel('numberOfResidentialUnits')"
           [error]="getError('numberOfResidentialUnits')"
@@ -184,6 +197,7 @@
         <tealui-input
           type="text"
           formControlName="provider"
+          name="provider"
           [required]="isRequired('provider')"
           [label]="getLabel('provider')"
           [error]="getError('provider')"
@@ -195,6 +209,7 @@
         <tealui-input
           type="number"
           formControlName="shares"
+          name="shares"
           [required]="isRequired('shares')"
           [label]="getLabel('shares')"
           [error]="getError('shares')"
@@ -206,6 +221,7 @@
         <tealui-input
           type="number"
           formControlName="originalMortgageAmount"
+          name="originalMortgageAmount"
           [required]="isRequired('originalMortgageAmount')"
           [label]="getLabel('originalMortgageAmount')"
           [error]="getError('originalMortgageAmount')"
@@ -217,6 +233,7 @@
         <tealui-input
           type="number"
           formControlName="currentLoanBalance"
+          name="currentLoanBalance"
           [required]="isRequired('currentLoanBalance')"
           [label]="getLabel('currentLoanBalance')"
           [error]="getError('currentLoanBalance')"
@@ -228,6 +245,7 @@
         <tealui-input
           type="number"
           formControlName="freeMortgageLien"
+          name="freeMortgageLien"
           [required]="isRequired('freeMortgageLien')"
           [label]="getLabel('freeMortgageLien')"
           [error]="getError('freeMortgageLien')"
@@ -241,6 +259,7 @@
         <tealui-input
           type="text"
           formControlName="notes"
+          name="notes"
           [multiline]="true"
           [required]="isRequired('notes')"
           [label]="getLabel('notes')"

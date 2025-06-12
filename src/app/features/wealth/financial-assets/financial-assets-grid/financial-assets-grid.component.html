@@ -70,6 +70,7 @@
     [disabled]="(showLoading$ | async) === true || addActive === true"
     icon="monoAdd"
     (click)="add()"
+    data-cy="button_add_financial-assets"
   >
     <span translate>financialAssets.addAsset</span>
   </tealui-button>
