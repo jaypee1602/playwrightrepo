@@ -168,7 +168,13 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
       .omitBy((value) => value === null)
       .value();
 
-    await firstValueFrom(this.service.updateItem(sanitizedData));
+    const res = await firstValueFrom(this.service.updateItem(sanitizedData));
+
+    if (!res) {
+      this.error$.next(new Error('Failed to update financial asset'));
+      this.submitting.set(false);
+      return false;
+    }
 
     // Handle documents upload
     if (documents_upload.length > 0) {
@@ -197,5 +203,9 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
     this.submitting.set(false);
 
     return true;
+  }
+
+  async deleteDocument(documentId: number) {
+    await firstValueFrom(this.uploadService.deleteFile(documentId.toString()));
   }
 }

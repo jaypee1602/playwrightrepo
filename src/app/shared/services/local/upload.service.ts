@@ -38,6 +38,21 @@ export class UploadService {
     private translateService: TranslateService,
   ) {}
 
+  public deleteFile(fileId: string): Observable<void> {
+    const token = this.authService.decodedAccessToken || this.storeService.retrieve();
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+
+    const url = `${environment.api().filesApi}/${fileId}`;
+    return this.http.delete(url, { headers }).pipe(
+      catchError((error) => {
+        return of(error);
+      }),
+      shareReplay(1),
+    );
+  }
+
   private uploadFile(data: UploadFileData): Observable<UploadFileData> {
     const { file, infoUnitCreateDTO } = data;
 

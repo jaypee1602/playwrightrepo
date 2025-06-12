@@ -373,8 +373,10 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
       this.isSubmiting$.next(false);
     }
 
-    this.resolve(result);
-    this.cleanup();
+    if (result) {
+      this.resolve(result);
+      this.cleanup();
+    }
   }
 
   async onEdit() {

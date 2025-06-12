@@ -281,9 +281,9 @@
           [items]="documents"
           [emptyText]="'financialAssets.documents.empty' | translate"
           [emptyDescription]="'financialAssets.documents.empty_description' | translate"
+          [disabled]="submitting()"
           (itemDeleted)="documentDeleted($event)"
           (itemSelected)="documentSelected($event)"
-          [disabled]="submitting()"
         />
 
         <input

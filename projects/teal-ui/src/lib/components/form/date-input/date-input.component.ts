@@ -262,7 +262,9 @@ export class TealUIDateInputComponent implements ControlValueAccessor, AfterView
   constructor() {
     effect(
       () => {
-        const _value = this.value();
+        let _value = this.value();
+        _value =
+          typeof _value === 'string' ? parseValue(_value, this.range(), this.maxGranularity()) : _value;
         const formatted = formatValue(_value, this.locale(), this.range(), this.maxGranularity());
         this.setInput(formatted);
       },

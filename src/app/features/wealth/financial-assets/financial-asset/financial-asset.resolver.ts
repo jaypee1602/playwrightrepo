@@ -31,7 +31,7 @@ export class FinancialAssetComponentResolver implements Resolve<TealUIModalOptio
         const error = errors && errors.length > 0 ? errors[0] : undefined;
 
         const options: TealUIModalOptions<Data> = {
-          title: this.translate.instant(`financialAssets.types.${asset.type}`),
+          title: asset.name,
           closeLabel: this.translate.instant('actions.close'),
           submitLabel: this.translate.instant('actions.save'),
           editLabel: this.translate.instant('actions.edit'),
