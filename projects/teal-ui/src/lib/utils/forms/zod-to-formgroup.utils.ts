@@ -32,17 +32,13 @@ function convertZodValidatorsToAngular(
 ): Validators[] | FormGroup {
   const validators: Validators[] = [];
 
+  if (zodType instanceof z.ZodOptional == false && zodType instanceof z.ZodNullable == false) {
+    validators.push(Validators.required);
+  }
+
   // String-Validierung
   if (zodType instanceof z.ZodString) {
     validators.push(Validators.required);
-
-    // if (zodType._def.minLength) {
-    //     validators.push(Validators.minLength(zodType._def.minLength.value));
-    // }
-
-    // if (zodType._def.maxLength) {
-    //     validators.push(Validators.maxLength(zodType._def.maxLength.value));
-    // }
   }
 
   // Number-Validierung
