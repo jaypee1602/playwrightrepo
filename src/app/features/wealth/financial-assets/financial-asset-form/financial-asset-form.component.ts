@@ -259,7 +259,7 @@ export class FinancialAssetFormComponent implements OnChanges {
         description: '',
         icon: 'monoDocument',
         disabled: false,
-        canDelete: true,
+        canDelete: false,
       });
     }
 

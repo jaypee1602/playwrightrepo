@@ -15,15 +15,13 @@
         </p>
       }
     </div>
-    @if (showDocumentsButton) {
-      <tealui-button
-        ghost="true"
-        color="secondary"
-        class="icon-only"
-        icon="monoDocument"
-        (click)="showDocuments($event)"
-      />
-    }
+    <tealui-button
+      ghost="true"
+      color="secondary"
+      class="icon-only"
+      icon="monoDocument"
+      (click)="showDocuments($event)"
+    />
   </div>
   <tealui-image-input [value]="image()" [readonly]="true" [ghost]="true" />
   <div class="">
@@ -37,6 +35,8 @@
       <div class="tw-py-1">
         <tealui-trend positive="UP" [trend]="marketValueTrend().trend" [text]="marketValueTrend().text" />
       </div>
+    } @else {
+      <div class="tw-py-1 tw-h-6"></div>
     }
   </div>
 </div>

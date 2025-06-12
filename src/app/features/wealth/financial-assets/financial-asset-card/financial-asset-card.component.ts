@@ -91,7 +91,19 @@ export class FinancialAssetCardComponent {
     return hasLocation;
   });
 
-  protected showTrend = computed(() => true);
+  protected showTrend = computed(() => {
+    const type = this.financialAsset().type;
+    const hasMarketValue =
+      this.financialAsset().marketValue !== undefined && this.financialAsset().marketValue !== null;
+    const hasAcquisitionValue =
+      this.financialAsset().acquisitionValue !== undefined && this.financialAsset().acquisitionValue !== null;
+    return (
+      type !== FinancialAssetTypeEnum.BANK_ACCOUNT &&
+      type !== FinancialAssetTypeEnum.LOAN &&
+      hasMarketValue &&
+      hasAcquisitionValue
+    );
+  });
 
   protected marketTitle = computed(() => {
     const type = this.assetType();
@@ -213,9 +225,5 @@ export class FinancialAssetCardComponent {
     e.stopPropagation();
     e.preventDefault();
     this.documents.emit(this.financialAsset().id);
-  }
-
-  get showDocumentsButton(): boolean {
-    return this.financialAsset()?.documents?.edges && this.financialAsset().documents.edges.length > 0;
   }
 }

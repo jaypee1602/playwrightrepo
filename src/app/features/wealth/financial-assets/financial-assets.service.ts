@@ -4,7 +4,7 @@ import { DocumentCategory, PageType } from '@app/shared/grapql/graphql-types';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { FinancialAssetType } from '@app/shared/models';
 import { Apollo, TypedDocumentNode } from 'apollo-angular';
-import { formatISO } from 'date-fns';
+import { formatISO, parseISO } from 'date-fns';
 import { catchError, map, Observable, of, shareReplay } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
@@ -139,24 +139,33 @@ export class FinancialAssetsService {
           return {
             hasError: false,
             errors: undefined,
-            data: data.financialAsset ?? null,
+            data: data.financialAsset
+              ? {
+                  ...data.financialAsset,
+                  acquisitionDate: data.financialAsset.acquisitionDate
+                    ? parseISO(data.financialAsset.acquisitionDate)
+                    : null,
+                }
+              : null,
           };
         }),
       );
   }
 
+  private prepareAcquisitionDate(acquisitionDate: Date | string | undefined): string | undefined {
+    if (!acquisitionDate) return undefined;
+    return formatISO(new Date(acquisitionDate), { representation: 'date' });
+  }
+
   createItem(type: FinancialAssetType, data: FinancialAssetCreateData): Observable<number> {
     const [path, mutation] = CREATE_QUERY_MAP[type];
-
     return this.apollo
       .mutate({
         mutation,
         variables: {
           input: {
             ...data,
-            acquisitionDate: data.acquisitionDate
-              ? formatISO(new Date(data.acquisitionDate), { representation: 'date' })
-              : undefined,
+            acquisitionDate: this.prepareAcquisitionDate(data.acquisitionDate),
           },
         },
       })
@@ -176,6 +185,7 @@ export class FinancialAssetsService {
         variables: {
           input: {
             ...data,
+            acquisitionDate: this.prepareAcquisitionDate(data.acquisitionDate),
           },
         },
       })
