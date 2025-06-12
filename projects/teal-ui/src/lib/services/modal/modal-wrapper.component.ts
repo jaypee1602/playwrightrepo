@@ -218,7 +218,7 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
     resolve: (value: Return | undefined) => void;
   } | null = null;
 
-  constructor(private hostRef: ElementRef<HTMLElement>) { }
+  constructor(private hostRef: ElementRef<HTMLElement>) {}
 
   get modalClass(): string {
     const options = this.options$.getValue();
