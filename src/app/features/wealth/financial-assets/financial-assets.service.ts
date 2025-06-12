@@ -190,7 +190,10 @@ export class FinancialAssetsService {
         },
       })
       .pipe(
-        map(({ errors }) => (errors?.length ?? 0) !== 0),
+        map(({ errors }) => {
+          if (errors === undefined) return true;
+          return (errors?.length ?? 0) === 0;
+        }),
         catchError(() => of(false)),
       );
   }
@@ -235,7 +238,10 @@ export class FinancialAssetsService {
         },
       })
       .pipe(
-        map(({ errors }) => (errors?.length ?? 0) !== 0),
+        map(({ errors }) => {
+          if (errors === undefined) return true;
+          return (errors?.length ?? 0) === 0;
+        }),
         catchError(() => of(false)),
       );
   }
