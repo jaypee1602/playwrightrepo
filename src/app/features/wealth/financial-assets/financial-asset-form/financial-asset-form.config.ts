@@ -60,7 +60,12 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.YACHT]: createFinancialAssetSchema(
@@ -69,7 +74,12 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.JEWELRY]: createFinancialAssetSchema(
@@ -78,7 +88,12 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.PRECIOUS_METAL]: createFinancialAssetSchema(
@@ -87,7 +102,12 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.ARTWORK]: createFinancialAssetSchema(
@@ -96,7 +116,12 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.OTHER]: createFinancialAssetSchema(
@@ -105,7 +130,12 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.REAL_ESTATE]: createFinancialAssetSchema(
@@ -115,15 +145,35 @@ export const financialAssetsFormConfig = (
       type: z.literal(FinancialAssetTypeEnum.REAL_ESTATE).describe('financialAssets.type'),
       location: z.string().nullable().optional().describe('financialAssets.location'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       originalMortgageAmount: z
         .number()
         .nullable()
         .optional()
         .describe('financialAssets.originalMortgageAmount'),
-      currentLoanBalance: z.number().max(2147483647).nullable().optional().describe('financialAssets.currentLoanBalance'),
-      freeMortgageLien: z.number().max(2147483647).nullable().optional().describe('financialAssets.freeMortgageLien'),
-      yearOfConstruction: z.number().max(2147483647).nullable().optional().describe('financialAssets.yearOfConstruction'),
+      currentLoanBalance: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.currentLoanBalance'),
+      freeMortgageLien: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.freeMortgageLien'),
+      yearOfConstruction: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.yearOfConstruction'),
       surfaceArea: z.number().max(2147483647).nullable().optional().describe('financialAssets.surfaceArea'),
       numberOfResidentialUnits: z
         .number()
@@ -171,8 +221,18 @@ export const financialAssetsFormConfig = (
       provider: z.string().nullable().optional().describe('financialAssets.provider'),
       marketValue: z.number().max(2147483647).describe('financialAssets.marketValueEur'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.sumOfPayments'),
-      maturityBenefit: z.number().max(2147483647).nullable().optional().describe('financialAssets.maturityBenefit'),
-      repurchaseValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.repurchaseValue'),
+      maturityBenefit: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.maturityBenefit'),
+      repurchaseValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.repurchaseValue'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.startDate'),
     }),
     [FinancialAssetTypeEnum.PRIVATE_EQUITY]: createFinancialAssetSchema(
@@ -180,7 +240,12 @@ export const financialAssetsFormConfig = (
       checkAssetName,
     ).extend({
       shares: z.number().max(2147483647).nullable().optional().describe('financialAssets.shares'),
-      marketValue: z.number().max(2147483647).nullable().optional().describe('financialAssets.marketValueEur'),
+      marketValue: z
+        .number()
+        .max(2147483647)
+        .nullable()
+        .optional()
+        .describe('financialAssets.marketValueEur'),
       acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.capitalAmount'),
       acquisitionDate: z.date().nullable().optional().describe('financialAssets.startDate'),
       location: z.string().nullable().optional().describe('financialAssets.location'),
