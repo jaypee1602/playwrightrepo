@@ -76,9 +76,6 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           [attr.aria-errormessage]="attrAriaErrorMessage()"
           (blur)="formatInput($event)"
           (input)="onInput()"
-          (keydown.enter)="formatInput($event)"
-          (keydown.arrowup)="arrowUp($event)"
-          (keydown.arrowdown)="arrowDown($event)"
         ></textarea>
       } @else {
         <input
@@ -448,7 +445,9 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       const _value = value
         .replace(new RegExp(`\\${groupSeparator}`, 'g'), '')
         .replace(new RegExp(`\\${decimalSeparator}`, 'g'), '.');
-      return Number(_value);
+      const number = Number(_value);
+      const fac = Math.pow(10, this.minimumFractionDigits());
+      return Math.round(number * fac) / fac;
     }
 
     if (this.type() === 'iban') {
