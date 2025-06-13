@@ -1,16 +1,5 @@
 <tealui-image-input [value]="image()" [readonly]="true" [ghost]="true" />
 <div class="tw-grid tw-grid-cols-2 tw-gap-4 tw-pb-2">
-  @if (hasValue('name')) {
-    <div class="">
-      <p class="tw-m-0 tw-p-0 tw-text-teal-grey-800 tw-text-xs tw-font-medium tw-leading-none">
-        {{ getLabel('name') }}
-      </p>
-      <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('name') }}
-      </p>
-    </div>
-  }
-
   @if (hasValue('location')) {
     <div class="">
       <p class="tw-m-0 tw-p-0 tw-text-teal-grey-800 tw-text-xs tw-font-medium tw-leading-none">

@@ -6,11 +6,15 @@
       [class.!tw-self-start]="hasLocation()"
     />
     <div class="tw-flex-1">
-      <p class="tw-text-teal-900 tw-text-ellipsis tw-text-xl tw-font-medium tw-leading-7 tw-p-0 tw-m-0">
+      <p
+        class="tw-text-teal-900 tw-text-ellipsis tw-text-xl tw-font-medium tw-leading-7 tw-p-0 tw-m-0 tw-max-w-56 tw-truncate"
+      >
         {{ financialAsset().name }}
       </p>
       @if (hasLocation()) {
-        <p class="tw-text-teal-grey-700 tw-text-ellipsis tw-text-xs tw-leading-4 tw-p-0 tw-m-0">
+        <p
+          class="tw-text-teal-grey-700 tw-text-ellipsis tw-text-xs tw-leading-4 tw-p-0 tw-m-0 tw-max-w-60 tw-truncate"
+        >
           {{ financialAsset().location }}
         </p>
       }

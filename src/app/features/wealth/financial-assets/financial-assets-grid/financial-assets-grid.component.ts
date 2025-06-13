@@ -140,9 +140,10 @@ export class FinancialAssetsGridComponent {
         filter((event) => event instanceof NavigationEnd),
       )
       .subscribe((event: NavigationEnd) => {
+        const changed = history.state?.changed;
         const urlAfterRedirects = event.urlAfterRedirects;
         const urlWithoutQueryParams = urlAfterRedirects.split('?')[0];
-        if (urlWithoutQueryParams === '/wealth/financial-assets') {
+        if (changed === true && urlWithoutQueryParams === '/wealth/financial-assets') {
           this.reload$.next(this.reload$.value + 1);
         }
       });
@@ -270,7 +271,10 @@ export class FinancialAssetsGridComponent {
     const queryParams = this.queryParameter.getParams();
     this.router.navigate(['wealth', 'financial-assets', 'add'], {
       queryParams,
-      state: { referer: this.router.url },
+      state: {
+        referer: this.router.url,
+        changed: false, // to avoid modal result from previous modal
+      },
     });
   }
 
