@@ -10,6 +10,31 @@ export type FinancialAssetsFormConfig = Partial<
 
 export type AssetNameCheckFunction = (name: string) => Promise<boolean>;
 
+const optionalInt = (description: string) =>
+  z
+    .number()
+    .int()
+    .max(2147483647)
+    .or(z.string().transform((val) => (val === '' ? null : val)))
+    .nullable()
+    .optional()
+    .describe(description);
+
+const optionalFloat = (description: string) =>
+  z
+    .number()
+    .max(2147483647)
+    .or(z.string().transform((val) => (val === '' ? null : val)))
+    .nullable()
+    .optional()
+    .describe(description);
+
+const requiredFloat = (description: string) => z.number().max(2147483647).describe(description);
+
+const optionalString = (description: string) => z.string().nullable().optional().describe(description);
+
+const optionalDate = (description: string) => z.date().nullable().optional().describe(description);
+
 /**
  * Warning
  * If something is changed here, remember that it will then apply to all asset types.
@@ -46,7 +71,7 @@ const createFinancialAssetSchema = (type: FinancialAssetTypeEnum, checkAssetName
         message: 'unique',
       })
       .describe('financialAssets.name'),
-    notes: z.string().nullable().optional().describe('financialAssets.notes'),
+    notes: optionalString('financialAssets.notes'),
   });
 
 export const financialAssetsFormConfig = (
@@ -58,197 +83,124 @@ export const financialAssetsFormConfig = (
       FinancialAssetTypeEnum.VEHICLE,
       checkAssetName,
     ).extend({
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.YACHT]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.YACHT,
       checkAssetName,
     ).extend({
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.JEWELRY]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.JEWELRY,
       checkAssetName,
     ).extend({
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.PRECIOUS_METAL]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.PRECIOUS_METAL,
       checkAssetName,
     ).extend({
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.ARTWORK]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.ARTWORK,
       checkAssetName,
     ).extend({
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.OTHER]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.OTHER,
       checkAssetName,
     ).extend({
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.REAL_ESTATE]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.REAL_ESTATE,
       checkAssetName,
     ).extend({
       type: z.literal(FinancialAssetTypeEnum.REAL_ESTATE).describe('financialAssets.type'),
-      location: z.string().nullable().optional().describe('financialAssets.location'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      originalMortgageAmount: z
-        .number()
-        .nullable()
-        .optional()
-        .describe('financialAssets.originalMortgageAmount'),
-      currentLoanBalance: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.currentLoanBalance'),
-      freeMortgageLien: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.freeMortgageLien'),
-      yearOfConstruction: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.yearOfConstruction'),
-      surfaceArea: z.number().max(2147483647).nullable().optional().describe('financialAssets.surfaceArea'),
-      numberOfResidentialUnits: z
-        .number()
-        .nullable()
-        .optional()
-        .describe('financialAssets.numberOfResidentialUnits'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      location: optionalString('financialAssets.location'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      originalMortgageAmount: optionalFloat('financialAssets.originalMortgageAmount'),
+      currentLoanBalance: optionalFloat('financialAssets.currentLoanBalance'),
+      freeMortgageLien: optionalFloat('financialAssets.freeMortgageLien'),
+      yearOfConstruction: optionalInt('financialAssets.yearOfConstruction'),
+      surfaceArea: optionalInt('financialAssets.surfaceArea'),
+      numberOfResidentialUnits: optionalInt('financialAssets.numberOfResidentialUnits'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.LOAN]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.LOAN,
       checkAssetName,
     ).extend({
-      provider: z.string().nullable().optional().describe('financialAssets.provider'),
-      marketValue: z.number().max(2147483647).describe('financialAssets.marketValueEur'),
+      provider: optionalString('financialAssets.provider'),
+      marketValue: requiredFloat('financialAssets.marketValueEur'),
     }),
     [FinancialAssetTypeEnum.BANK_ACCOUNT]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.BANK_ACCOUNT,
       checkAssetName,
     ).extend({
-      provider: z.string().nullable().optional().describe('financialAssets.provider'),
-      marketValue: z.number().max(2147483647).describe('financialAssets.marketValueEur'),
+      provider: optionalString('financialAssets.provider'),
+      marketValue: requiredFloat('financialAssets.marketValueEur'),
     }),
     [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
       checkAssetName,
     ).extend({
-      provider: z.string().nullable().optional().describe('financialAssets.provider'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.purchasePrice'),
-      marketValue: z.number().max(2147483647).min(0).describe('financialAssets.portfolioValue'),
+      provider: optionalString('financialAssets.provider'),
+      acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
+      marketValue: requiredFloat('financialAssets.portfolioValue'),
     }),
     [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.CRYPTO_CURRENCY,
       checkAssetName,
     ).extend({
-      wallet: z.string().nullable().optional().describe('financialAssets.cryptoWallet'),
-      tokenValue: z.number().max(2147483647).describe('financialAssets.tokenValue'),
-      tokenAmount: z.number().max(2147483647).describe('financialAssets.tokenAmount'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.investedAmount'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.purchaseDate'),
+      wallet: optionalString('financialAssets.cryptoWallet'),
+      tokenValue: requiredFloat('financialAssets.tokenValue'),
+      tokenAmount: requiredFloat('financialAssets.tokenAmount'),
+      acquisitionValue: requiredFloat('financialAssets.investedAmount'),
+      acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.RETIREMENT_PROVISION,
       checkAssetName,
     ).extend({
-      provider: z.string().nullable().optional().describe('financialAssets.provider'),
-      marketValue: z.number().max(2147483647).describe('financialAssets.marketValueEur'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.sumOfPayments'),
-      maturityBenefit: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.maturityBenefit'),
-      repurchaseValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.repurchaseValue'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.startDate'),
+      provider: optionalString('financialAssets.provider'),
+      marketValue: requiredFloat('financialAssets.marketValueEur'),
+      acquisitionValue: requiredFloat('financialAssets.sumOfPayments'),
+      maturityBenefit: optionalFloat('financialAssets.maturityBenefit'),
+      repurchaseValue: optionalFloat('financialAssets.repurchaseValue'),
+      acquisitionDate: optionalDate('financialAssets.startDate'),
     }),
     [FinancialAssetTypeEnum.PRIVATE_EQUITY]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.PRIVATE_EQUITY,
       checkAssetName,
     ).extend({
       shares: z.number().max(2147483647).nullable().optional().describe('financialAssets.shares'),
-      marketValue: z
-        .number()
-        .max(2147483647)
-        .nullable()
-        .optional()
-        .describe('financialAssets.marketValueEur'),
-      acquisitionValue: z.number().max(2147483647).min(0).describe('financialAssets.capitalAmount'),
-      acquisitionDate: z.date().nullable().optional().describe('financialAssets.startDate'),
-      location: z.string().nullable().optional().describe('financialAssets.location'),
+      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      acquisitionValue: requiredFloat('financialAssets.capitalAmount'),
+      acquisitionDate: optionalDate('financialAssets.startDate'),
+      location: optionalString('financialAssets.location'),
     }),
   };
 

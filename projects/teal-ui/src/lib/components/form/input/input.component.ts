@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -195,6 +196,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
 
   /** Step size for numeric input increment/decrement. */
   step = input<number>(1);
+
+  /**  */
+  showThousandsSeparator = input(true, {
+    transform: booleanAttribute,
+  });
 
   /** Minimum number of decimal places to display. */
   minimumFractionDigits = input<number>(2);
@@ -498,7 +504,16 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   }
 
   private formatNumber(value: number): string {
-    const formatted = this.formatter.format(value);
+    let formatted = this.formatter.format(value);
+
+    if (!this.showThousandsSeparator()) {
+      // Remove thousands separator if not needed
+      const parts = formatted.split(
+        this.formatter.formatToParts(1234567.89).find((p) => p.type === 'group')?.value || ',',
+      );
+      formatted = parts.join('');
+    }
+
     return formatted;
   }
 }

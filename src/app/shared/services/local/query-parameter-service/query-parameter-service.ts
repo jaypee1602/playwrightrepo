@@ -54,12 +54,13 @@ export class QueryParameterService<T extends Params> {
    * @param key {string} The query parameter key
    * @param value {QueryParameter | QueryParameter[]} The query parameter value
    */
-  setParam(key: keyof T, value: QueryParameter | QueryParameter[]): void {
+  setParam(key: keyof T, value: QueryParameter | QueryParameter[], state?: unknown): void {
     this.router.navigate([], {
       queryParams: {
         [key]: value,
       },
       queryParamsHandling: 'merge',
+      state,
     });
   }
 

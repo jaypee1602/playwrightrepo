@@ -1,16 +1,16 @@
+import { DocumentCategory } from '@app/shared/grapql/graphql-types';
+import {
+  FinancialAssetSearchInput,
+  PageContext,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { gql, TypedDocumentNode } from 'apollo-angular';
 import {
   FinancialAssetCreateItem,
   FinancialAssetCreateResponse,
   FinancialAssetItem,
   FinancialAssetOverviewItems,
-  FinancialAssetUpdateItem,
+  FinancialAssetUpdateData,
 } from './financial-assets.interface';
-import {
-  FinancialAssetSearchInput,
-  PageContext,
-} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
-import { DocumentCategory } from '@app/shared/grapql/graphql-types';
 
 export const financialAssetsQuery: TypedDocumentNode<
   { financialAssets: FinancialAssetOverviewItems },
@@ -361,7 +361,7 @@ export const createFinancialAssetOtherMutation: TypedDocumentNode<
 
 export const updateFinancialAssetMutation: TypedDocumentNode<
   { updateFinancialAsset: FinancialAssetItem },
-  { input: FinancialAssetUpdateItem }
+  { input: FinancialAssetUpdateData }
 > = gql`
   mutation updateFinancialAsset($input: FinancialAssetUpdateInput!) {
     updateFinancialAsset(input: $input) {

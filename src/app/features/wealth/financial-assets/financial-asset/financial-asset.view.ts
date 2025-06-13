@@ -124,11 +124,15 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
   );
 
   edit() {
-    this.queryParameter.setParam('edit', true);
+    this.queryParameter.setParam('edit', true, {
+      changed: false,
+    });
   }
 
   stopEdit() {
-    this.queryParameter.setParam('edit', false);
+    this.queryParameter.setParam('edit', false, {
+      changed: false,
+    });
   }
 
   async archive() {
@@ -138,7 +142,12 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
       ...this.route.snapshot.queryParams,
       edit: undefined,
     };
-    this.router.navigate(['/wealth/financial-assets'], { relativeTo: this.route, queryParams });
+
+    this.router.navigate(['/wealth/financial-assets'], {
+      relativeTo: this.route,
+      queryParams,
+      state: { changed: true },
+    });
   }
 
   /**
@@ -182,9 +191,9 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
         skipRedirect: true,
         files: documents_upload,
         infoUnitCreateDTO: {
-          financialAssetId: value.id,
+          financialAssetId: this.asset().id,
           attachToFinancialAsset: true,
-          refObjectId: Number(sanitizedData.unitId),
+          refObjectId: Number(this.asset().unitId),
           category: Categories.IMPORTANT_DOCUMENT,
         },
       });
@@ -195,9 +204,9 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
     }
 
     if (profile_Picture_upload !== null && profile_Picture_upload !== 'delete') {
-      await lastValueFrom(this.service.uploadProfilePicture(value.id, profile_Picture_upload));
+      await lastValueFrom(this.service.uploadProfilePicture(this.asset().id, profile_Picture_upload));
     } else if (profile_Picture_upload !== null && profile_Picture_upload === 'delete') {
-      await lastValueFrom(this.service.deleteProfilePicture(value.id));
+      await lastValueFrom(this.service.deleteProfilePicture(this.asset().id));
     }
 
     this.submitting.set(false);
