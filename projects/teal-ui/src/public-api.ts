@@ -23,6 +23,8 @@ export * from './lib/components/atomic/select-horizontal/horizontal-select-bar.c
 export * from './lib/components/atomic/popover/popover.component';
 export * from './lib/components/atomic/tooltip/tooltip.component';
 export * from './lib/components/atomic/sort/sort.component';
+export * from './lib/components/atomic/icon/icon.component';
+export * from './lib/components/atomic/list/list.component';
 
 /**
  * Form Components
@@ -30,6 +32,7 @@ export * from './lib/components/atomic/sort/sort.component';
 export * from './lib/components/form/input/input.component';
 export * from './lib/components/form/select/select.component';
 export * from './lib/components/form/date-input/date-input.component';
+export * from './lib/components/form/image-input/image-input.component';
 
 /**
  * Composite Components
@@ -41,6 +44,7 @@ export * from './lib/components/composite/order-select/order-select.component';
 export * from './lib/components/composite/filter-menu';
 export * from './lib/components/composite/date-picker/date-picker.component';
 export * from './lib/components/composite/date-picker/date-picker.interface';
+export * from './lib/components/composite/trend/trend.component';
 
 /**
  * Modal
@@ -53,6 +57,11 @@ export * from './lib/services/modal';
 export * from './lib/components/composite/toast-notification/toast-notification.component';
 export * from './lib/services/toast-notifications/toast-notifications.service';
 export * from './lib/services/toast-notifications/toast-notifications.component';
+
+/**
+ * Utility
+ */
+export * from './lib/utils/forms/zod-to-formgroup.utils';
 
 /**
  * Legacy

@@ -32,6 +32,10 @@ export class QueryParameterService<T extends Params> {
     return this.route.queryParams;
   }
 
+  getParams() {
+    return this.chachedQueryParams.value;
+  }
+
   getParam(key: keyof T) {
     return this.chachedQueryParams.value[key as string];
   }
@@ -50,12 +54,13 @@ export class QueryParameterService<T extends Params> {
    * @param key {string} The query parameter key
    * @param value {QueryParameter | QueryParameter[]} The query parameter value
    */
-  setParam(key: keyof T, value: QueryParameter | QueryParameter[]): void {
+  setParam(key: keyof T, value: QueryParameter | QueryParameter[], state?: unknown): void {
     this.router.navigate([], {
       queryParams: {
         [key]: value,
       },
       queryParamsHandling: 'merge',
+      state,
     });
   }
 

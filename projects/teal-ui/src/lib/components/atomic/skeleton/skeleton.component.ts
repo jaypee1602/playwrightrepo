@@ -11,6 +11,7 @@ const skeleton = cva(['skeleton', 'tealui-skeleton'], {
       full: ['width-full'],
     },
     height: {
+      'extra-small': ['height-extra-small'],
       small: ['height-small'],
       medium: ['height-medium'],
       large: ['height-large'],

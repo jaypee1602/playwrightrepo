@@ -250,7 +250,7 @@ export class DashboardRefObjectComponent implements OnInit {
   }
 
   onReadMore(to: string) {
-    this.router.navigateByUrl(to);
+    this.router.navigateByUrl(to, { state: { referer: this.router.url } });
   }
 
   onRemoveWidget(type) {

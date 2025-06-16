@@ -61,8 +61,9 @@ export class TealUIOrderSelectComponent {
    * Handle the order change.
    * @param value The new order.
    */
-  handleChange([value]: [string]): void {
-    const next = parsePageOrder(value);
+  handleChange(value: string | string[]): void {
+    const val = Array.isArray(value) ? value[0] : value;
+    const next = parsePageOrder(val);
     this.orderChanged.emit(next);
   }
 }

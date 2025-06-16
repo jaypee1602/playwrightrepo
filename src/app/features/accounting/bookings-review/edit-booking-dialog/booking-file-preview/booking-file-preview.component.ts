@@ -18,7 +18,10 @@ export class BookingFilePreviewComponent {
   protected isContentTypeXML: boolean;
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
-    if (informationUnit?.fileData?.contentType === 'text/xml') {
+    if (
+      informationUnit?.fileData?.contentType?.includes('text/xml') ||
+      informationUnit?.fileData?.contentType === 'application/xml'
+    ) {
       this.filePreviewUrl = undefined;
       this.documentGraphqlService
         .getXMLDocument(informationUnit?.id)

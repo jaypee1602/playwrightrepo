@@ -73,7 +73,7 @@ export interface PopoverData<T> {
   template: `
     <div
       #trigger
-      class="popover-trigger tw-bg-inherit"
+      class="popover-trigger tw-bg-inherit tw-h-full"
       tabindex="0"
       (click)="togglePopover($event)"
       (keypress.enter)="togglePopover($event)"
@@ -82,7 +82,7 @@ export interface PopoverData<T> {
     </div>
   `,
   host: {
-    class: 'tw-bg-inherit',
+    class: 'tw-bg-inherit tw-h-full',
   },
 })
 export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {

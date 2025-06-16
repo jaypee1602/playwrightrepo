@@ -1,0 +1,109 @@
+<div class="tw-flex tw-justify-between tw-items-stretch tw-flex-wrap tw-gap-4 *:!tw-h-auto">
+  <div class="tw-flex tw-gap-4 tw-items-stretch tw-flex-nowrap">
+    <tealui-button-group
+      color="secondary"
+      border="all"
+      spacing="small"
+      class="tw-w-full sm:tw-w-fit"
+      data-cy="button-group_financial-assets-status"
+    >
+      <tealui-button
+        ghost="true"
+        size="medium"
+        icon="monoGrid"
+        [active]="(status$ | async) === 'ACTIVE'"
+        [disabled]="(showLoading$ | async) === true || addActive === true"
+        (click)="updateQueryParameter('status', 'ACTIVE')"
+        data-cy="button-group_financial-assets-status_active"
+      >
+        <span translate>financialAssets.active</span>
+      </tealui-button>
+      <tealui-button
+        ghost="true"
+        size="medium"
+        icon="monoArchive"
+        [active]="(status$ | async) === 'ARCHIVED'"
+        [disabled]="(showLoading$ | async) === true || addActive === true"
+        (click)="updateQueryParameter('status', 'ARCHIVED')"
+        data-cy="button-group_financial-assets-status_archived"
+      >
+        <span translate>financialAssets.archiv</span>
+      </tealui-button>
+    </tealui-button-group>
+
+    <tealui-filter-menu
+      ghost="false"
+      color="secondary"
+      icon="monoFilter"
+      [filter]="unitIdFilter$ | async"
+      [value]="unitId$ | async"
+      (changed)="updateUnitIDFilter($event)"
+    />
+  </div>
+
+  <!-- 
+              In order to be able to search, the implementation must still be carried out in the backend.
+              -->
+  <!--
+              <div class="tw-flex tw-gap-4 tw-items-stretch tw-flex-nowrap">
+                  <tealui-filter-menu
+                      ghost="false"
+                      color="secondary"    
+                      icon="monoFilter"
+                      [filter]="(unitIdFilter$ | async)" 
+                      [value]="(unitId$ | async)"
+                      (changed)="updateUnitIDFilter($event)"
+                  />
+                  <tealui-input
+                      height="small"
+                      class="search" 
+                      leadingIcon="monoSearch"
+                      [placeholder]="'financialAssets.search' | translate"
+                  />
+              </div>
+              -->
+
+  <tealui-button
+    class="!tw-w-full sm:!tw-w-fit"
+    color="primary"
+    size="medium"
+    [disabled]="(showLoading$ | async) === true || addActive === true"
+    icon="monoAdd"
+    (click)="add()"
+    data-cy="button_add_financial-assets"
+  >
+    <span translate>financialAssets.addAsset</span>
+  </tealui-button>
+</div>
+<div class="tw-flex tw-items-center tw-justify-center tw-py-8">
+  <!-- Loading -->
+  @if ((showLoading$ | async) === true) {
+    <tealui-spinner />
+  }
+
+  <!-- Error -->
+  <tealui-error [show]="(showError$ | async) === true" [message]="errorMessage$ | async" />
+
+  <!-- Empty data -->
+  <tealui-error
+    [show]="(showEmpty$ | async) === true"
+    image="/assets/images/financial-assets/EMPTY.png"
+    [message]="'financialAssets.noAssetsTitle' | translate"
+    [description]="'financialAssets.noAssetsDescription' | translate"
+  />
+
+  @if ((showData$ | async) === true) {
+    <div
+      class="tw-flex-1 tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-3 xl:tw-grid-cols-4 2xl:tw-grid-cols-5 tw-gap-8"
+    >
+      @for (item of data$ | async; track item.id) {
+        <do-financial-assets-card
+          [financialAsset]="item"
+          [active]="itemActive(item)"
+          (edit)="edit($event)"
+          (documents)="documents($event)"
+        />
+      }
+    </div>
+  }
+</div>

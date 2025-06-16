@@ -1,19 +1,44 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { routesList } from '@app/shared/constants';
+
+import { ModalRouteComponent } from '@teal-ui';
+import { FinancialAssetAddModalComponent } from './financial-asset-add/financial-asset-add.component';
+import { FinancialAssetAddComponentResolver } from './financial-asset-add/financial-asset-add.resolver';
+import { FinancialAssetComponentResolver } from './financial-asset/financial-asset.resolver';
+import { FinancialAssetModalComponent } from './financial-asset/financial-asset.view';
 import { FinancialAssetsComponent } from './financial-assets.component';
 
 const routes: Routes = [
   {
-    path: ':id',
-    component: FinancialAssetsComponent,
-    data: { titleKey: 'navigation.finAssets' },
-  },
-
-  {
     path: '',
-    redirectTo: routesList.financialAssetsActive,
-    pathMatch: 'full',
+    component: FinancialAssetsComponent,
+    data: {
+      titleKey: 'navigation.finAssets',
+    },
+    children: [
+      {
+        path: 'add',
+        component: ModalRouteComponent,
+        data: {
+          component: FinancialAssetAddModalComponent,
+          titleKey: 'navigation.finAssets',
+        },
+        resolve: {
+          modalData: FinancialAssetAddComponentResolver,
+        },
+      },
+      {
+        path: ':id',
+        component: ModalRouteComponent,
+        data: {
+          component: FinancialAssetModalComponent,
+          titleKey: 'navigation.finAssets',
+        },
+        resolve: {
+          modalData: FinancialAssetComponentResolver,
+        },
+      },
+    ],
   },
 ];
 

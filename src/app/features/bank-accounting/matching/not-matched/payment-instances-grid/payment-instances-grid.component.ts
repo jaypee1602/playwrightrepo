@@ -15,7 +15,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subject } from 'rxjs';
 import { FilterSelectNames } from '@app/shared/constants';
 import { MatSort, Sort } from '@angular/material/sort';
-import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
+import { DocumentAssignModalComponent } from '@app/features/bank-accounting/matching/not-matched/document-assign-modal/document-assign-modal.component';
+import { TealUIModalService, ToastNotificationsService } from '@teal-ui';
+import { TranslateService } from '@ngx-translate/core';
+import { DocumentAssignService } from '@app/shared/services/graphql/document-assign.service';
 
 @UntilDestroy()
 @Component({
@@ -39,6 +42,8 @@ export class PaymentInstancesGridComponent implements OnInit {
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
   @Output() displaySummary = new EventEmitter();
+
+  @Output() createBooking = new EventEmitter<string>();
 
   @Input() public pageInfo: PageInfo;
 
@@ -95,7 +100,10 @@ export class PaymentInstancesGridComponent implements OnInit {
   constructor(
     private utilsService: UtilsService,
     private infoUnitService: InfoUnitService,
-    private partnerGraphqlService: PartnerGraphqlService,
+    private modalService: TealUIModalService,
+    private documentAssignService: DocumentAssignService,
+    private translateService: TranslateService,
+    private toastNotificationsService: ToastNotificationsService,
   ) {}
 
   public ngOnInit(): void {
@@ -195,5 +203,28 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   totalDueAmountFilter(piTotalDueAmount: string): void {
     this.filterChange.emit({ piTotalDueAmount: +piTotalDueAmount || null });
+  }
+
+  openBookingWithoutTransaction(paymentInstance: PaymentInstance) {
+    this.modalService
+      .open(DocumentAssignModalComponent, {
+        data: { paymentInstance },
+        title: this.translateService.instant('views.matching.documentWithoutBankTransaction'),
+        closeLabel: this.translateService.instant('actions.cancel'),
+        submitLabel: this.translateService.instant('views.matching.documentAssign.createBooking'),
+        size: 'lg',
+        width: '704px',
+      })
+      .then((result) => {
+        this.documentAssignService
+          .createDocumentAssign(paymentInstance.id.toString(), result?.assignType)
+          .subscribe(() => {
+            this.createBooking.emit(paymentInstance?.id.toString());
+            this.toastNotificationsService.addToast({
+              type: 'success',
+              title: this.translateService.instant('views.matching.documentAssign.createBookingNotification'),
+            });
+          });
+      });
   }
 }

@@ -78,7 +78,7 @@ export class FinancialAssetsWidgetFactory {
       limit: 3,
       readMore: {
         title: 'views.dashBoard.widgets.financialAssets.moreInformation',
-        link: `/dashboard/${unitId}/financial-assets`,
+        link: `/wealth/financial-assets?unitId=${unitId}`,
       },
     };
   }
