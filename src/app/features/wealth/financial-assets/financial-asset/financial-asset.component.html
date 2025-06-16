@@ -94,7 +94,7 @@
         {{ getLabel('tokenAmount') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('tokenAmount') }}
+        {{ getValue('tokenAmount') | localizedNumber: '0.0-8' }}
       </p>
     </div>
   }
@@ -127,7 +127,7 @@
         {{ getLabel('yearOfConstruction') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('yearOfConstruction') }}
+        {{ getValue('yearOfConstruction') | localizedNumber: '0.0-0' }}
       </p>
     </div>
   }
@@ -138,7 +138,7 @@
         {{ getLabel('surfaceArea') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('surfaceArea') }}
+        {{ getValue('surfaceArea') | localizedNumber: '0.0-0' }}
       </p>
     </div>
   }
@@ -149,7 +149,7 @@
         {{ getLabel('numberOfResidentialUnits') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('numberOfResidentialUnits') }}
+        {{ getValue('numberOfResidentialUnits') | localizedNumber: '0.0-0' }}
       </p>
     </div>
   }
@@ -171,7 +171,7 @@
         {{ getLabel('shares') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('shares') }}
+        {{ getValue('shares') | localizedNumber: '0.0-2' }}
       </p>
     </div>
   }
@@ -182,7 +182,7 @@
         {{ getLabel('originalMortgageAmount') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('originalMortgageAmount') }}
+        {{ getValue('originalMortgageAmount') | localizedCurrency }}
       </p>
     </div>
   }
@@ -204,7 +204,7 @@
         {{ getLabel('freeMortgageLien') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('freeMortgageLien') }}
+        {{ getValue('freeMortgageLien') | localizedCurrency }}
       </p>
     </div>
   }

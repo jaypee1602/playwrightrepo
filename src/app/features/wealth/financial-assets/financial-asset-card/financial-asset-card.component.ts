@@ -13,6 +13,7 @@ import {
 } from '@teal-ui';
 import { FinancialAssetItem } from '../financial-assets.interface';
 import { IconMap } from '../icon-map';
+import { LocalizedNumberPipe } from '@app/shared/pipes/localized-number.pipe';
 
 @Component({
   standalone: true,
@@ -25,7 +26,7 @@ import { IconMap } from '../icon-map';
     TealUIButtonComponent,
     TealUIImageInputComponent,
   ],
-  providers: [LocalizedDatePipe, LocalizedCurrencyPipe],
+  providers: [LocalizedDatePipe, LocalizedCurrencyPipe, LocalizedNumberPipe],
   templateUrl: './financial-asset-card.component.html',
   host: {
     '[attr.data-active]': 'active()',
@@ -43,6 +44,7 @@ export class FinancialAssetCardComponent {
   constructor(
     private readonly translateService: TranslateService,
     private readonly localizedCurrency: LocalizedCurrencyPipe,
+    private readonly localizedNumberPipe: LocalizedNumberPipe,
     private readonly localizedDatePipe: LocalizedDatePipe,
   ) {}
 
@@ -120,7 +122,7 @@ export class FinancialAssetCardComponent {
       return this.translateService.instant('financialAssets.saldo');
     }
 
-    return this.translateService.instant('financialAssets.currentMarketValue');
+    return this.translateService.instant('financialAssets.marketValue');
   });
 
   protected marketValue = computed(() => {
@@ -213,7 +215,7 @@ export class FinancialAssetCardComponent {
         result.push({
           id: 'token amount',
           label: this.translateService.instant('financialAssets.tokenAmount'),
-          value: this.localizedCurrency.transform(this.financialAsset().tokenAmount, ''), // use localizedCurrency to format the value
+          value: this.localizedNumberPipe.transform(this.financialAsset().tokenAmount, '0.0-8'),
         });
       }
     }
