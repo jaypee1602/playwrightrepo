@@ -225,6 +225,7 @@ class TealUISelectPopoverComponent {
           [attr.aria-errormessage]="attrAriaErrorMessage()"
           (input)="onInput($event.target.value)"
         />
+
         <div class="tw-inline">
           <tealui-button
             name="clear"

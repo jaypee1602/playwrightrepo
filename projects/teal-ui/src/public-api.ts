@@ -35,13 +35,6 @@ export * from './lib/components/form/date-input/date-input.component';
 export * from './lib/components/form/image-input/image-input.component';
 
 /**
- * Form Components
- */
-export * from './lib/components/form/input/input.component';
-export * from './lib/components/form/select/select.component';
-export * from './lib/components/form/date-input/date-input.component';
-
-/**
  * Composite Components
  */
 export * from './lib/components/composite/composite.module';

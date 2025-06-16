@@ -21,7 +21,6 @@ import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { UstvaDateFilter, UstvaDateFilterConfig } from './filters/ustva-date.filter.mixin';
 import { applyMixins } from './utils/mix';
 import { positionToLineItem } from './utils/position-to-line-item';
-import { FilterMenuConfig } from 'projects/teal-ui/src/lib/components/composite/filter-menu/filter-menu.interface';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
