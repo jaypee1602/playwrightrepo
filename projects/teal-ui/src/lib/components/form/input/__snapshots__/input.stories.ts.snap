@@ -73,7 +73,7 @@ exports[`Form/Input Clearable play-test 1`] = `
                        disabled="true"
                        aria-disabled="true"
                        role="button"
-                       class="ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                       class="ghost horizontal primary small tealui-button"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
