@@ -16,6 +16,7 @@
         (sortChange)="onSortChange($event)"
         (filterChange)="changeFilter($event)"
         (displaySummary)="onDisplaySummary($event)"
+        (createBooking)="fetchPaymentInstances()"
       >
       </do-payment-instances-grid>
       <mat-spinner

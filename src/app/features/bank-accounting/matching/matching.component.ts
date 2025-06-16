@@ -6,6 +6,7 @@ import { BankAccount, CashBook, RefObject } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { filter } from 'rxjs';
 import { MatchingMediatorService } from './matching-mediator.service';
+import { tap } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -15,6 +16,8 @@ import { MatchingMediatorService } from './matching-mediator.service';
 })
 export class MatchingComponent implements OnInit {
   public routesList: typeof routesList;
+
+  public hideBankFilter: boolean;
 
   constructor(
     public matchingMediatorService: MatchingMediatorService,
@@ -27,9 +30,13 @@ export class MatchingComponent implements OnInit {
 
   public ngOnInit(): void {
     this.routesList = routesList;
+    this.hideBankFilter = this.router.url.indexOf(this.routesList.documentAssign) > -1;
     this.router.events
       .pipe(
         untilDestroyed(this),
+        tap(() => {
+          this.hideBankFilter = this.router.url.indexOf(this.routesList.documentAssign) > -1;
+        }),
         filter((ev) => ev instanceof NavigationEnd),
       )
       .subscribe(() => {

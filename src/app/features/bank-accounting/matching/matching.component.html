@@ -1,8 +1,6 @@
 <div>
   <div class="column-head">
     <h4 translate>navigation.matching</h4>
-  </div>
-  <div class="column-body">
     <div class="row">
       <div class="col">
         <do-ref-object-select-container
@@ -13,6 +11,7 @@
         >
         </do-ref-object-select-container>
         <do-payment-method-select-container
+          *ngIf="!hideBankFilter"
           class="inline-select select-margin outline-rounded-mat-mdc-form-field"
           appearance="outline"
           [limitByRefObject]="matchingMediatorService?.selectedRefObject?.id"
@@ -22,6 +21,7 @@
       </div>
     </div>
   </div>
+  <div class="column-body"></div>
 </div>
 
 <ul class="nav-bar">
@@ -41,6 +41,9 @@
   </li>
   <li routerLink="./{{ routesList.transactionAssign }}" routerLinkActive="active">
     <span translate>views.matching.transactionAssignTab</span>
+  </li>
+  <li routerLink="./{{ routesList.documentAssign }}" routerLinkActive="active">
+    <span translate>views.matching.revenueWithoutTransaction</span>
   </li>
 </ul>
 <router-outlet></router-outlet>

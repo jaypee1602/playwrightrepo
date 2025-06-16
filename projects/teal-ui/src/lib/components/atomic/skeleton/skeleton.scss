@@ -24,13 +24,17 @@
     background-size: 200% 100%;
     animation: 2s shine linear infinite;
   }
-  
-  &.height-small {
+
+  &.height-extra-small {
     height: 0.75rem;
   }
 
+  &.height-small {
+    height: 0.875rem;
+  }
+
   &.height-medium {
-    height: 1.125rem;
+    height: 1rem;
   }
 
   &.height-large {

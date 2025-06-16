@@ -177,7 +177,7 @@ export class PaymentsComponent {
       });
   }
 
-  private triggerBankLogin(): Observable<{ webFormUri?: string }> {
+  private triggerBankLogin(): Observable<any> {
     return this.actionItemsApiService.actionItemTriggerBankLogin(this.warningItem()?.id);
   }
 

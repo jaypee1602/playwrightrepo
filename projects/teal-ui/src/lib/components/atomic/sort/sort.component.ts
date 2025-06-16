@@ -26,7 +26,7 @@ export enum TealUISort {
   imports: [NgIcon],
   viewProviders: [provideIcons({ monoSort, monoArrowUp, monoArrowDown })],
   host: {
-    class: 'tw-cursor-pointer tw-flex tw-items-center tw-justify-center tw-gap-1',
+    class: 'tw-cursor-pointer tw-flex tw-items-center tw-justify-start tw-gap-1',
   },
   template: `
     <ng-content></ng-content>

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -24,6 +25,7 @@ import {
   clearVariance,
   hintVariance,
   hostVariance,
+  InputInputProps,
   InputProps,
   inputVariance,
   labelVariance,
@@ -47,33 +49,62 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
       (keypress.enter)="inputRef.nativeElement.focus()"
     >
       @if (leading()) {
-        <span class="tw-ml-1 tw-pl-1 tw-select-none">{{ leading() }}</span>
+        <span class="tw-ml-1 tw-pr-0 tw-select-none">{{ leading() }}</span>
       }
+
       @if (leadingIcon()) {
-        <ng-icon class="tw-ml-1 tw-pl-1 tw-select-none" [name]="leadingIcon()" />
+        <ng-icon class="tw-ml-1 tw-pr-0 tw-select-none" [name]="leadingIcon()" />
       }
-      <input
-        #inputEl
-        role="input"
-        tabindex="0"
-        [class]="inputClasses()"
-        [attr.name]="name()"
-        [attr.type]="_type()"
-        [attr.min]="min()"
-        [attr.max]="max()"
-        [attr.disabled]="attrAriaDisabled()"
-        [attr.aria-disabled]="attrAriaDisabled()"
-        [attr.formControlName]="formControlName()"
-        [attr.placeholder]="placeholder()"
-        [attr.pattern]="pattern()"
-        [attr.aria-invalid]="attrAriaInvalid()"
-        [attr.aria-errormessage]="attrAriaErrorMessage()"
-        (blur)="formatInput($event)"
-        (input)="onInput()"
-        (keydown.enter)="formatInput($event)"
-        (keydown.arrowup)="arrowUp($event)"
-        (keydown.arrowdown)="arrowDown($event)"
-      />
+
+      @if (multiline()) {
+        <textarea
+          #inputEl
+          rows="5"
+          role="input"
+          tabindex="0"
+          [class]="inputClasses()"
+          [class.tw-resize-none]="true"
+          [attr.name]="name()"
+          [attr.type]="_type()"
+          [attr.min]="min()"
+          [attr.max]="max()"
+          [attr.disabled]="attrAriaDisabled()"
+          [attr.aria-disabled]="attrAriaDisabled()"
+          [attr.formControlName]="formControlName()"
+          [attr.placeholder]="placeholder()"
+          [attr.pattern]="_pattern()"
+          [attr.aria-invalid]="attrAriaInvalid()"
+          [attr.aria-errormessage]="attrAriaErrorMessage()"
+          (blur)="formatInput($event)"
+          (input)="onInput()"
+        ></textarea>
+      } @else {
+        <input
+          #inputEl
+          role="input"
+          tabindex="0"
+          autocomplete="off"
+          [class]="inputClasses()"
+          [attr.name]="name()"
+          [attr.type]="_type()"
+          [attr.min]="min()"
+          [attr.max]="max()"
+          [attr.disabled]="attrAriaDisabled()"
+          [attr.aria-disabled]="attrAriaDisabled()"
+          [attr.formControlName]="formControlName()"
+          [attr.name]="formControlName()"
+          [attr.placeholder]="placeholder()"
+          [attr.pattern]="_pattern()"
+          [attr.aria-invalid]="attrAriaInvalid()"
+          [attr.aria-errormessage]="attrAriaErrorMessage()"
+          (blur)="formatInput($event)"
+          (input)="onInput()"
+          (keydown.enter)="formatInput($event)"
+          (keydown.arrowup)="arrowUp($event)"
+          (keydown.arrowdown)="arrowDown($event)"
+        />
+      }
+
       <div class="tw-inline">
         <tealui-button
           name="clear"
@@ -86,13 +117,16 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           (click)="clear()"
         />
       </div>
+
       @if (trailing()) {
         <span class="tw-text-teal-grey-900 tw-mr-2 tw-pr-1 tw-select-none">{{ trailing() }}</span>
       }
+
       @if (trailingIcon()) {
         <ng-icon class="tw-mr-2 tw-pr-1 tw-select-none" [name]="trailingIcon()" />
       }
-      @if (label() && !ghost()) {
+
+      @if (hasLabel()) {
         <label [class]="labelClasses()">{{ label() }}{{ required() ? ' *' : '' }}</label>
       }
     </div>
@@ -128,6 +162,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
 
   protected inputValue = '';
 
+  multiline = input<boolean>(false);
+
+  /**  */
+  height = input<InputInputProps['height']>('medium');
+
   /** The internal name of the input, often used in form submissions. */
   name = input<string | undefined>(undefined);
 
@@ -149,9 +188,6 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   /** Indicates whether the field is required. */
   required = input<boolean>(false);
 
-  /** A regex pattern to validate the input against. */
-  pattern = input<string | undefined>(undefined);
-
   /** Minimum allowed numeric value (for number inputs). */
   min = input<number | undefined>(undefined);
 
@@ -160,6 +196,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
 
   /** Step size for numeric input increment/decrement. */
   step = input<number>(1);
+
+  /**  */
+  showThousandsSeparator = input(true, {
+    transform: booleanAttribute,
+  });
 
   /** Minimum number of decimal places to display. */
   minimumFractionDigits = input<number>(2);
@@ -210,9 +251,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   changed = output<string | number>();
 
   private _disabled = false;
-  private _touched = false;
+  // private _touched = false;
+  private _touched = signal(false);
   protected canClear = signal(false);
   protected _type = computed(() => (this.type() === 'number' ? 'text' : this.type()));
+  protected _pattern = computed(() => (this.type() === 'number' ? '[0-9],.' : undefined));
   protected _onTouched = new EventEmitter();
 
   constructor() {
@@ -227,7 +270,9 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       },
     );
 
-    this._onTouched.subscribe(() => (this._touched = true));
+    this._onTouched.subscribe(() => {
+      this._touched.set(true);
+    });
   }
 
   ngAfterViewInit(): void {
@@ -235,7 +280,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   }
 
   setInput(value: string) {
-    this.inputRef.nativeElement.value = value;
+    this.inputRef.nativeElement.value = value ?? '';
     this.checkClearable();
   }
 
@@ -269,7 +314,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   });
 
   hasError = computed(() => {
-    if (this._touched !== true) return false;
+    if (this._touched() !== true) return false;
     const error = this.error();
     if (error === true) return true;
     if (typeof error === 'string') return true;
@@ -284,10 +329,15 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       error: this.hasError() ?? false,
       ghost: this.ghost() ?? false,
       disabled: this.attrDisabled() ?? false,
+      label: this.hasLabel() ?? false,
     }),
   );
 
-  inputClasses = computed(() => inputVariance());
+  inputClasses = computed(() =>
+    inputVariance({
+      height: this.height(),
+    }),
+  );
 
   clearClasses = computed(() =>
     clearVariance({
@@ -316,6 +366,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   attrAriaInvalid = computed(() => (this.hasError() ? true : null));
   attrAriaErrorMessage = computed(() => (this.hasError() ? this.errorMessage() : null));
 
+  // Label
+  hasLabel = computed(() => {
+    return this.label() && !this.ghost();
+  });
+
   // Clearable
   checkClearable() {
     const hasValue = this.inputRef?.nativeElement.value.length > 0;
@@ -326,8 +381,9 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
 
   clear() {
     if (!this.canClear()) return;
-    this.setInput('');
-    this.changed.emit('');
+    this.setInput(null);
+    this.value.set(null);
+    this.changed.emit(null);
     this.inputRef.nativeElement.focus();
   }
 
@@ -396,7 +452,9 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       const _value = value
         .replace(new RegExp(`\\${groupSeparator}`, 'g'), '')
         .replace(new RegExp(`\\${decimalSeparator}`, 'g'), '.');
-      return Number(_value);
+      const number = Number(_value);
+      const fac = Math.pow(10, this.minimumFractionDigits());
+      return Math.round(number * fac) / fac;
     }
 
     if (this.type() === 'iban') {
@@ -447,7 +505,16 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   }
 
   private formatNumber(value: number): string {
-    const formatted = this.formatter.format(value);
+    let formatted = this.formatter.format(value);
+
+    if (!this.showThousandsSeparator()) {
+      // Remove thousands separator if not needed
+      const parts = formatted.split(
+        this.formatter.formatToParts(1234567.89).find((p) => p.type === 'group')?.value || ',',
+      );
+      formatted = parts.join('');
+    }
+
     return formatted;
   }
 }

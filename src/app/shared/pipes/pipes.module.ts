@@ -5,6 +5,7 @@ import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 import { IbanFormatPipe } from '@app/shared/pipes/iban-format.pipe';
 import { TaxAccountLabelPipe } from './tax-account-label.pipe';
 import { LocalizedCurrencyPipe } from './localized-currency.pipe';
+import { LocalizedNumberPipe } from './localized-number.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
 import { RefObjectNamePipe } from './ref-object-name.pipe';
 import { PartnerNamePipe } from './partner-name.pipe';
@@ -38,6 +39,7 @@ import 'moment/locale/es';
 @NgModule({
   declarations: [
     LocalizedCurrencyPipe,
+    LocalizedNumberPipe,
     LocalizedDatePipe,
     CategoryNamePipe,
     RefObjectNamePipe,
@@ -71,6 +73,7 @@ import 'moment/locale/es';
   ],
   exports: [
     LocalizedCurrencyPipe,
+    LocalizedNumberPipe,
     LocalizedDatePipe,
     CategoryNamePipe,
     RefObjectNamePipe,

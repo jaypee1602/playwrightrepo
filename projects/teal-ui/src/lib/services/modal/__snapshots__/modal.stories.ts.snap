@@ -23,7 +23,7 @@ exports[`Services/Modal Form smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="medium primary tealui-button"
+                   class="horizontal medium primary tealui-button"
     >
       <div class="content">
         Open Modal

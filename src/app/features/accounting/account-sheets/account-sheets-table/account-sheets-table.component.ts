@@ -6,8 +6,10 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { TealUISort } from '@teal-ui';
+import { FilterMenuConfig } from 'projects/teal-ui/src/lib/components/composite/filter-menu/filter-menu.interface';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { AccountSheetParams, JournalEntryOrderBy } from '../account-sheets.interface';
+import { CostCenterNew } from '../account-sheets.queries';
 import { defaultParams } from '../default-parameters';
 import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
 import { DocumentDateFilter, DocumentDateFilterConfig } from './filters/document-date.filter.mixin';
@@ -43,8 +45,8 @@ export interface LineItem {
     start: string;
   };
   preliminaryVatReturnDate?: string;
-  costCenter1Id?: string;
-  costCenter2Id?: string;
+  costCenter1?: CostCenterNew;
+  costCenter2?: CostCenterNew;
 }
 
 @UntilDestroy()
@@ -85,8 +87,8 @@ export class AccountSheetsTableComponent implements OnInit {
     'documentDate',
     'serviceDate',
     'preliminaryVatReturnDate',
-    'costCenter1Id',
-    'costCenter2Id',
+    'costCenter1',
+    'costCenter2',
   ];
 
   constructor(

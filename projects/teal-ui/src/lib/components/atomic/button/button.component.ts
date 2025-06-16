@@ -5,6 +5,7 @@ import {
   ElementRef,
   HostBinding,
   input,
+  OnChanges,
   output,
   signal,
   ViewChild,
@@ -12,6 +13,7 @@ import {
 import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
 import { provideIcons } from '../../../common/provide-icons';
+import { TealUISpinnerComponent } from '../spinner/spinner.component';
 
 const button = cva(['tealui-button'], {
   variants: {
@@ -54,11 +56,16 @@ const button = cva(['tealui-button'], {
       true: ['icon-only'],
       false: null,
     },
+    orientation: {
+      horizontal: ['horizontal'],
+      vertical: ['vertical'],
+    },
   },
   defaultVariants: {
     color: 'primary',
     size: 'medium',
     disabled: false,
+    orientation: 'horizontal',
   },
 });
 
@@ -68,7 +75,8 @@ export type ButtonProps = VariantProps<typeof button>;
   standalone: true,
   selector: 'tealui-button',
   template: `
-    <ng-icon *ngIf="!!icon() && icon() !== 'empty'" class="icon leading-icon" [name]="icon()" />
+    <tealui-spinner *ngIf="loading()" [animated]="true" size="4" class="tw-mr-1" />
+    <ng-icon *ngIf="!loading() && !!icon() && icon() !== 'empty'" class="icon leading-icon" [name]="icon()" />
     <div *ngIf="icon() === 'empty'" class="icon leading-icon"></div>
     <div #ref class="content">
       <ng-content></ng-content>
@@ -76,17 +84,29 @@ export type ButtonProps = VariantProps<typeof button>;
     <ng-icon *ngIf="!!trailingIcon()" class="icon trailing-icon" [name]="trailingIcon()" />
   `,
   styleUrls: ['./button.scss'],
-  imports: [CommonModule, NgIcon],
+  imports: [CommonModule, NgIcon, TealUISpinnerComponent],
   viewProviders: [provideIcons()],
 })
-export class TealUIButtonComponent implements AfterViewInit {
+export class TealUIButtonComponent implements AfterViewInit, OnChanges {
   @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
+
+  /**
+   * Displays a loading indicator on the button
+   * @optional
+   */
+  loading = input<boolean>(false);
 
   /**
    * Displays the button in a ghost style with a transparent background and no border
    * @optional
    */
   ghost = input<boolean>(false);
+
+  /**
+   * The orientation of the button.
+   * @optional
+   */
+  orientation = input<'horizontal' | 'vertical'>('horizontal');
 
   /**
    * The role of the button.
@@ -174,13 +194,18 @@ export class TealUIButtonComponent implements AfterViewInit {
   class = input<string>();
 
   private iconOnly = signal<boolean>(false);
+
   private checkIconOnly() {
-    const hasText = (this.content?.nativeElement?.innerText ?? '').trim() === '';
-    const hasChildren = (this.content?.nativeElement?.childElementCount ?? 0) > 0;
-    this.iconOnly.set(hasText || hasChildren);
+    const textEmpty = (this.content?.nativeElement?.innerText ?? '').trim() === '';
+    const childrenEmpty = (this.content?.nativeElement?.childElementCount ?? 0) > 0;
+    this.iconOnly.set(textEmpty && childrenEmpty);
   }
 
   ngAfterViewInit(): void {
+    this.checkIconOnly();
+  }
+
+  ngOnChanges(): void {
     this.checkIconOnly();
   }
 
@@ -196,10 +221,11 @@ export class TealUIButtonComponent implements AfterViewInit {
         ghost: this.ghost(),
         round: this.round(),
         size: this.size(),
-        disabled: this.disabled(),
+        disabled: this.disabled() || this.loading(),
         active: this.active(),
         selected: this.selected(),
         iconOnly: this.iconOnly(),
+        orientation: this.orientation(),
       }),
     ].join(' ');
   }
@@ -226,12 +252,12 @@ export class TealUIButtonComponent implements AfterViewInit {
 
   @HostBinding('attr.disabled')
   get attrDisabled() {
-    return this.disabled ? true : null;
+    return this.disabled || this.loading() ? true : null;
   }
 
   @HostBinding('attr.aria-disabled')
   get attrAriaDisabled() {
-    return this.disabled ? true : null;
+    return this.disabled || this.loading() ? true : null;
   }
 
   @HostBinding('attr.role')

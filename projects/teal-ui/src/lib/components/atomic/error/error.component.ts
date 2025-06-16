@@ -35,6 +35,7 @@ export type ErrorProps = VariantProps<typeof error>;
   template: `
     <img tag="Error" aria-hidden="true" *ngIf="!!image" class="image" [src]="image" />
     <p *ngIf="!!message" class="message">{{ message }}</p>
+    <p *ngIf="!!description" class="description">{{ description }}</p>
   `,
   styleUrls: ['./error.scss'],
   imports: [CommonModule],
@@ -44,6 +45,11 @@ export class TealUIErrorComponent {
    * The message to display.
    */
   @Input() message?: string;
+
+  /**
+   * The description to display.
+   */
+  @Input() description?: string;
 
   /**
    * The image to display.

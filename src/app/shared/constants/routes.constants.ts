@@ -35,6 +35,7 @@ export const routesList = {
   matched: 'matched',
   matchingSuggestions: 'matching-suggestions',
   transactionAssign: 'transaction-assign',
+  documentAssign: 'document-assign',
   financialAssets: 'financial-assets',
   financialAssetsActive: 'active',
   financialAssetsArchive: 'archive',

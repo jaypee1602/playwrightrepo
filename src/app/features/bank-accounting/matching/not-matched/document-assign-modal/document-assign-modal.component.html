@@ -1,0 +1,60 @@
+<h1 translate>labels.document</h1>
+
+<ul class="flex w-full">
+  <li class="flex-1 text-center p-2">{{ initialData?.paymentInstance?.dueDate | localizedDate }}</li>
+  <li class="flex-1 text-center p-2">
+    {{ initialData?.paymentInstance?.document?.fileMeta?.name }}
+  </li>
+  <li class="flex-1 text-center p-2">
+    <span class="tw-w-[150px] tw-overflow-hidden tw-whitespace-nowrap tw-text-ellipsis"
+      >{{ initialData?.paymentInstance?.document?.partner?.company }}
+    </span>
+  </li>
+  <li class="flex-1 text-center p-2">
+    {{ initialData?.paymentInstance?.document?.category | categoryName }}
+  </li>
+  <li class="flex-1 text-center p-2">
+    <span
+      [ngClass]="{ 'negative-amount': isNegativeAmount(initialData?.paymentInstance?.document?.category) }"
+    >
+      {{
+        initialData?.paymentInstance?.financialAccounting?.totalDueAmount
+          | localizedCurrency: initialData?.paymentInstance?.currency
+      }}
+    </span>
+  </li>
+</ul>
+
+<h1 translate>views.matching.documentAssign.selectAccountForRecepient</h1>
+<p class="posting-text1">
+  @if (isContract) {
+    <span translate>views.matching.documentAssign.postingText1Contract</span>
+    <span>{{ initialData.paymentInstance?.document?.contractNumber }}</span>
+  } @else {
+    <span translate>views.matching.documentAssign.postingText1Invoice</span>
+    <span>{{ initialData.paymentInstance?.document?.invoiceNumber }}</span>
+  }
+</p>
+<form [formGroup]="form">
+  <div class="document-assign-form tw-bg-white">
+    <tealui-select
+      formControlName="assignType"
+      [label]="'views.matching.documentAssign.clearingAccount' | translate"
+      [placeholder]="'views.matching.documentAssign.selectClearingAccount' | translate"
+      [options]="[
+        {
+          value: documentAssignType.CREDIT_CARD,
+          text: translateService.instant('views.matching.documentAssign.paidWithCreditCard'),
+        },
+        {
+          value: documentAssignType.PRIVATE,
+          text: translateService.instant('views.matching.documentAssign.paidPrivately'),
+        },
+        {
+          value: documentAssignType.OTHER,
+          text: translateService.instant('views.matching.documentAssign.forClarification'),
+        },
+      ]"
+    ></tealui-select>
+  </div>
+</form>

@@ -70,6 +70,9 @@ export const PAYMENT_INSTANCES_QUERY = gql`
                 aliasName
               }
             }
+            fileMeta {
+              name
+            }
           }
         }
         cursor

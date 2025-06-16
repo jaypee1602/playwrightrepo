@@ -86,8 +86,9 @@ export class TealUILimitSelectComponent {
    * Handle the limit change.
    * @param value The new limit.
    */
-  handleChange([value]: [string]): void {
-    const next = Number(value);
+  handleChange(value: string | string[]): void {
+    const val = Array.isArray(value) ? value[0] : value;
+    const next = Number(val);
     this.limitChanged.emit(next);
   }
 }

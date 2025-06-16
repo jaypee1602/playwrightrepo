@@ -7,6 +7,7 @@ import { NotMatchedComponent } from './not-matched/not-matched.component';
 import { ProposedMatchingComponent } from './proposed-matching/proposed-matching.component';
 import { TransactionAssignComponent } from './transaction-assign/transaction-assign.component';
 import { TransactionAssignResolver } from './transaction-assign/transaction-assign.resolver';
+import { DocumentAssignComponent } from '@app/features/bank-accounting/matching/document-assign/document-assign.component';
 
 const routes: Routes = [
   {
@@ -35,6 +36,11 @@ const routes: Routes = [
         resolve: {
           notMatched: TransactionAssignResolver,
         },
+        data: { titleKey: 'navigation.matching' },
+      },
+      {
+        path: routesList.documentAssign,
+        component: DocumentAssignComponent,
         data: { titleKey: 'navigation.matching' },
       },
     ],

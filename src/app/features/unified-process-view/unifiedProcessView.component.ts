@@ -42,6 +42,7 @@ import { SpeedFlowComponent } from '@app/shared/components/speed-flow/speed-flow
 import { MatDialog } from '@angular/material/dialog';
 import { SPEED_FLOW } from '@app/shared/constants/store.constants';
 import { TealUIModalService } from '@teal-ui';
+import { RemoveDocumentConfirmationComponent } from './remove-document-confirmation/remove-document-confirmation.component';
 
 interface CustomEvent {
   returnValue: string;
@@ -404,9 +405,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public deleteInfoUnits(infoUnits: InformationUnit[]): void {
     if (this.infoUnitStatusNumber[this.selectedInfoUnit.status] > this.infoUnitStatusNumber.ASCERTAINED_OCR) {
-      this.modalService.open(undefined, {
+      this.modalService.open(RemoveDocumentConfirmationComponent, {
         title: this.translateService.instant('views.notifications.deletionNotPossible'),
-        description: this.translateService.instant('views.notifications.documentCantDelete'),
         submitLabel: this.translateService.instant('actions.dismiss'),
         size: 'md',
         hideCloseButton: true,

@@ -1,0 +1,70 @@
+:host {
+  width: 640px;
+
+  h1 {
+    color: #022624;
+    font-family: 'EuclidSquare', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500 !important;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+    margin-bottom: 16px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    border-radius: 8px;
+    border: 0.8px solid #97A6A6;
+    display: grid;
+    grid-template-columns: 7fr 8fr 7fr 7fr 7fr;
+    li {
+      color: #022624;
+      font-family: 'EuclidSquare', sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .document-assign-form {
+    gap: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .posting-text1 {
+    margin-bottom: 16px;
+    span {
+      color: #657373;
+    font-family: 'EuclidSquare', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    }
+
+    span:last-child {
+      color: #022624;
+      margin-left: 24px;
+    }
+  }
+
+  .negative-amount {
+    white-space: nowrap;
+    color: #b20000;
+  }
+
+  .negative-amount::before {
+    content: '-';
+    margin-right: -3px;
+  }
+}

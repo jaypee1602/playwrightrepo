@@ -10,6 +10,7 @@ import { MatchedModule } from './matched/matched.module';
 import { NotMatchedModule } from './not-matched/not-matched.module';
 import { MatchingRoutingModule } from './matching-routing.module';
 import { TransactionAssignModule } from './transaction-assign/transaction-assign.module';
+import { DocumentAssignModule } from '@app/features/bank-accounting/matching/document-assign/document-assign.module';
 
 @NgModule({
   declarations: [MatchingComponent],
@@ -24,6 +25,7 @@ import { TransactionAssignModule } from './transaction-assign/transaction-assign
     NotMatchedModule,
     MatchingRoutingModule,
     TransactionAssignModule,
+    DocumentAssignModule,
   ],
   exports: [MatchingComponent],
 })

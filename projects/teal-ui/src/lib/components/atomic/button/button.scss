@@ -14,7 +14,7 @@ $large-button-factor: 1.25;
 
     outline: 1px solid transparent;
 
-    &:hover:not(.disabled):not(:disabled):not([disabled]) {
+    &:hover {
       background-color: $hover;
       outline: 1px solid $hover;
     }
@@ -23,10 +23,11 @@ $large-button-factor: 1.25;
       background-color: colors.$teal-grey-200;
     }
 
-    &:active, &.active {
+    &:active,
+    &.active {
       color: $active;
       fill: $active;
-      background-color: colors.$teal-grey-100;
+      background-color: colors.$teal-grey-300;
     }
 
     &:focus {
@@ -36,12 +37,11 @@ $large-button-factor: 1.25;
     }
 
     @if $disabled-color {
-
       &.disabled,
       &:disabled,
       [disabled] {
-        color: $disabled-color;
-        fill: $disabled-color;
+        color: $disabled-color !important;
+        fill: $disabled-color !important;
       }
     }
   }
@@ -125,6 +125,23 @@ $large-button-factor: 1.25;
   align-items: center;
   justify-content: center;
 
+  .content {
+    // width: 100%;
+    text-wrap: nowrap;
+  }
+
+  &.horizontal {
+    flex-direction: row;
+  }
+
+  &.vertical {
+    flex-direction: column;
+
+    .content {
+      text-wrap: auto;
+    }
+  }
+
   border-radius: variables.$rounded;
   border: 1px solid transparent;
 
@@ -155,6 +172,8 @@ $large-button-factor: 1.25;
 
   width: fit-content;
   height: fit-content;
+
+
 
   @include button-variant('primary', colors.$teal-850, colors.$white, null, colors.$teal-light-700, colors.$teal-light-500, colors.$disabled-background, colors.$disabled-text);
   @include button-variant('secondary', transparent, colors.$teal-850, colors.$teal-850, colors.$teal-grey-300, colors.$teal-grey-300, null, colors.$disabled-text);

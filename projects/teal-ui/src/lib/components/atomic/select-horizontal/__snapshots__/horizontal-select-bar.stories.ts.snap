@@ -3,9 +3,8 @@
 exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
 <storybook-root>
   <tealui-horizontal-select-bar class="fit-content tealui-horizontal-select-bar">
-    <tealui-button-group ghost="true"
-                         spacing="medium"
-                         class="button-group-border-ghost space-2 tealui-button-group"
+    <tealui-button-group width="full"
+                         class="tealui-button-group tw-block tw-border-0 tw-border-teal-grey-500 tw-flex tw-gap-x-0 tw-h-fit tw-justify-start tw-space-x-0"
     >
       <tealui-button ghost="true"
                      aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -15,7 +14,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           All
@@ -29,7 +28,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           January
@@ -43,7 +42,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           February
@@ -57,7 +56,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="active ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="active ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           March
@@ -71,7 +70,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           April
@@ -85,7 +84,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           May
@@ -99,7 +98,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="disabled ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="disabled ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           June
@@ -113,7 +112,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           July
@@ -127,7 +126,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           August
@@ -141,7 +140,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           September
@@ -155,7 +154,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           October
@@ -169,7 +168,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           November
@@ -183,7 +182,7 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost medium primary tealui-button tealui-horizontal-select-bar-item"
+                     class="ghost horizontal medium primary tealui-button"
       >
         <div class="content">
           December

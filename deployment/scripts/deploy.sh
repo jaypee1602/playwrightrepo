@@ -31,12 +31,12 @@ fi
 if [ "${ACTION:="diff"}" == "deploy" ]
 then
     declare -a helm_action_args=(
-        upgrade --install --atomic --debug --timeout "${TIMEOUT}"
+        upgrade --install --atomic --debug --timeout "$TIMEOUT"
     )
-elif [ "${ACTION}" == "dry-run" ]
+elif [ "$ACTION" == "dry-run" ]
 then
     declare -a helm_action_args=(
-        upgrade --install --atomic --debug --timeout "${TIMEOUT}" --dry-run
+        upgrade --install --atomic --debug --timeout "$TIMEOUT" --dry-run
     )
 else
     declare -a helm_action_args=(
@@ -44,9 +44,17 @@ else
     )
 fi
 
+if [ "${DNS_NAME:-""}" != "" ]
+then
+    helm_action_args+=(
+        "--set" "ingress.hosts[0].host=${DNS_NAME}"
+        "--set" "ingress.tls[0].hosts[0]=${DNS_NAME}"
+    )
+fi
+
 context="$(kubectl config current-context)"
 
-helm "${helm_action_args[@]}" --namespace "${NAMESPACE}" \
+helm "${helm_action_args[@]}" --namespace "$NAMESPACE" \
     --values "deployment/helm/values-${context}.yaml" \
-    --set image.version="${IMAGE_VERSION}" \
-    "${RELEASE}" "${CHART}"
+    --set image.version="$IMAGE_VERSION" \
+    "$RELEASE" "$CHART"
