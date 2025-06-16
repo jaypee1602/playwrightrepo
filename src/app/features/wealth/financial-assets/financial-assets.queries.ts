@@ -33,7 +33,7 @@ export const financialAssetsQuery: TypedDocumentNode<
           acquisitionDate
           originalMortgageAmount
           currentLoanBalance
-          freeMortgageLien
+          # freeMortgageLien
           location
 
           wallet
@@ -83,6 +83,9 @@ export const financialAssetQuery: TypedDocumentNode<
       marketValue
       acquisitionValue
       acquisitionDate
+      originalMortgageAmount
+      currentLoanBalance
+      # freeMortgageLien
       location
 
       yearOfConstruction
@@ -285,7 +288,6 @@ export const createFinancialAssetRealEstateMutation: TypedDocumentNode<
       | 'numberOfResidentialUnits'
       | 'originalMortgageAmount'
       | 'currentLoanBalance'
-      | 'freeMortgageLien'
     >;
   }
 > = gql`

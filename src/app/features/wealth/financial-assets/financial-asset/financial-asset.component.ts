@@ -66,7 +66,9 @@ export class FinancialAssetComponent {
 
   getLabel(controlName: keyof FinancialAssetsFormFields) {
     const label = this.zConfig()?.shape[controlName as keyof FinancialAssetsFormTypeConfig]?._def.description;
-    return label ? this.translate.instant(label) : controlName;
+    return label
+      ? this.translate.instant(label)
+      : this.translate.instant(`financialAssets.${controlName.toString()}`);
   }
 
   protected get documents() {

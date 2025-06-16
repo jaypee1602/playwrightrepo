@@ -254,20 +254,6 @@
           [disabled]="submitting()"
         />
       }
-
-      @if (hasControl('freeMortgageLien')) {
-        <tealui-input
-          type="number"
-          formControlName="freeMortgageLien"
-          name="freeMortgageLien"
-          trailing="€"
-          hint="{{ 'financialAssets.mortgageAutoCalculatedText' | translate }}"
-          [required]="isRequired('freeMortgageLien')"
-          [label]="getLabel('freeMortgageLien')"
-          [error]="getError('freeMortgageLien')"
-          [disabled]="true"
-        />
-      }
     </div>
 
     <div class="tw-pb-2 tw-gap-y-3 tw-flex tw-flex-col tw-items-stretch tw-w-full empty:tw-hidden">
