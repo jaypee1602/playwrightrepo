@@ -102,7 +102,7 @@ export const financialAssets = {
   originalMortgageAmount: 'Eingetragene Grundschuld',
   currentLoanBalance: 'Aktuelle Darlehenssumme',
   freeMortgageLien: 'Freie Grundschuld',
-  mortgageAutoCalculatedText: `Berechnet sich automatisch aus der eingetragenen Grundschuld und dem aktuellen Darlehensbetrag.`,
+  mortgageAutoCalculatedText: `Wird aus der Grundschuld und dem Darlehensbetrag berechnet.`,
   types: {
     VEHICLE: 'Fahrzeug',
     YACHT: 'Yacht',

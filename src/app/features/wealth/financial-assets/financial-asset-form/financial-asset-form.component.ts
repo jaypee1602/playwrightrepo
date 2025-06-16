@@ -169,10 +169,30 @@ export class FinancialAssetFormComponent implements OnChanges {
     }
   }
 
+  doSyncFreeMortgageLien() {
+    if (
+      this.form.get('originalMortgageAmount')?.value !== null &&
+      this.form.get('currentLoanBalance')?.value !== null
+    ) {
+      this.form.patchValue(
+        {
+          freeMortgageLien:
+            (this.form.get('originalMortgageAmount')?.value ?? 0) -
+            (this.form.get('currentLoanBalance')?.value ?? 0),
+        },
+        {
+          emitEvent: false,
+        },
+      );
+    }
+  }
+
   async checkForm() {
     if (this.syncAcquisitionAndMarketValue()) {
       this.doSyncAcquisitionAndMarketValue();
     }
+
+    this.doSyncFreeMortgageLien();
 
     const dirty = this.form.dirty;
     const errors = await this.validateForm();

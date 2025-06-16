@@ -85,7 +85,7 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.YACHT]: createFinancialAssetSchema(
@@ -94,7 +94,7 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.JEWELRY]: createFinancialAssetSchema(
@@ -103,7 +103,7 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.PRECIOUS_METAL]: createFinancialAssetSchema(
@@ -112,7 +112,7 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.ARTWORK]: createFinancialAssetSchema(
@@ -121,7 +121,7 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.OTHER]: createFinancialAssetSchema(
@@ -130,7 +130,7 @@ export const financialAssetsFormConfig = (
     ).extend({
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.REAL_ESTATE]: createFinancialAssetSchema(
@@ -140,7 +140,7 @@ export const financialAssetsFormConfig = (
       type: z.literal(FinancialAssetTypeEnum.REAL_ESTATE).describe('financialAssets.type'),
       location: optionalString('financialAssets.location'),
       acquisitionValue: requiredFloat('financialAssets.purchasePrice'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       originalMortgageAmount: optionalFloat('financialAssets.originalMortgageAmount'),
       currentLoanBalance: optionalFloat('financialAssets.currentLoanBalance'),
       freeMortgageLien: optionalFloat('financialAssets.freeMortgageLien'),
@@ -154,14 +154,14 @@ export const financialAssetsFormConfig = (
       checkAssetName,
     ).extend({
       provider: optionalString('financialAssets.provider'),
-      marketValue: requiredFloat('financialAssets.marketValueEur'),
+      marketValue: requiredFloat('financialAssets.marketValue'),
     }),
     [FinancialAssetTypeEnum.BANK_ACCOUNT]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.BANK_ACCOUNT,
       checkAssetName,
     ).extend({
       provider: optionalString('financialAssets.provider'),
-      marketValue: requiredFloat('financialAssets.marketValueEur'),
+      marketValue: requiredFloat('financialAssets.marketValue'),
     }),
     [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: createFinancialAssetSchema(
       FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
@@ -179,6 +179,7 @@ export const financialAssetsFormConfig = (
       tokenValue: requiredFloat('financialAssets.tokenValue'),
       tokenAmount: requiredFloat('financialAssets.tokenAmount'),
       acquisitionValue: requiredFloat('financialAssets.investedAmount'),
+      marketValue: requiredFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: createFinancialAssetSchema(
@@ -186,7 +187,7 @@ export const financialAssetsFormConfig = (
       checkAssetName,
     ).extend({
       provider: optionalString('financialAssets.provider'),
-      marketValue: requiredFloat('financialAssets.marketValueEur'),
+      marketValue: requiredFloat('financialAssets.marketValue'),
       acquisitionValue: requiredFloat('financialAssets.sumOfPayments'),
       maturityBenefit: optionalFloat('financialAssets.maturityBenefit'),
       repurchaseValue: optionalFloat('financialAssets.repurchaseValue'),
@@ -197,7 +198,7 @@ export const financialAssetsFormConfig = (
       checkAssetName,
     ).extend({
       shares: z.number().max(2147483647).nullable().optional().describe('financialAssets.shares'),
-      marketValue: optionalFloat('financialAssets.marketValueEur'),
+      marketValue: optionalFloat('financialAssets.marketValue'),
       acquisitionValue: requiredFloat('financialAssets.capitalAmount'),
       acquisitionDate: optionalDate('financialAssets.startDate'),
       location: optionalString('financialAssets.location'),
