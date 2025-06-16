@@ -12,10 +12,7 @@ import {
   TealUISpinnerComponent,
 } from '@teal-ui';
 import { BehaviorSubject } from 'rxjs';
-import {
-  financialAssetsFormConfig,
-  FinancialAssetsFormTypeConfig,
-} from '../financial-asset-form/financial-asset-form.config';
+import { financialAssetsFormConfig, FinancialAssetsFormTypeConfig } from '../financial-asset-form.config';
 import { FinancialAssetItem, FinancialAssetsFormFields } from '../financial-assets.interface';
 
 @UntilDestroy()
