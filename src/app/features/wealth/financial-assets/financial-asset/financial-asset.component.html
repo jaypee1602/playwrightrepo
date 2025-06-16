@@ -127,7 +127,7 @@
         {{ getLabel('yearOfConstruction') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('yearOfConstruction') | localizedNumber: '0.0-0' }}
+        {{ getValue('yearOfConstruction') }}
       </p>
     </div>
   }
@@ -198,13 +198,13 @@
     </div>
   }
 
-  @if (hasValue('freeMortgageLien')) {
+  @if (hasValue('originalMortgageAmount') && hasValue('currentLoanBalance')) {
     <div class="">
       <p class="tw-m-0 tw-p-0 tw-text-teal-grey-800 tw-text-xs tw-font-medium tw-leading-none">
         {{ getLabel('freeMortgageLien') }}
       </p>
       <p class="tw-m-0 tw-p-0 tw-text-teal-900 tw-text-sm tw-font-normal tw-leading-tight">
-        {{ getValue('freeMortgageLien') | localizedCurrency }}
+        {{ getValue('originalMortgageAmount') - getValue('currentLoanBalance') | localizedCurrency }}
       </p>
     </div>
   }

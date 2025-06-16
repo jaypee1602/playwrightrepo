@@ -179,7 +179,6 @@ export const financialAssetsFormConfig = (
       tokenValue: requiredFloat('financialAssets.tokenValue'),
       tokenAmount: requiredFloat('financialAssets.tokenAmount'),
       acquisitionValue: requiredFloat('financialAssets.investedAmount'),
-      marketValue: requiredFloat('financialAssets.marketValue'),
       acquisitionDate: optionalDate('financialAssets.purchaseDate'),
     }),
     [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: createFinancialAssetSchema(
