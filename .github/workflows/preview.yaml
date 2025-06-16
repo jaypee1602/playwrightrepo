@@ -1,14 +1,20 @@
 ---
-name: "Publish Preview Build"
+name: 'Publish and Deploy a Preview Build'
 
 on: # yamllint disable-line rule:truthy
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    branches:
+      - develop
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-
+    name: 'Build and Publish Preview'
     steps:
       - uses: actions/checkout@v4
 
@@ -30,13 +36,15 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Login to ECR
-        id: ecr
-        uses: jwalton/gh-ecr-login@v3
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-          access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          region: eu-central-1
+          aws-access-key-id: 'AKIAUUJ7UI23UMULTKQP'
+          aws-secret-access-key: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
+          aws-region: eu-central-1
+
+      - name: Login to ECR
+        uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build and Push Docker
         id: docker_build
@@ -46,3 +54,66 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: '318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:preview-${{ github.sha }}'
+  deploy-preview:
+    if: >-
+      ${{
+        startsWith(github.head_ref, 'fix/') ||
+        startsWith(github.head_ref, 'feat/')
+      }}
+    runs-on: ubuntu-latest
+    name: 'Deploy Preview Build'
+    needs:
+      - build-and-push
+    environment: development
+    steps:
+      - name: Checkout Frontend Repo
+        uses: actions/checkout@v4
+        with:
+          path: web-frontend
+
+      - name: Checkout Infra Repo
+        uses: actions/checkout@v4
+        with:
+          repository: 'Digital-Office-24/k8s-deployment'
+          path: 'k8s-deployment'
+          submodules: false
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+
+      - name: 'Prepare kubectl & helm'
+        env:
+          HELM_PACKAGE: helm-v3.18.2-linux-amd64.tar.gz
+          HELM_PACKAGE_SHA256SUM: 'c5deada86fe609deefdf40e9cbbe3da2f8cf3f6a4551a0ebe7886dc8fcf98bce'
+        run: |
+          mkdir -pv "${HOME}/.kube/" "${HOME}/.local/bin/"
+          install -m 0600 "k8s-deployment/infrastructure/dev/kubeconfig_dev" "${HOME}/.kube/config"
+          install -m 0755 "k8s-deployment/infrastructure/rke-auth-helper" "${HOME}/.local/bin/rke-auth-helper"
+          curl -s -L -o "${HOME}/.local/bin/kubectl" \
+            "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod -v u+x "${HOME}/.local/bin/kubectl"
+          curl -s -L -O "https://get.helm.sh/${HELM_PACKAGE}" &&
+          echo "${HELM_PACKAGE_SHA256SUM}  ${HELM_PACKAGE}" |sha256sum -c &&
+          gzip -cd "${HELM_PACKAGE}" |tar -xvf- linux-amd64/helm &&
+          mv -vi linux-amd64/helm "${HOME}/.local/bin/"
+
+      - name: 'Dump tooling versions'
+        run: |
+          kubectl version --client=true --output yaml &&
+          helm version --short
+
+      - name: 'Deploy'
+        env:
+          NAMESPACE: do24-core
+          RELEASE: f-pr-${{ github.event.pull_request.number }}
+          DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
+          IMAGE_VERSION: 'preview-${{ github.sha }}'
+          DNS_NAME: 'f-pr-${{ github.event.pull_request.number }}.dev.do24.eu'
+          ACTION: deploy
+        run: cd web-frontend && ./deployment/scripts/deploy.sh
+      - name: 'Notify PR about deployment'
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          issue-number: ${{ github.event.pull_request.number }}
+          body: |
+            :rocket: This PR was deployment for preview at https://f-pr-${{ github.event.pull_request.number }}.dev.do24.eu/
+            :information_source: This deployment will be removed when the PR is closed.

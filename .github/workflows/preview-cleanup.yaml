@@ -1,0 +1,54 @@
+---
+on:
+  pull_request:
+    branches:
+      - develop
+    types:
+      - closed
+
+jobs:
+  cleanup-preview:
+    if: >-
+      ${{
+        startsWith(github.head_ref, 'fix/') ||
+        startsWith(github.head_ref, 'feat/')
+      }}
+    runs-on: ubuntu-latest
+    name: 'Remove Preview Deployment'
+    environment: development
+    steps:
+      - name: Checkout Infra Repo
+        uses: actions/checkout@v4
+        with:
+          repository: 'Digital-Office-24/k8s-deployment'
+          path: 'k8s-deployment'
+          submodules: false
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+
+      - name: 'Prepare kubectl & helm'
+        env:
+          HELM_PACKAGE: helm-v3.18.2-linux-amd64.tar.gz
+          HELM_PACKAGE_SHA256SUM: 'c5deada86fe609deefdf40e9cbbe3da2f8cf3f6a4551a0ebe7886dc8fcf98bce'
+        run: |
+          mkdir -pv "${HOME}/.kube/" "${HOME}/.local/bin/"
+          install -m 0600 "k8s-deployment/infrastructure/dev/kubeconfig_dev" "${HOME}/.kube/config"
+          install -m 0755 "k8s-deployment/infrastructure/rke-auth-helper" "${HOME}/.local/bin/rke-auth-helper"
+          curl -s -L -o "${HOME}/.local/bin/kubectl" \
+            "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod -v u+x "${HOME}/.local/bin/kubectl"
+          curl -s -L -O "https://get.helm.sh/${HELM_PACKAGE}" &&
+          echo "${HELM_PACKAGE_SHA256SUM}  ${HELM_PACKAGE}" |sha256sum -c &&
+          gzip -cd "${HELM_PACKAGE}" |tar -xvf- linux-amd64/helm &&
+          mv -vi linux-amd64/helm "${HOME}/.local/bin/"
+
+      - name: 'Dump tooling versions'
+        run: |
+          kubectl version --client=true --output yaml &&
+          helm version --short
+
+      - name: 'Remove Preview Deployment'
+        env:
+          NAMESPACE: do24-core
+          RELEASE: f-preview-${{ github.event.pull_request.number }}
+          DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
+        run: helm --namespace "${NAMESPACE}" uninstall "${RELEASE}" --ignore-not-found

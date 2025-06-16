@@ -50,7 +50,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: '318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest,318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}'
-  
+
   notify-publish:
     runs-on: ubuntu-latest
     name: 'Notify Slack about Publish'
@@ -88,7 +88,7 @@ jobs:
           ssh-key: '${{ secrets.ORG_QA_INT_TEST_INFRA_SSH_KEY }}'
           path: 'qa_integration'
           submodules: false
-      
+
       - name: Push release tag
         run: |
           cd qa_integration
@@ -98,7 +98,7 @@ jobs:
           git config user.email ${{ env.GIT_USER_EMAIL }}
           git commit -am "bot: release ${{ github.event.release.tag_name }} of ${{ github.event.repository.name }}"
           git push
-  
+
   deploy-stag:
     runs-on: ubuntu-latest
     needs:
@@ -109,7 +109,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: web-frontend
-      
+
       - name: Checkout Infra Repo
         uses: actions/checkout@v4
         with:
@@ -117,11 +117,11 @@ jobs:
           path: 'k8s-deployment'
           submodules: false
           ssh-key: ${{ secrets.DEPLOY_KEY }}
-      
+
       - name: 'Prepare kubectl & helm'
         env:
-          HELM_PACKAGE: helm-v3.10.1-linux-amd64.tar.gz
-          HELM_PACKAGE_SHA256SUM: 'c12d2cd638f2d066fec123d0bd7f010f32c643afdf288d39a4610b1f9cb32af3'
+          HELM_PACKAGE: helm-v3.18.2-linux-amd64.tar.gz
+          HELM_PACKAGE_SHA256SUM: 'c5deada86fe609deefdf40e9cbbe3da2f8cf3f6a4551a0ebe7886dc8fcf98bce'
         run: |
           mkdir -pv "${HOME}/.kube/" "${HOME}/.local/bin/"
           install -m 0600 "k8s-deployment/infrastructure/dev/kubeconfig_stag" "${HOME}/.kube/config"
@@ -133,12 +133,12 @@ jobs:
           echo "${HELM_PACKAGE_SHA256SUM}  ${HELM_PACKAGE}" |sha256sum -c &&
           gzip -cd "${HELM_PACKAGE}" |tar -xvf- linux-amd64/helm &&
           mv -vi linux-amd64/helm "${HOME}/.local/bin/"
-      
+
       - name: 'Dump tooling versions'
         run: |
           kubectl version --client=true --output yaml &&
           helm version --short
-      
+
       - name: 'Deploy'
         env:
           NAMESPACE: do24-core
@@ -147,7 +147,7 @@ jobs:
           IMAGE_VERSION: ${{ github.event.release.tag_name }}
           ACTION: deploy
         run: cd web-frontend && ./deployment/scripts/deploy.sh
-  
+
   notify-deploy:
     runs-on: ubuntu-latest
     name: 'Notify Slack about Deployment'
@@ -165,3 +165,4 @@ jobs:
           SLACK_TITLE: 'Release: new frontend has been deployed'
           SLACK_MESSAGE: A new Frontend is available at https://stag.do24.eu/.
           SLACK_FOOTER: ''
+

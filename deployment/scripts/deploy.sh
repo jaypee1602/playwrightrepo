@@ -44,6 +44,14 @@ else
     )
 fi
 
+if [ -n "${DNS_NAME:""}" ]
+then
+    helm_action_args+=(
+        "--set" "ingress.hosts[0].host=${DNS_NAME}"
+        "--set" "ingress.tls[0].hosts[0]=${DNS_NAME}"
+    )
+fi
+
 context="$(kubectl config current-context)"
 
 helm "${helm_action_args[@]}" --namespace "${NAMESPACE}" \
