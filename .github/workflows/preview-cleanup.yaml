@@ -1,4 +1,5 @@
 ---
+name: 'Cleanup Preview Deployment'
 on:
   pull_request:
     branches:
