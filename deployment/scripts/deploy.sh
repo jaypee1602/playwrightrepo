@@ -44,7 +44,7 @@ else
     )
 fi
 
-if [ "${DNS_NAME:""}" != "" ]
+if [ "${DNS_NAME:-""}" != "" ]
 then
     helm_action_args+=(
         "--set" "ingress.hosts[0].host=${DNS_NAME}"
