@@ -49,6 +49,6 @@ jobs:
       - name: 'Remove Preview Deployment'
         env:
           NAMESPACE: do24-core
-          RELEASE: f-preview-${{ github.event.pull_request.number }}
+          RELEASE: f-pr-${{ github.event.pull_request.number }}
           DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
-        run: helm --namespace "${NAMESPACE}" uninstall "${RELEASE}" --ignore-not-found
+        run: helm --namespace "${NAMESPACE}" uninstall --ignore-not-found "${RELEASE}"
