@@ -36,7 +36,7 @@ import {
   AssetNameCheckFunction,
   financialAssetsFormConfig,
   FinancialAssetsFormTypeConfig,
-} from './financial-asset-form.config';
+} from '../financial-asset-form.config';
 import { IconMap } from '../icon-map';
 
 @UntilDestroy()
@@ -103,8 +103,7 @@ export class FinancialAssetFormComponent implements OnChanges {
     }
   }
 
-  get zConfig() {
-    const type: FinancialAssetType = this.asset()?.type;
+  zConfig(type: FinancialAssetType) {
     if (!type) return null;
     const checkAssetName = this.checkAssetName();
     return type ? financialAssetsFormConfig(type, checkAssetName) : null;
@@ -117,7 +116,8 @@ export class FinancialAssetFormComponent implements OnChanges {
   }
 
   getLabel(controlName: keyof FinancialAssetsFormFields) {
-    const label = this.zConfig?.shape[controlName as keyof FinancialAssetsFormTypeConfig]?._def.description;
+    const label = this.zConfig(this.asset()?.type)?.shape[controlName as keyof FinancialAssetsFormTypeConfig]
+      ?._def.description;
     return label ? this.translate.instant(label) : controlName;
   }
 
@@ -134,7 +134,7 @@ export class FinancialAssetFormComponent implements OnChanges {
   generateForm() {
     if (this.formChangedSubcription) this.formChangedSubcription.unsubscribe();
 
-    this.form = createFormFromZod(this.fb, this.zConfig, {
+    this.form = createFormFromZod(this.fb, this.zConfig(this.asset()?.type), {
       documents_upload: [null, []],
       profile_Picture_upload: [null, []],
     });
@@ -150,7 +150,7 @@ export class FinancialAssetFormComponent implements OnChanges {
   }
 
   validateForm() {
-    return this.zConfig
+    return this.zConfig(this.asset()?.type)
       .parseAsync(this.form.value)
       .then(() => [])
       .catch(({ errors }) => errors);

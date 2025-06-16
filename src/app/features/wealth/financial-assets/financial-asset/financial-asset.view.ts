@@ -25,6 +25,7 @@ import { FinancialAssetFormComponent } from '../financial-asset-form/financial-a
 import { FinancialAssetComponent } from '../financial-asset/financial-asset.component';
 import { FinancialAssetUpdateItem } from '../financial-assets.interface';
 import { FinancialAssetsService } from '../financial-assets.service';
+import { financialAssetsFormConfig } from '../financial-asset-form.config';
 
 interface FinancialAssetModalComponentParams {
   edit: boolean;
@@ -167,14 +168,15 @@ export class FinancialAssetModalComponent implements OnDestroy, TealUIModalConte
   async submit() {
     this.submitting.set(true);
 
-    const value = this.form.value as FinancialAssetUpdateItem;
+    const value = (await financialAssetsFormConfig(this.asset()?.type, () =>
+      Promise.resolve(true),
+    ).parseAsync(this.form.value)) as FinancialAssetUpdateItem;
 
-    const documents_upload = value.documents_upload ?? [];
-    const profile_Picture_upload = value.profile_Picture_upload;
+    const documents_upload = (this.form.value as FinancialAssetUpdateItem).documents_upload ?? [];
+    const profile_Picture_upload = (this.form.value as FinancialAssetUpdateItem).profile_Picture_upload;
 
     const sanitizedData = chain(value)
       .omit(['type', 'unitId', 'documents', 'profilePicture', 'documents_upload', 'profile_Picture_upload'])
-      .omitBy((value) => value === null)
       .value();
 
     const res = await firstValueFrom(this.service.updateItem(sanitizedData));
