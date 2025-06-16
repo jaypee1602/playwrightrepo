@@ -280,7 +280,7 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
   }
 
   setInput(value: string) {
-    this.inputRef.nativeElement.value = value;
+    this.inputRef.nativeElement.value = value ?? '';
     this.checkClearable();
   }
 
