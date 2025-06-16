@@ -13,6 +13,11 @@ on: # yamllint disable-line rule:truthy
 
 jobs:
   build-and-push:
+    if: >-
+      ${{
+        startsWith(github.head_ref, 'fix/') ||
+        startsWith(github.head_ref, 'feat/')
+      }}
     runs-on: ubuntu-latest
     name: 'Build and Publish Preview'
     steps:
