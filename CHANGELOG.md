@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.62.0] - 2025-06-17
+## [3.62.1] - 2025-06-17
 ### fixed
 - fix: perPage size fo matched page
 
