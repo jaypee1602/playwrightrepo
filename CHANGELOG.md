@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.62.2] - 2025-06-17
+### fixed
+- fix: fix translation on matching page
+- fix: email upload management UI issues
+
+
 ## [3.62.1] - 2025-06-17
 ### fixed
 - fix: perPage size fo matched page

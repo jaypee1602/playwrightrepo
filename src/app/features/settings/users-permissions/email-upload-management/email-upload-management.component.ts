@@ -54,6 +54,10 @@ import { RemoveEmailConfirmationComponent } from './remove-email-confirmation/re
   ],
 })
 export class EmailUploadManagementComponent implements OnInit {
+  public readonly limitSelectTranslate = signal((limit: number) => {
+    return this.translateService.instant('paginator.itemsPerPage', { limit });
+  });
+
   public readonly emailPageSortProperties = EmailPageSortProperties;
 
   private activatedRoute = inject(ActivatedRoute);
