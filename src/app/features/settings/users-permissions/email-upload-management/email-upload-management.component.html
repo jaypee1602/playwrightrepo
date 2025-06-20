@@ -111,7 +111,7 @@
           (limitChanged)="handlePageSizeChange($event)"
         />
 
-        <tealui-cursor-paginator [pageInfo]="pageInfo()" (onPageChange)="handlePageChanged($event)" />
+        <tealui-cursor-paginator [pageInfo]="pageInfo()" (pageChanged)="handlePageChanged($event)" />
       </div>
     </div>
   } @else if (isLoading()) {
