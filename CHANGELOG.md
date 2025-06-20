@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.62.3] - 2025-06-20
+### Fixed
+- fix: xml file preview navigation buttons issue [WEB-1611]
+
+
 ## [3.62.2] - 2025-06-17
 ### fixed
 - fix: fix translation on matching page
