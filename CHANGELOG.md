@@ -17,7 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.62.2] - 2025-06-17
 ### fixed
 - fix: fix translation on matching page
-- fix: email upload management UI issues
+- fix: email upload management UI issues [WEB-1611]
 
 
 ## [3.62.1] - 2025-06-17
