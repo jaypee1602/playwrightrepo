@@ -36,7 +36,7 @@ export const matching = {
     bookWithoutTransaction: 'Book without transaction',
     selectAccountForRecepient: 'Select a clearing account for this document',
     paidWithCreditCard: 'Paid with Credit Card',
-    paidPrivately: 'Paid with Credit Card',
+    paidPrivately: 'Paid Privately',
     forClarification: 'For Clarification (Transitory Item)',
     clearingAccount: 'Clearing account *',
     selectClearingAccount: 'Select clearing account',
