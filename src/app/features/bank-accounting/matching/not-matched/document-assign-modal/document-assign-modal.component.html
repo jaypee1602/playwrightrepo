@@ -3,7 +3,9 @@
 <ul class="flex w-full">
   <li class="flex-1 text-center p-2">{{ initialData?.paymentInstance?.dueDate | localizedDate }}</li>
   <li class="flex-1 text-center p-2">
-    {{ initialData?.paymentInstance?.document?.fileMeta?.name }}
+    <span class="tw-w-[150px] tw-overflow-hidden tw-whitespace-nowrap tw-text-ellipsis">
+      {{ initialData?.paymentInstance?.document?.fileMeta?.name }}
+    </span>
   </li>
   <li class="flex-1 text-center p-2">
     <span class="tw-w-[150px] tw-overflow-hidden tw-whitespace-nowrap tw-text-ellipsis"
@@ -11,7 +13,9 @@
     </span>
   </li>
   <li class="flex-1 text-center p-2">
-    {{ initialData?.paymentInstance?.document?.category | categoryName }}
+    <span class="tw-w-[150px] tw-overflow-hidden tw-whitespace-nowrap tw-text-ellipsis">
+      {{ initialData?.paymentInstance?.document?.category | categoryName }}
+    </span>
   </li>
   <li class="flex-1 text-center p-2">
     <span
