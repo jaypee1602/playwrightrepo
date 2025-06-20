@@ -18,12 +18,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### fixed
 - fix: fix translation on matching page
 - fix: email upload management UI issues [WEB-1611]
+- fix: truncate fileName in document assign modal
 
 
 ## [3.62.1] - 2025-06-17
 ### fixed
 - fix: perPage size fo matched page
-- fix: truncate fileName in document assign modal
 
 ## [3.62.0] - 2025-06-16
 ### Fixed
