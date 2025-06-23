@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.62.5] - 2025-06-23
+### Fixed
+- fix: account numbers on document-assign [WEB-1484]
+  
 ## [3.62.4] - 2025-06-23
 ### Fixed
 - fix: hide email management tab on user rights page [WEB-1424]
