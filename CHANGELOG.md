@@ -35,6 +35,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: truncate fileName in document assign modal
 
 
+## unreleased
+
+### Added
+- feat: Document-Assign: Add "Buchungstext" input field to document-assign modal [WEB-1591]
+
 ## [3.62.1] - 2025-06-17
 ### fixed
 - fix: perPage size fo matched page

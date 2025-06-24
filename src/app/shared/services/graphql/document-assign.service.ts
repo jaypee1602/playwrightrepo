@@ -18,6 +18,7 @@ export class DocumentAssignService {
   createDocumentAssign(
     paymentInstanceId: string,
     assignType: DocumentAssignType,
+    bookingText: string,
   ): Observable<MutationResult<{ createPartner: Partner }>> {
     return this.apollo.mutate<{
       createPartner: Partner;
@@ -26,6 +27,7 @@ export class DocumentAssignService {
       variables: {
         paymentInstanceId,
         assignType,
+        bookingText,
       },
     });
   }
