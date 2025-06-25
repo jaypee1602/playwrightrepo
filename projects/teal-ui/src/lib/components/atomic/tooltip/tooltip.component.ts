@@ -36,6 +36,30 @@ import {
         transform: translateX(-50%);
       }
 
+      .arrow-down-center {
+        transform: translateY(-0.7rem);
+      }
+
+      .arrow-up-center {
+        transform: translateY(0.7rem);
+      }
+
+      .arrow-down-left {
+        transform: translateY(-0.7rem) translateX(-0.7rem);
+      }
+
+      .arrow-up-left {
+        transform: translateY(0.7rem) translateX(-0.7rem);
+      }
+
+      .arrow-down-right {
+        transform: translateY(-0.7rem) translateX(0.7rem);
+      }
+
+      .arrow-up-right {
+        transform: translateY(0.7rem) translateX(0.7rem);
+      }
+
       .arrow-down-center .tealui-tooltip-panel .arrow {
         border-left: 6px solid transparent;
         border-right: 6px solid transparent;
@@ -120,15 +144,13 @@ export class AwesomeTooltipComponent {
 export class TealUITooltipComponent implements OnInit {
   tooltip = input.required<string>();
 
-  showDelay = input<number>(300);
+  showDelay = input<number>(200);
 
   private overlayRef: OverlayRef;
 
   private elementRef = inject(ElementRef);
 
   private showTimeoutId: number;
-
-  private arrowPosition = '';
 
   constructor(
     private overlayPositionBuilder: OverlayPositionBuilder,
