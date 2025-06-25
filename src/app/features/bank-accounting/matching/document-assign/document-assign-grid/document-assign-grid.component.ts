@@ -24,7 +24,7 @@ export class DocumentAssignGridComponent implements OnChanges {
     'bookingAccount',
     'counterAccount',
     'amount',
-    'action'
+    'action',
   ];
 
   expandedElement: TransactionAssign | null;

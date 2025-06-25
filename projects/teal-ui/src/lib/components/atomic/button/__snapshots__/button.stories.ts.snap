@@ -204,7 +204,7 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -230,7 +230,7 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="horizontal medium primary tealui-button"
+                   class="horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -417,7 +417,7 @@ exports[`Atomic/Button Round smoke-test 1`] = `
                  disabled="true"
                  aria-disabled="true"
                  role="button"
-                 class="horizontal medium primary round tealui-button"
+                 class="horizontal icon-only medium primary round tealui-button"
   >
     <ng-icon role="img"
              class="icon leading-icon"
