@@ -83,13 +83,15 @@
         }}
       </span>
 
-      <tealui-button
-        [ghost]="true"
-        [icon]="'matLinkOff'"
-        [size]="'small'"
-        (click)="deleteMatching.emit(element)"
-      >
-      </tealui-button>
+      <tealui-tooltip tooltip="test">
+        <tealui-button
+          [ghost]="true"
+          [icon]="'matLinkOff'"
+          [size]="'small'"
+          (click)="deleteMatching.emit(element)"
+        >
+        </tealui-button>
+      </tealui-tooltip>
     </td>
   </ng-container>
 

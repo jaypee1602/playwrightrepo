@@ -1,45 +1,107 @@
+import { animate, style, transition, trigger } from '@angular/animations';
+import { Overlay, OverlayPositionBuilder, OverlayRef } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ComponentRef,
   ElementRef,
-  HostBinding,
   HostListener,
   inject,
+  input,
   Input,
+  ViewEncapsulation
 } from '@angular/core';
-import { cva, VariantProps } from 'class-variance-authority';
 
-const tooltip = cva(['tealui-tooltip', 'tw-relative'], {
-  variants: {
-    open: {
-      true: ['open'],
-    },
-  },
-  defaultVariants: {},
-});
-
-const tooltipPanel = cva(
-  [
-    'tealui-tooltip-panel',
-    'tw-absolute tw-z-50 tw-w-screen tw-max-w-sm tw-transform tw-px-4 sm:tw-px-0 lg:tw-max-w-56 tw-opacity-100',
+@Component({
+  selector: 'tealui-tooltip-panel',
+  standalone: true,
+  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  animations: [
+    trigger('fadeIn', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('150ms', style({ opacity: 1 }))
+      ]),
+    ])
   ],
-  {
-    variants: {
-      orientation: {
-        'left-top': ['tw-left-1/2 tw-top-0 tw-mt-1 tw-translate-y-full'],
-        'left-bottom': ['tw-left-1/2 tw-bottom-0 tw-mb-1 -tw-translate-y-full'],
-        'right-top': ['tw-right-1/2 tw-top-0 tw-mt-1 tw-translate-y-full'],
-        'right-bottom': ['tw-right-1/2 tw-bottom-0 tw-mb-1 -tw-translate-y-full'],
-      },
-    },
-    defaultVariants: {
-      orientation: 'left-top',
-    },
-  },
-);
+  styles: [`
+    .tealui-tooltip-panel .arrow {
+      width: 0;
+      height: 0;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }  
 
-export type TooltipPanelProps = VariantProps<typeof tooltipPanel>;
+    .arrow-down-center .tealui-tooltip-panel .arrow {
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top-width: 6px;
+      border-top-style: solid;
+      bottom: -6px;
+    }
+
+    .arrow-up-center .tealui-tooltip-panel .arrow {
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom-width: 6px;
+      border-bottom-style: solid;
+      top: -6px;
+    }
+
+    .arrow-down-left .tealui-tooltip-panel .arrow {
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top-width: 6px;
+      border-top-style: solid;
+      bottom: -6px;
+      left: 0;
+    }
+
+    .arrow-up-left .tealui-tooltip-panel .arrow {
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom-width: 6px;
+      border-bottom-style: solid;
+      top: -6px;
+      left: 0;
+    }
+
+    .arrow-down-right .tealui-tooltip-panel .arrow {
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top-width: 6px;
+      border-top-style: solid;
+      bottom: -6px;
+      right: 0;
+    }
+
+    .arrow-up-right .tealui-tooltip-panel .arrow {
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom-width: 6px;
+      border-bottom-style: solid;
+      top: -6px;
+      right: 0;
+    }
+
+  `],
+  template: `
+    <div class="tealui-tooltip-panel tw-block" @fadeIn>
+      <div class="tw-px-2 tw-py-1 tw-bg-teal-900 tw-text-white tw-rounded tw-shadow-lg">
+        <div class="tw-text-xs">{{ text }}</div>
+      </div>
+      <div class="arrow tw-border-teal-900"></div>
+    </div>
+  `,
+})
+export class AwesomeTooltipComponent {
+  @Input() text;
+}
 
 /**
  * TealUITooltipComponent is a component that displays a tooltip when the trigger element is clicked.
@@ -48,95 +110,107 @@ export type TooltipPanelProps = VariantProps<typeof tooltipPanel>;
  */
 @Component({
   selector: 'tealui-tooltip',
-  templateUrl: './tooltip.component.html',
+  template: `<ng-content></ng-content>`,
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
+  host: {
+    class: "tw-relative",
+  }
 })
 export class TealUITooltipComponent {
+
+  tooltip = input.required<string>();
+
+  showDelay = input<number>(500);
+
+  private overlayRef: OverlayRef;
+
   private elementRef = inject(ElementRef);
 
-  // Generate a unique ID for the tooltip
-  id = `:${Math.random().toString(36).substring(2, 9)}:`;
-  triggerID = `tealui-tooltip-trigger-${this.id}`;
-  panelID = `tealui-tooltip-panel-${this.id}`;
+  private showTimeoutId: number;
 
-  /**
-   * The text to be displayed in the tooltip.
-   */
-  @Input() tooltip: string;
+  private arrowPosition: string = '';
 
-  /**
-   * The content of the tooltip.
-   */
-  @Input() orientation?: TooltipPanelProps['orientation'];
+  constructor(private overlayPositionBuilder: OverlayPositionBuilder, private overlay: Overlay) { }
 
-  // is the tooltip open
-  open = false;
+  ngOnInit(): void {
+    const positionStrategy = this.overlayPositionBuilder
+      .flexibleConnectedTo(this.elementRef)
+      .withPositions([
+        {
+          originX: 'center',
+          originY: 'top',
+          overlayX: 'center',
+          overlayY: 'bottom',
+          panelClass: 'arrow-down-center',
+        },
+        {
+          originX: 'center',
+          originY: 'bottom',
+          overlayX: 'center',
+          overlayY: 'top',
+          panelClass: 'arrow-up-center',
+        },
+        {
+          originX: 'start',
+          originY: 'top',
+          overlayX: 'start',
+          overlayY: 'bottom',
+          panelClass: 'arrow-down-left',
+        },
+        {
+          originX: 'end',
+          originY: 'top',
+          overlayX: 'end',
+          overlayY: 'bottom',
+          panelClass: 'arrow-down-right',
+        },
+        {
+          originX: 'start',
+          originY: 'bottom',
+          overlayX: 'start',
+          overlayY: 'top',
+          panelClass: 'arrow-up-left',
+        },
+        {
+          originX: 'end',
+          originY: 'bottom',
+          overlayX: 'end',
+          overlayY: 'top',
+          panelClass: 'arrow-up-right',
+        },
+      ]);
 
-  // the panel´s corner facing to the trigger
-  triggerOrientation: TooltipPanelProps['orientation'] = 'left-top';
-
-  protected onHover(e): void {
-    this.openTooltip(e);
+    this.overlayRef = this.overlay.create({ positionStrategy });
   }
 
-  protected onLeave(): void {
-    this.closeTooltip();
+  show() {
+    // Create tooltip portal
+    const tooltipPortal = new ComponentPortal(AwesomeTooltipComponent);
+
+    // Attach tooltip portal to overlay
+    const tooltipRef: ComponentRef<AwesomeTooltipComponent> = this.overlayRef.attach(tooltipPortal);
+
+    // Pass content to tooltip component instance
+    tooltipRef.instance.text = this.tooltip();
   }
 
-  /**
-   * Close the tooltip
-   */
-  closeTooltip(): void {
-    this.open = false;
+  hide() {
+    this.overlayRef.detach();
   }
 
-  /**
-   * Open the tooltip and set the orientation based on the click position
-   * @param e {PointerEvent} - The click event
-   */
-  openTooltip(e?: PointerEvent): void {
-    if (this.orientation) {
-      this.triggerOrientation = this.orientation;
-    } else if (e) {
-      const clickPositionX = e.clientX / window.innerWidth;
-      const clickPositionY = e.clientY / window.innerHeight;
-
-      if (clickPositionX > 0.5 && clickPositionY > 0.5) {
-        this.triggerOrientation = 'right-bottom';
-      } else if (clickPositionX > 0.5 && clickPositionY < 0.5) {
-        this.triggerOrientation = 'right-top';
-      } else if (clickPositionX < 0.5 && clickPositionY > 0.5) {
-        this.triggerOrientation = 'left-bottom';
-      } else if (clickPositionX < 0.5 && clickPositionY < 0.5) {
-        this.triggerOrientation = 'left-top';
-      }
-    }
-
-    this.open = true;
+  @HostListener('mouseenter')
+  onMouseEnter(): void {
+    this.showTimeoutId = setTimeout(() => {
+      this.show();
+    }, this.showDelay()) as unknown as number;
   }
 
-  @HostBinding('class')
-  get classes(): string {
-    return tooltip({
-      open: this.open,
-    });
-  }
-
-  get panelClasses(): string {
-    return tooltipPanel({
-      orientation: this.triggerOrientation,
-    });
-  }
-
-  @HostListener('document:mousedown', ['$event'])
-  onClickOutside(event: MouseEvent): void {
-    const isOutsideClick = !this.elementRef.nativeElement.contains(event.target);
-
-    // close the panel if the user clicks outside of the panel and the panel is visible
-    if (isOutsideClick && this.open) {
-      this.closeTooltip();
-    }
+  @HostListener('mouseout')
+  onMouseLeave(): void {
+    clearTimeout(this.showTimeoutId);
+    this.hide();
   }
 }
+

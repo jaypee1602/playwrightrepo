@@ -14,11 +14,11 @@ const meta: Meta<TealUITooltipComponent> = {
     }),
   ],
   argTypes: {
-    orientation: {
-      options: ['', 'left-top', 'left-bottom', 'right-top', 'right-bottom'],
-      control: { type: 'select' },
-      description: 'Orientation of the tooltip panel',
-    },
+    // orientation: {
+    //   options: ['', 'left-top', 'left-bottom', 'right-top', 'right-bottom'],
+    //   control: { type: 'select' },
+    //   description: 'Orientation of the tooltip panel',
+    // },
     tooltip: {
       control: { type: 'text' },
       description: 'Tooltip text',
@@ -30,6 +30,7 @@ const meta: Meta<TealUITooltipComponent> = {
   render: (args) => ({
     props: args,
     template: `
+      <pre>Posting does not work in Storybook, but otherwise it works.</pre>
       <tealui-tooltip ${argsToTemplate(args)}>
         <p>Hover me</p>
       </tealui-tooltip>
