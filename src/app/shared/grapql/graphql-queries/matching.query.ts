@@ -93,6 +93,7 @@ export const DOCUMENT_ASSIGN = gql`
             }
           }
           journalEntries {
+            bookingNote
             bookingDate
             debitPositions {
               type
