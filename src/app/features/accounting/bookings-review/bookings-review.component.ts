@@ -112,7 +112,6 @@ export class BookingsReviewComponent implements OnInit {
     merge(
       this.actions$.pipe(ofType(paymentActions.DeleteScheduledPaymentInstancesSuccess)),
       this.actions$.pipe(ofType(paymentActions.DeletePaymentInstanceJournalEntrySuccess)),
-      this.actions$.pipe(ofType(paymentActions.UpdatePaymentInstanceSuccess)),
       this.actions$.pipe(ofType(journalEntryactions.DeleteJournalEntriesSuccess)),
     )
       .pipe(debounceTime(500))
