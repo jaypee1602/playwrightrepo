@@ -82,8 +82,16 @@
             | localizedCurrency: element.node.paymentInstances[0]?.currency
         }}
       </span>
+    </td>
+  </ng-container>
 
-      <tealui-tooltip tooltip="test">
+  <!-- Action Column -->
+  <ng-container matColumnDef="action">
+    <th mat-header-cell *matHeaderCellDef>
+    </th>
+
+    <td mat-cell *matCellDef="let element" class="cl-action">
+      <tealui-tooltip [tooltip]="'views.matching.documentAssign.resolveBooking' | translate">
         <tealui-button
           [ghost]="true"
           [icon]="'matLinkOff'"

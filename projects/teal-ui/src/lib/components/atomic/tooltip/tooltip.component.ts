@@ -115,14 +115,14 @@ export class AwesomeTooltipComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   host: {
-    class: "tw-relative",
+    class: "tw-relative tw-fit-content tw-inline-block",
   }
 })
 export class TealUITooltipComponent {
 
   tooltip = input.required<string>();
 
-  showDelay = input<number>(500);
+  showDelay = input<number>(300);
 
   private overlayRef: OverlayRef;
 
@@ -200,17 +200,23 @@ export class TealUITooltipComponent {
     this.overlayRef.detach();
   }
 
-  @HostListener('mouseenter')
-  onMouseEnter(): void {
-    this.showTimeoutId = setTimeout(() => {
-      this.show();
-    }, this.showDelay()) as unknown as number;
+  @HostListener('mouseenter', ['$event'])
+  onMouseEnter(e: MouseEvent): void {
+    if (e.currentTarget === e.target && !this.overlayRef.hasAttached()) {
+      e.stopPropagation();
+      this.showTimeoutId = setTimeout(() => {
+        this.show();
+      }, this.showDelay()) as unknown as number;
+    }
   }
 
-  @HostListener('mouseout')
-  onMouseLeave(): void {
-    clearTimeout(this.showTimeoutId);
-    this.hide();
+  @HostListener('mouseleave', ['$event'])
+  onMouseLeave(e: MouseEvent): void {
+    if (e.currentTarget === e.target) {
+      e.stopPropagation();
+      clearTimeout(this.showTimeoutId);
+      this.hide();
+    }
   }
 }
 
