@@ -384,7 +384,7 @@
                     <i class="mi-book"></i>
                     <span translate>journalEntry.account</span>:&nbsp;
                   </span>
-                  {{ position?.konto | accountName | async }} / #{{ position?.konto }}
+                  {{ position?.konto | accountName | async }} / #{{ position?.konto | accountNumber | async }}
                 </div>
                 <div class="summary-block">
                   <span class="summary-title no-icon">
@@ -541,7 +541,7 @@
                         <span translate>journalEntry.account</span>:&nbsp;
                       </span>
                       {{ position?.konto ? (position?.konto | accountName | async) : '-' }} / #{{
-                        position?.konto || '-'
+                        (position?.konto | accountNumber | async) || '-'
                       }}
                     </div>
                     <div class="summary-block">
