@@ -218,12 +218,22 @@ export class PaymentInstancesGridComponent implements OnInit {
       .then((result) => {
         this.documentAssignService
           .createDocumentAssign(paymentInstance.id.toString(), result?.assignType, result?.bookingText)
-          .subscribe(() => {
-            this.createBooking.emit(paymentInstance?.id.toString());
-            this.toastNotificationsService.addToast({
-              type: 'success',
-              title: this.translateService.instant('views.matching.documentAssign.createBookingNotification'),
-            });
+          .subscribe({
+            next: () => {
+              this.createBooking.emit(paymentInstance?.id.toString());
+              this.toastNotificationsService.addToast({
+                type: 'success',
+                title: this.translateService.instant(
+                  'views.matching.documentAssign.createBookingNotification',
+                ),
+              });
+            },
+            error: (err) => {
+              this.toastNotificationsService.addToast({
+                type: 'error',
+                title: err,
+              });
+            },
           });
       });
   }
