@@ -18,7 +18,7 @@ const schema = z.object({
     .max(60)
     .regex(/^[a-zA-Z0-9ÄÖÜäöüß.,/()&+\-:;'"!?=#%@_ ]*$/)
     .nullable()
-    .optional(), // only alphanumeric characters and spaces
+    .optional(),
 });
 
 type FormFields = 'assignType' | 'bookingText';
@@ -66,7 +66,7 @@ export class DocumentAssignModalComponent implements OnInit {
     );
   }
 
-  getError(controlName: string): boolean {
+  getError(controlName: string): boolean | string | null {
     const errors = this.errors();
     if (!errors) return false;
     return errors[controlName as keyof FormFields];
