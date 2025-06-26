@@ -47,11 +47,13 @@
     }
     td.cl-amount {
       text-align: right;
+      white-space: nowrap;
       span {
         line-height: 30px;
       }
       tealui-button {
         display: inline-block;
+        margin-left: 16px;
       }
     }
   }

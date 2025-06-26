@@ -1,6 +1,6 @@
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { Component, Inject, OnInit } from '@angular/core';
-import { TealUISelectComponent } from '@teal-ui';
+import { TealUIInputComponent, TealUISelectComponent } from '@teal-ui';
 import { PaymentInstance } from '@app/shared/models';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
@@ -16,7 +16,14 @@ import { InfoUnitService, UtilsService } from '@app/shared/services/local';
   templateUrl: './document-assign-modal.component.html',
   styleUrls: ['./document-assign-modal.component.scss'],
   standalone: true,
-  imports: [TranslateModule, TealUISelectComponent, ReactiveFormsModule, PipesModule, NgClass],
+  imports: [
+    TranslateModule,
+    TealUISelectComponent,
+    ReactiveFormsModule,
+    PipesModule,
+    NgClass,
+    TealUIInputComponent,
+  ],
 })
 export class DocumentAssignModalComponent implements OnInit {
   protected readonly documentAssignType = DocumentAssignType;
@@ -47,6 +54,7 @@ export class DocumentAssignModalComponent implements OnInit {
   createForm() {
     this.form = this.fb.group({
       assignType: [undefined, Validators.required],
+      bookingText: [],
     });
 
     this.form.valueChanges.subscribe(() => {

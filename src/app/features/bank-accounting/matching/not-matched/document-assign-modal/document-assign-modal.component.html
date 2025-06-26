@@ -43,8 +43,7 @@
   <div class="document-assign-form tw-bg-white">
     <tealui-select
       formControlName="assignType"
-      [label]="'views.matching.documentAssign.clearingAccount' | translate"
-      [placeholder]="'views.matching.documentAssign.selectClearingAccount' | translate"
+      [placeholder]="'views.matching.documentAssign.clearingAccount' | translate"
       [options]="[
         {
           value: documentAssignType.CREDIT_CARD,
@@ -60,5 +59,9 @@
         },
       ]"
     ></tealui-select>
+    <tealui-input
+      formControlName="bookingText"
+      [placeholder]="'journalEntry.bookingNote' | translate"
+    ></tealui-input>
   </div>
 </form>

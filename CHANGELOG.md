@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.63.0] - 2025-06-26
+### Added
+- feat: Document-Assign: Add "Buchungstext" input field to document-assign modal [WEB-1591]
+
+### Fixed
+- fix: English Translations on Documents Page …/documents/all_categories [WEB-1567]
+- fix: Review: Refresh mechanism is broken [WEB-1609]
+
 ## [3.62.5] - 2025-06-23
 ### Fixed
 - fix: account numbers on document-assign [WEB-1484]
@@ -33,7 +41,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: fix translation on matching page
 - fix: email upload management UI issues [WEB-1611]
 - fix: truncate fileName in document assign modal
-
 
 ## [3.62.1] - 2025-06-17
 ### fixed
