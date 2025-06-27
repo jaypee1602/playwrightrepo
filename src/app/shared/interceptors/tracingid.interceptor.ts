@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { v4 } from 'uuid';
 import { environment } from '../../../environments/environment';
 
-
 @Injectable()
 export class TracingIDInterceptor implements HttpInterceptor {
   // exclude keycloak requests, keycloak doesn't allow uber-trace-id header
