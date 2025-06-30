@@ -15,6 +15,9 @@ enum SecuritiesQuoteType {
   ACTU,
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum BankAccountHistoryAggregationInterval {
   DAYS_10 = 'DAYS_10',
   MONTHS_1 = 'MONTHS_1',
@@ -24,23 +27,35 @@ export enum BankAccountHistoryAggregationInterval {
   YEARS_5 = 'YEARS_5',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface BankAccountHistoryAggregationInput {
   accountIds?: number[];
   interval?: BankAccountHistoryAggregationInterval;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StockDataForSecurityInput {
   accountId: number;
   isin: string;
   interval: BankAccountHistoryAggregationInterval;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StockDataForSecurity {
   security: Securities;
   metadata: StockDataForSecuritiesMetadata;
   values: [StockDataForSecuritiesValues];
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StockDataForSecuritiesValues {
   datetime: string;
   open: number;
@@ -51,6 +66,9 @@ export interface StockDataForSecuritiesValues {
   value: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StockDataForSecuritiesMetadata {
   symbol?: string;
   interval?: BankAccountHistoryAggregationInterval;
@@ -59,12 +77,18 @@ export interface StockDataForSecuritiesMetadata {
   priceGain?: number;
   priceGainPercentage?: number;
 }
+/**
+ * @deprecated The method should not be used
+ */
 export interface DepotChartType {
   date: string;
   interval: BankAccountHistoryAggregationInterval;
   value: number;
   accountId: string;
 }
+/**
+ * @deprecated The method should not be used
+ */
 export interface SecuritiesSearchInput {
   accountIds?: number[];
   orderBy?: SecuritiesOrderBy;
@@ -72,10 +96,16 @@ export interface SecuritiesSearchInput {
   pageContext?: PageContext;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface SecuritiesNode {
   node: Securities;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface Securities {
   id: string;
   finapiId: string;

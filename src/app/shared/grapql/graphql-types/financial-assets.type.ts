@@ -1,15 +1,24 @@
 import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 import { FinancialAssetTypeEnum } from '@app/shared/models';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetConnection {
   edges?: FinancialAssetEdge[];
   pageInfo: PageInfo;
 }
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetEdge {
   node: FinancialAsset;
   cursor: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAsset {
   id: string;
   type: FinancialAssetTypeEnum;

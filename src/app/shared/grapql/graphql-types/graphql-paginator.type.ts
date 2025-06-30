@@ -1,5 +1,8 @@
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PageInfo {
   hasNextPage: boolean;
   hasPreviousPage: boolean;
@@ -8,6 +11,9 @@ export interface PageInfo {
   pageNumber?: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PageChangeEmit {
   cursor?: string;
   pageType?: PageType;
@@ -17,6 +23,9 @@ export interface PageChangeEmit {
   selectJournalEntry?: boolean;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum PageType {
   Next = 'Next',
   Previous = 'Previous',

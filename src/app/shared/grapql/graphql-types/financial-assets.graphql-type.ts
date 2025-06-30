@@ -2,6 +2,9 @@ import { FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { PageInfo, PageOrder, PageType } from './general.type.type';
 import { DocumentInterface } from './documents.type';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetSearchInput {
   unitId?: number;
   archived: boolean;
@@ -9,6 +12,9 @@ export interface FinancialAssetSearchInput {
   pageContext: PageContext;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum AssetCategoryEnum {
   STANDARD = 'standard',
   REAL_ESTATE = 'real_estate',
@@ -18,6 +24,9 @@ export enum AssetCategoryEnum {
   PRIVATE_EQUITY = 'private_equity',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export type AssetCategory =
   | AssetCategoryEnum.STANDARD
   | AssetCategoryEnum.REAL_ESTATE
@@ -26,6 +35,9 @@ export type AssetCategory =
   | AssetCategoryEnum.RETIREMENT_PROVISION
   | AssetCategoryEnum.PRIVATE_EQUITY;
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PageContext {
   pageSize: number;
   pageType: PageType;
@@ -33,16 +45,25 @@ export interface PageContext {
   cursor?: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetEdge {
   node: FinancialAsset;
   cursor: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetConnection {
   edges: FinancialAssetEdge[];
   pageInfo: PageInfo;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StandardFinancialAsset {
   unitId: string;
   name: string;
@@ -53,6 +74,9 @@ export interface StandardFinancialAsset {
   location?: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface InstitutionalFinancialAsset {
   unitId: string;
   name: string;
@@ -62,6 +86,9 @@ export interface InstitutionalFinancialAsset {
   notes?: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface RealEstateFinancialAsset {
   unitId: string;
   name: string;
@@ -78,6 +105,9 @@ export interface RealEstateFinancialAsset {
   numberOfResidentialUnits?: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface CompanyFinancialAsset {
   unitId: string;
   name: string;
@@ -89,6 +119,9 @@ export interface CompanyFinancialAsset {
   location?: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface CryptoCurrencyFinancialAsset {
   unitId: string;
   name: string;
@@ -101,6 +134,9 @@ export interface CryptoCurrencyFinancialAsset {
   tokenValue?: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface RetirementProvisionFinancialAsset {
   unitId: string;
   name: string;
@@ -113,6 +149,9 @@ export interface RetirementProvisionFinancialAsset {
   notes?: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAsset {
   id: number;
   name: string;
@@ -153,34 +192,58 @@ export interface FinancialAsset {
   assetCategory?: AssetCategoryEnum;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StandardFinancialAssetOutput {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface StandardFinancialAssetUpdateInput extends StandardFinancialAsset {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface InstitutionalFinancialAssetUpdateInput extends InstitutionalFinancialAsset {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface RealEstateFinancialAssetUpdateInput extends RealEstateFinancialAsset {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface CompanyFinancialAssetUpdateInput extends CompanyFinancialAsset {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface CryptoCurrencyFinancialAssetUpdateInput extends CryptoCurrencyFinancialAsset {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface RetirementProvisionFinancialAssetUpdateInput extends RetirementProvisionFinancialAsset {
   id: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export type FinancialAssetUpdateInput =
   | StandardFinancialAssetUpdateInput
   | InstitutionalFinancialAssetUpdateInput
@@ -189,6 +252,9 @@ export type FinancialAssetUpdateInput =
   | CryptoCurrencyFinancialAssetUpdateInput
   | RetirementProvisionFinancialAssetUpdateInput;
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetArchiveInput {
   id: string;
 }
@@ -209,15 +275,24 @@ interface FinancialAssetCreateResponseMap {
   [FinancialAssetTypeEnum.PRIVATE_EQUITY]: 'createFinancialAssetPrivateEquity';
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = Record<
   FinancialAssetCreateResponseMap[T],
   FinancialAsset
 >;
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetUpdateResponse {
   updateFinancialAsset: FinancialAsset;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FinancialAssetArchiveResponse {
   archiveFinancialAsset: StandardFinancialAssetOutput;
 }

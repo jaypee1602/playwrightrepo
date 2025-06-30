@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { DocumentInterface } from '@app/shared/grapql/graphql-types';
-import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { FinancialAsset, FinancialAssetType, PageOrder, Document } from '@app/shared/graphql.generated';
 import { Paged } from '@app/shared/grapql/graphql-types/pages.type';
-import { FinancialAssetType } from '@app/shared/models';
+
 import { PageChangedEvent } from '@teal-ui';
 
 export enum FinancialAssetStatus {
@@ -84,7 +82,7 @@ export type FinancialAssetItem = Pick<
   | 'documents'
 >;
 
-export type FinancialAssetDocument = Pick<DocumentInterface, 'id' | 'category' | 'fileMeta'>;
+export type FinancialAssetDocument = Pick<Document, 'id' | 'category' | 'fileMeta'>;
 
 export type FinancialAssetsFormFields =
   | 'id'

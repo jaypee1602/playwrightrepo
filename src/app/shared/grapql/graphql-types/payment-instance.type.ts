@@ -8,6 +8,9 @@ import {
 import { PageContext } from '@app/shared/grapql/graphql-types/general.type.type';
 import { Sort } from '@angular/material/sort';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceGraphql {
   id?: string;
   dueDate?: Date;
@@ -28,6 +31,9 @@ export interface PaymentInstanceGraphql {
   document?: DocumentInterface;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface GroupedPaymentInstance {
   date: string;
   sortProperty?: string;
@@ -39,28 +45,43 @@ export interface GroupedPaymentInstance {
   historyCursor?: string[];
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceFinancialAccounting {
   totalDueAmount: number;
   matchedAmount: number;
   unmatchedAmount: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceEdge {
   node: PaymentInstance;
   cursor: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceConnection {
   edges: PaymentInstanceEdge[];
   pageInfo: PageInfo;
 }
 
 // TODO:: delete later
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceConnectionNew {
   edges: PaymentInstanceEdgeNew[];
   pageInfo: PageInfo;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface CreatePaymentInstanceInput {
   documentId: string;
   unitId?: string;
@@ -69,6 +90,9 @@ export interface CreatePaymentInstanceInput {
   dueDate?: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface UpdatePaymentInstanceInput {
   id: string;
   amount: number;
@@ -76,11 +100,17 @@ export interface UpdatePaymentInstanceInput {
   dueDate: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceEdgeNew {
   node: PaymentInstanceGraphql;
   cursor: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum PaymentInstanceStatus {
   CREATED = 'CREATED',
   SERVICE_VALIDATED = 'SERVICE_VALIDATED',
@@ -92,6 +122,9 @@ export enum PaymentInstanceStatus {
   MATCHED = 'MATCHED',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentInstanceSearchInput {
   minStatus?: PaymentInstanceStatus;
   maxStatus?: PaymentInstanceStatus;
@@ -107,11 +140,17 @@ export interface PaymentInstanceSearchInput {
   pageContext?: PageContext;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum PaymentInstanceType {
   REGULAR = 'REGULAR',
   SCHEDULED = 'SCHEDULED',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum PaymentInstanceOrderBy {
   ID = 'ID',
   STATUS = 'STATUS',

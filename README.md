@@ -14,6 +14,13 @@ When setting up the local dev ecosystem, using the `local-dev-deployment` reposi
 - `keycloakClientId` needs to have the value `do24test`
 - `keycloakClientSecret` needs to have the value, that is written into the `.env` file of the `local-dev-deployment` repository, when the `init-deploy.sh` has been called
 
+## Generate GraphQL types
+Generate GraphQL types with a single command.  
+Make sure to set the `GITHUB_TOKEN` environment variable — it's required!  
+```bash
+GITHUB_TOKEN=XXX npm run graphql:generate
+```
+
 ## Development server
 
 - Run `nvm use` for correct node version if you don't have nvm please install the [package](https://github.com/nvm-sh/nvm#installing-and-updating).
