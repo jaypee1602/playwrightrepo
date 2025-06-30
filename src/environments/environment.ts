@@ -2,17 +2,14 @@
 // `ng build --configuration production` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-// import { DiagLogLevel } from '@opentelemetry/api';
-
 // Don't push changes to this variables
 const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
-const traceUrl = 'http://localhost:4318/v1/traces';
 const apiVersion1 = '${BACKEND_API_VERSION}' || 'api/v1';
 const apiVersion2 = '${BACKEND_API_VERSION_V2}' || 'api/v2';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 const telemetryUrl = '${TELEMETRY_URL}';
-const telemetryTracing = '${TELEMETRY_TRACING}';
+const tracing: any = 'false';
 const deployEnvironment = 'local';
 
 const getApiUrl = (isV1 = true) => {
@@ -34,26 +31,18 @@ const getTelemetryUrl = () => {
   return telemetryUrl;
 };
 
-const tracingEnabled = () => {
-  return telemetryTracing === true || telemetryTracing === "true" || telemetryTracing === "yes"
-}
+const isTracingEnabled = () => {
+  return tracing === 'yes' || tracing === 'true' || tracing === true;
+};
 
 export const environment = {
   environment: deployEnvironment,
   production: false,
-  // openTelemetryConfig: {
-  //   commonConfig: {
-  //     console: true,
-  //     production: false,
-  //     serviceName: 'web-frontend',
-  //     logBody: true,
-  //     probabilitySampler: '1',
-  //     logLevel: DiagLogLevel.ALL
-  //   },
-  //   otelcolConfig: {
-  //     url: traceUrl,
-  //   },
-  // },
+
+  tracing: {
+    enabled: isTracingEnabled(),
+  },
+
   api() {
     return {
       baseUrl,

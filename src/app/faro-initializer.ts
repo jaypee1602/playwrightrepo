@@ -31,8 +31,8 @@ export function faroInitializer(oAuthService: OAuthService, faroService: FaroSer
 
     const instrumentations = [...getWebInstrumentations(webInstrumentationsOptions)];
 
-    // Only activate tracing for staging and production environment
-    if (environment.environment === 'stag' || environment.environment === 'prod') {
+    // Only activate tracing for staging environment
+    if (environment.tracing.enabled) {
       instrumentations.push(new TracingInstrumentation(instrumentationOptions));
     }
 
