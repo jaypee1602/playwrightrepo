@@ -45,17 +45,11 @@
         text-overflow: ellipsis;
       }
     }
-    td.cl-amount {
+    
+    td.cl-action, td.cl-amount, th.cl-amount {
       text-align: right;
-      white-space: nowrap;
-      span {
-        line-height: 30px;
-      }
-      tealui-button {
-        display: inline-block;
-        margin-left: 16px;
-      }
     }
+
   }
   .negative-amount {
     white-space: nowrap;
