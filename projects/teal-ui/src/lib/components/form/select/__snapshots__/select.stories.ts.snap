@@ -31,7 +31,7 @@ exports[`Form/Select Background smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -104,7 +104,7 @@ exports[`Form/Select Clearable play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
+                           class="ghost horizontal icon-only primary small tealui-button !pointer-events-none !tw-cursor-default !tw-opacity-0"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -177,7 +177,7 @@ exports[`Form/Select Default play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -252,7 +252,7 @@ exports[`Form/Select Disabled play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal primary small tealui-button"
+                           class="!pointer-events-none !tw-cursor-default !tw-opacity-0 ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -310,7 +310,7 @@ exports[`Form/Select Ghost smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -383,7 +383,7 @@ exports[`Form/Select Hint smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -479,7 +479,7 @@ exports[`Form/Select Label smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -569,7 +569,7 @@ exports[`Form/Select LeadingIcon smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -645,7 +645,7 @@ exports[`Form/Select LeadingText smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -718,7 +718,7 @@ exports[`Form/Select Multiple play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -791,7 +791,7 @@ exports[`Form/Select NoItems play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -864,7 +864,7 @@ exports[`Form/Select OptionStates smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -937,7 +937,7 @@ exports[`Form/Select OptionWithHighlightStates smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -1010,7 +1010,7 @@ exports[`Form/Select OptionWithLabel smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -1083,7 +1083,7 @@ exports[`Form/Select Placeholder smoke-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
@@ -1163,7 +1163,7 @@ exports[`Form/Select ReactiveForms smoke-test 1`] = `
                                  disabled="true"
                                  aria-disabled="true"
                                  role="button"
-                                 class="ghost horizontal primary small tealui-button"
+                                 class="ghost horizontal icon-only primary small tealui-button"
                   >
                     <ng-icon role="img"
                              class="icon leading-icon"
@@ -1282,7 +1282,7 @@ exports[`Form/Select Search play-test 1`] = `
                            disabled="true"
                            aria-disabled="true"
                            role="button"
-                           class="ghost horizontal primary small tealui-button"
+                           class="ghost horizontal icon-only primary small tealui-button"
             >
               <ng-icon role="img"
                        class="icon leading-icon"
