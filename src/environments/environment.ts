@@ -12,6 +12,7 @@ const apiVersion2 = '${BACKEND_API_VERSION_V2}' || 'api/v2';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 const telemetryUrl = '${TELEMETRY_URL}';
+const telemetryTracing = '${TELEMETRY_TRACING}';
 const deployEnvironment = 'local';
 
 const getApiUrl = (isV1 = true) => {
@@ -32,6 +33,10 @@ const getWSUrl = () => {
 const getTelemetryUrl = () => {
   return telemetryUrl;
 };
+
+const tracingEnabled = () => {
+  return telemetryTracing === true || telemetryTracing === "true" || telemetryTracing === "yes"
+}
 
 export const environment = {
   environment: deployEnvironment,
