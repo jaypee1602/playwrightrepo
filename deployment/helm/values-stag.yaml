@@ -45,7 +45,7 @@ envVars:
   BACKEND_API_VERSION_V2: api/v2
   BACKEND_WS_BASE_NAME: wss://b
   TELEMETRY_URL: 'https://telemetry.stag.do24.eu/collect'
-  TRACING_ENABLED: 'true'
+  TRACING_ENABLED: true
 
 ingress:
   enabled: true
