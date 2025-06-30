@@ -36,7 +36,7 @@ exports[`Composite/Order Select Order smoke-test 1`] = `
                              disabled="true"
                              aria-disabled="true"
                              role="button"
-                             class="!pointer-events-none !tw-cursor-default !tw-hidden !tw-opacity-0 ghost horizontal primary small tealui-button"
+                             class="!pointer-events-none !tw-cursor-default !tw-hidden !tw-opacity-0 ghost horizontal icon-only primary small tealui-button"
               >
                 <ng-icon role="img"
                          class="icon leading-icon"

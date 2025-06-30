@@ -19,11 +19,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: Document-Assign: Add "Buchungstext" input field to document-assign modal [WEB-1591]
 
-
 ### Fixed
 - fix: English Translations on Documents Page …/documents/all_categories [WEB-1567]
 - fix: Review: Refresh mechanism is broken [WEB-1609]
 - fix: Document-Assign: Add Frontend Validation to Input [WEB-1622]
+- fix: teal-ui: fix tooltip component [WEB-1601]
 
 ## [3.62.5] - 2025-06-23
 ### Fixed

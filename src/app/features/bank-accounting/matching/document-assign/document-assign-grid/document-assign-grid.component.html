@@ -67,7 +67,7 @@
 
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell *matHeaderCellDef class="cl-amount">
       <span translate>views.matching.documentAssign.amount</span>
     </th>
 
@@ -82,14 +82,23 @@
             | localizedCurrency: element.node.paymentInstances[0]?.currency
         }}
       </span>
+    </td>
+  </ng-container>
 
-      <tealui-button
-        [ghost]="true"
-        [icon]="'matLinkOff'"
-        [size]="'small'"
-        (click)="deleteMatching.emit(element)"
-      >
-      </tealui-button>
+  <!-- Action Column -->
+  <ng-container matColumnDef="action">
+    <th mat-header-cell *matHeaderCellDef></th>
+
+    <td mat-cell *matCellDef="let element" class="cl-action">
+      <tealui-tooltip [tooltip]="'views.matching.documentAssign.resolveBooking' | translate">
+        <tealui-button
+          [ghost]="true"
+          [icon]="'matLinkOff'"
+          [size]="'small'"
+          (click)="deleteMatching.emit(element)"
+        >
+        </tealui-button>
+      </tealui-tooltip>
     </td>
   </ng-container>
 
