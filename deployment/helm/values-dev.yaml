@@ -44,7 +44,6 @@ envVars:
   BACKEND_API_VERSION: api/v1
   BACKEND_API_VERSION_V2: api/v2
   BACKEND_WS_BASE_NAME: wss://b
-  TELEMETRY_URL: ''
   TRACING_ENABLED: false
 
 ingress:
