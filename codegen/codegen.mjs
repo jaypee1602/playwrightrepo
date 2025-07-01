@@ -2,9 +2,9 @@ import { generate } from '@graphql-codegen/cli';
 import { writeFileSync } from 'fs';
 import fetch from 'node-fetch';
 
-const token = process.env.GITHUB_TOKEN;
+const token = process.env.TOKEN;
 if (!token) {
-    console.error('❌ GITHUB_TOKEN is missing in environment variables.');
+    console.error('❌ TOKEN is missing in environment variables.');
     process.exit(1);
 }
 
