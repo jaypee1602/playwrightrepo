@@ -32,6 +32,15 @@ jobs:
 
           echo "# Translation Validation Result" > result.md
           echo "$result" >> result.md
+
+      - name: Find Comment
+        uses: peter-evans/find-comment@v3
+        id: fc
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          comment-author: github-actions
+          body-includes: Missing keys in
          
       - name: Create comment
         if: github.event_name == 'pull_request'
@@ -39,6 +48,8 @@ jobs:
         id: create_comment
         with:
           issue-number: ${{ github.event.pull_request.number }}
+          comment-id: ${{ steps.fc.outputs.comment-id }}
+          edit-mode: replace
           token: ${{ secrets.GITHUB_TOKEN }}
           body-path: result.md
 
