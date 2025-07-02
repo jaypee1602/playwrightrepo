@@ -9,5 +9,6 @@ export const form = {
     invalid_date: 'The date is invalid',
     invalid_number: 'The number is invalid',
     unique: 'This value must be unique',
+    invalid_string: 'Emojis and special characters not allowed.',
   },
 };
