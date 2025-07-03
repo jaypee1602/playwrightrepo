@@ -26,6 +26,7 @@ export interface PaymentInstance extends PaymentInstanceOenApi {
   period?: string;
   partnerId?: number;
   journalEntries?: JournalEntry[];
+  bankAccountId?: string;
 }
 
 export interface PaymentInstanceResponse {

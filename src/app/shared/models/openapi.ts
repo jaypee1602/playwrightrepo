@@ -4,242 +4,242 @@
  */
 
 export interface paths {
-  "/api/v1/workspace": {
-    get: operations["getWorkspace"];
-    put: operations["updateWorkspace"];
+  '/api/v1/workspace': {
+    get: operations['getWorkspace'];
+    put: operations['updateWorkspace'];
   };
-  "/api/v1/users/{id}": {
-    get: operations["getUserV1"];
-    put: operations["updateUserV1"];
-    delete: operations["deleteUserV1"];
+  '/api/v1/users/{id}': {
+    get: operations['getUserV1'];
+    put: operations['updateUserV1'];
+    delete: operations['deleteUserV1'];
   };
-  "/api/v1/userRights": {
-    get: operations["getUsersRightsV1"];
-    put: operations["updateUsersRightsV1"];
+  '/api/v1/userRights': {
+    get: operations['getUsersRightsV1'];
+    put: operations['updateUsersRightsV1'];
   };
-  "/api/v1/userRights/{userId}": {
-    get: operations["getUserRightsV1"];
-    put: operations["updateUserRightsV1"];
+  '/api/v1/userRights/{userId}': {
+    get: operations['getUserRightsV1'];
+    put: operations['updateUserRightsV1'];
   };
-  "/api/v1/referenceObjects": {
-    get: operations["getRefObjectsV1"];
-    put: operations["updateRefObjectsV1"];
-    post: operations["createRefObjectV1"];
+  '/api/v1/referenceObjects': {
+    get: operations['getRefObjectsV1'];
+    put: operations['updateRefObjectsV1'];
+    post: operations['createRefObjectV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}": {
-    get: operations["getRefObjectV1"];
-    put: operations["updateRefObjectV1"];
-    delete: operations["deleteRefObjectV1"];
+  '/api/v1/referenceObjects/{refObjectId}': {
+    get: operations['getRefObjectV1'];
+    put: operations['updateRefObjectV1'];
+    delete: operations['deleteRefObjectV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/costCenters/{costCenterId}": {
-    put: operations["updateCostCenter"];
-    delete: operations["deleteCostCenter"];
+  '/api/v1/referenceObjects/{refObjectId}/costCenters/{costCenterId}': {
+    put: operations['updateCostCenter'];
+    delete: operations['deleteCostCenter'];
   };
-  "/api/v1/paymentInstances/{paymentInstanceId}": {
-    get: operations["getById"];
-    put: operations["update"];
-    delete: operations["delete"];
+  '/api/v1/paymentInstances/{paymentInstanceId}': {
+    get: operations['getById'];
+    put: operations['update'];
+    delete: operations['delete'];
   };
-  "/api/v1/paymentInstances/validate": {
-    put: operations["validate"];
-    delete: operations["cancelValidation"];
+  '/api/v1/paymentInstances/validate': {
+    put: operations['validate'];
+    delete: operations['cancelValidation'];
   };
-  "/api/v1/paymentInstances/approve": {
-    put: operations["approve"];
-    delete: operations["cancelApproval"];
+  '/api/v1/paymentInstances/approve': {
+    put: operations['approve'];
+    delete: operations['cancelApproval'];
   };
-  "/api/v1/partners/{partnerId}": {
-    get: operations["getPartnerV1"];
-    put: operations["updatePartnerV1"];
-    delete: operations["deletePartnerV1"];
+  '/api/v1/partners/{partnerId}': {
+    get: operations['getPartnerV1'];
+    put: operations['updatePartnerV1'];
+    delete: operations['deletePartnerV1'];
   };
-  "/api/v1/matchings/{matchingId}": {
-    get: operations["getMatching_1"];
-    put: operations["updateMatching"];
-    delete: operations["deleteMatching_1"];
+  '/api/v1/matchings/{matchingId}': {
+    get: operations['getMatching_1'];
+    put: operations['updateMatching'];
+    delete: operations['deleteMatching_1'];
   };
-  "/api/v1/journalEntries/{journalEntryId}": {
-    get: operations["getJournalEntryV1"];
-    put: operations["updateJournalEntryV1"];
-    delete: operations["deleteJournalEntryV1"];
+  '/api/v1/journalEntries/{journalEntryId}': {
+    get: operations['getJournalEntryV1'];
+    put: operations['updateJournalEntryV1'];
+    delete: operations['deleteJournalEntryV1'];
   };
-  "/api/v1/informationUnits/{id}": {
-    get: operations["getInformationUnitV1"];
-    put: operations["updateInformationUnitV1"];
-    delete: operations["deleteInformationUnitV1"];
+  '/api/v1/informationUnits/{id}': {
+    get: operations['getInformationUnitV1'];
+    put: operations['updateInformationUnitV1'];
+    delete: operations['deleteInformationUnitV1'];
   };
-  "/api/v1/cashBooks/{cashBookId}": {
-    get: operations["getCashBookV1"];
-    put: operations["updateCashBookV1"];
+  '/api/v1/cashBooks/{cashBookId}': {
+    get: operations['getCashBookV1'];
+    put: operations['updateCashBookV1'];
   };
-  "/api/v1/bankAccounts/{bankAccountId}": {
-    get: operations["getBankAccountV1"];
-    put: operations["updateBankAccount"];
+  '/api/v1/bankAccounts/{bankAccountId}': {
+    get: operations['getBankAccountV1'];
+    put: operations['updateBankAccount'];
   };
-  "/api/v1/users": {
-    get: operations["getUsersV1"];
-    post: operations["createUserV1"];
+  '/api/v1/users': {
+    get: operations['getUsersV1'];
+    post: operations['createUserV1'];
   };
-  "/api/v1/transactionAssigns": {
-    get: operations["getAllTransactionAssign"];
-    post: operations["createTransactionAssignment"];
+  '/api/v1/transactionAssigns': {
+    get: operations['getAllTransactionAssign'];
+    post: operations['createTransactionAssignment'];
   };
-  "/api/v1/settings/dashboard/widgets": {
-    get: operations["getUserSettingsV1"];
-    post: operations["createWidgetOrderingV1"];
+  '/api/v1/settings/dashboard/widgets': {
+    get: operations['getUserSettingsV1'];
+    post: operations['createWidgetOrderingV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers": {
-    get: operations["getJournalEntryImportContainersV1"];
-    post: operations["createJournalEntryImportContainerV1"];
+  '/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers': {
+    get: operations['getJournalEntryImportContainersV1'];
+    post: operations['createJournalEntryImportContainerV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/prepare": {
-    post: operations["prepareImportDataV1"];
+  '/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/prepare': {
+    post: operations['prepareImportDataV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/journalEntryExportContainers": {
-    get: operations["getJournalEntryExportContainersV1"];
-    post: operations["createJournalEntryExportContainerV1"];
+  '/api/v1/referenceObjects/{refObjectId}/journalEntryExportContainers': {
+    get: operations['getJournalEntryExportContainersV1'];
+    post: operations['createJournalEntryExportContainerV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/importMappings": {
-    get: operations["getImportMappingsForRefObjectV1"];
-    post: operations["createImportMappingV1"];
+  '/api/v1/referenceObjects/{refObjectId}/importMappings': {
+    get: operations['getImportMappingsForRefObjectV1'];
+    post: operations['createImportMappingV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/costCenters": {
-    get: operations["getCostCenters"];
-    post: operations["createCostCenter"];
+  '/api/v1/referenceObjects/{refObjectId}/costCenters': {
+    get: operations['getCostCenters'];
+    post: operations['createCostCenter'];
   };
-  "/api/v1/public/finApi/callbacks": {
-    post: operations["handleCallback"];
+  '/api/v1/public/finApi/callbacks': {
+    post: operations['handleCallback'];
   };
-  "/api/v1/payments": {
-    get: operations["getPayments"];
-    post: operations["createPayment"];
+  '/api/v1/payments': {
+    get: operations['getPayments'];
+    post: operations['createPayment'];
   };
-  "/api/v1/paymentInstances/scheduled": {
-    post: operations["createScheduled"];
+  '/api/v1/paymentInstances/scheduled': {
+    post: operations['createScheduled'];
   };
-  "/api/v1/paymentInstances/regular": {
-    post: operations["createRegular"];
+  '/api/v1/paymentInstances/regular': {
+    post: operations['createRegular'];
   };
-  "/api/v1/partners": {
-    get: operations["getPartnersV1"];
-    post: operations["createPartnerV1"];
+  '/api/v1/partners': {
+    get: operations['getPartnersV1'];
+    post: operations['createPartnerV1'];
   };
-  "/api/v1/matchings": {
-    get: operations["getAllMatchings"];
-    post: operations["createMatching"];
+  '/api/v1/matchings': {
+    get: operations['getAllMatchings'];
+    post: operations['createMatching'];
   };
-  "/api/v1/journalEntries": {
-    get: operations["getJournalEntriesV1"];
-    post: operations["createJournalEntryV1"];
+  '/api/v1/journalEntries': {
+    get: operations['getJournalEntriesV1'];
+    post: operations['createJournalEntryV1'];
   };
-  "/api/v1/informationUnits": {
-    get: operations["getInformationUnitsV1"];
-    post: operations["createInformationUnitV1"];
+  '/api/v1/informationUnits': {
+    get: operations['getInformationUnitsV1'];
+    post: operations['createInformationUnitV1'];
   };
-  "/api/v1/informationUnits/{informationUnitId}/comments": {
-    get: operations["getAllInformationUnitCommentsV1"];
-    post: operations["createInformationUnitCommentV1"];
+  '/api/v1/informationUnits/{informationUnitId}/comments': {
+    get: operations['getAllInformationUnitCommentsV1'];
+    post: operations['createInformationUnitCommentV1'];
   };
-  "/api/v1/files": {
-    get: operations["getFilesV1"];
-    post: operations["createFileV1"];
+  '/api/v1/files': {
+    get: operations['getFilesV1'];
+    post: operations['createFileV1'];
   };
-  "/api/v1/cashBooks": {
-    get: operations["getAllCashBooksV1"];
-    post: operations["createCashBookV1"];
+  '/api/v1/cashBooks': {
+    get: operations['getAllCashBooksV1'];
+    post: operations['createCashBookV1'];
   };
-  "/api/v1/cashBooks/{cashBookId}/transactions": {
-    get: operations["getAllCashBookTransactionsV1"];
-    post: operations["createCashBookTransactionV1"];
+  '/api/v1/cashBooks/{cashBookId}/transactions': {
+    get: operations['getAllCashBookTransactionsV1'];
+    post: operations['createCashBookTransactionV1'];
   };
-  "/api/v1/banks/import": {
-    post: operations["importNewBankConnection"];
+  '/api/v1/banks/import': {
+    post: operations['importNewBankConnection'];
   };
-  "/api/v1/banks/connection/update/{bankConnectionId}": {
-    post: operations["updateBankConnection"];
+  '/api/v1/banks/connection/update/{bankConnectionId}': {
+    post: operations['updateBankConnection'];
   };
-  "/api/v1/users/me": {
-    get: operations["getCurrentUserV1"];
+  '/api/v1/users/me': {
+    get: operations['getCurrentUserV1'];
   };
-  "/api/v1/transactionAssigns/{transactionAssignId}": {
-    get: operations["getMatching"];
-    delete: operations["deleteMatching"];
+  '/api/v1/transactionAssigns/{transactionAssignId}': {
+    get: operations['getMatching'];
+    delete: operations['deleteMatching'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/{importContainerId}": {
-    get: operations["getJournalEntryImportContainerV1"];
-    delete: operations["deleteJournalEntryImportContainerV1"];
+  '/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/{importContainerId}': {
+    get: operations['getJournalEntryImportContainerV1'];
+    delete: operations['deleteJournalEntryImportContainerV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/download/{importContainerId}": {
-    get: operations["downloadJournalEntryImportContainerV1"];
+  '/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/download/{importContainerId}': {
+    get: operations['downloadJournalEntryImportContainerV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/journalEntryExportContainers/download/{exportContainerId}": {
-    get: operations["downloadJournalEntryExportContainerV1"];
+  '/api/v1/referenceObjects/{refObjectId}/journalEntryExportContainers/download/{exportContainerId}': {
+    get: operations['downloadJournalEntryExportContainerV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/importMappings/{importMappingId}": {
-    get: operations["getImportMappingV1"];
-    delete: operations["deleteImportMappingV1"];
+  '/api/v1/referenceObjects/{refObjectId}/importMappings/{importMappingId}': {
+    get: operations['getImportMappingV1'];
+    delete: operations['deleteImportMappingV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/accounts": {
-    get: operations["getRefObjectBookingAccountsV1"];
+  '/api/v1/referenceObjects/{refObjectId}/accounts': {
+    get: operations['getRefObjectBookingAccountsV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/accounts/amounts": {
-    get: operations["getAmountsForBookingAccountsV1"];
+  '/api/v1/referenceObjects/{refObjectId}/accounts/amounts': {
+    get: operations['getAmountsForBookingAccountsV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/accountCategories/guvAmounts": {
-    get: operations["getAmountsForGuvCategoriesV1"];
+  '/api/v1/referenceObjects/{refObjectId}/accountCategories/guvAmounts': {
+    get: operations['getAmountsForGuvCategoriesV1'];
   };
-  "/api/v1/referenceObjects/{refObjectId}/accountCategories/amounts": {
-    get: operations["getAmountsForAccountCategoriesV1"];
+  '/api/v1/referenceObjects/{refObjectId}/accountCategories/amounts': {
+    get: operations['getAmountsForAccountCategoriesV1'];
   };
-  "/api/v1/referenceObjects/nodeTypes": {
-    get: operations["getNodeTypesV1"];
+  '/api/v1/referenceObjects/nodeTypes': {
+    get: operations['getNodeTypesV1'];
   };
-  "/api/v1/paymentInstances": {
-    get: operations["getByParameters"];
+  '/api/v1/paymentInstances': {
+    get: operations['getByParameters'];
   };
-  "/api/v1/journalEntries/paginated": {
-    get: operations["getPaginatedJournalEntries"];
+  '/api/v1/journalEntries/paginated': {
+    get: operations['getPaginatedJournalEntries'];
   };
-  "/api/v1/informationUnits/{informationUnitId}/comments/{commentId}": {
-    get: operations["getInformationUnitCommentV1"];
-    delete: operations["deleteInformationUnitCommentV1"];
+  '/api/v1/informationUnits/{informationUnitId}/comments/{commentId}': {
+    get: operations['getInformationUnitCommentV1'];
+    delete: operations['deleteInformationUnitCommentV1'];
   };
-  "/api/v1/informationUnits/search": {
-    get: operations["searchInformationUnitsV1"];
+  '/api/v1/informationUnits/search': {
+    get: operations['searchInformationUnitsV1'];
   };
-  "/api/v1/informationUnits/count": {
-    get: operations["countInformationUnitsByStatusV1"];
+  '/api/v1/informationUnits/count': {
+    get: operations['countInformationUnitsByStatusV1'];
   };
-  "/api/v1/informationUnits/countFiltered": {
-    get: operations["countFilteredInformationUnitsV1"];
+  '/api/v1/informationUnits/countFiltered': {
+    get: operations['countFilteredInformationUnitsV1'];
   };
-  "/api/v1/informationUnits/categories": {
-    get: operations["getInformationUnitCategoriesV1"];
+  '/api/v1/informationUnits/categories': {
+    get: operations['getInformationUnitCategoriesV1'];
   };
-  "/api/v1/files/{id}": {
-    get: operations["getFileV1"];
-    delete: operations["deleteFileV1"];
+  '/api/v1/files/{id}': {
+    get: operations['getFileV1'];
+    delete: operations['deleteFileV1'];
   };
-  "/api/v1/files/{id}/download": {
-    get: operations["getFileStreamV1"];
+  '/api/v1/files/{id}/download': {
+    get: operations['getFileStreamV1'];
   };
-  "/api/v1/bankAccounts": {
-    get: operations["getAllBankAccountsV1"];
+  '/api/v1/bankAccounts': {
+    get: operations['getAllBankAccountsV1'];
   };
-  "/api/v1/bankAccounts/transactions": {
-    get: operations["getAllBankAccountTransactionsV1"];
+  '/api/v1/bankAccounts/transactions': {
+    get: operations['getAllBankAccountTransactionsV1'];
   };
-  "/api/v1/bankAccounts/transactions/{transactionId}": {
-    get: operations["getBankAccountTransactionByIdV1"];
+  '/api/v1/bankAccounts/transactions/{transactionId}': {
+    get: operations['getBankAccountTransactionByIdV1'];
   };
-  "/api/v1/accounts": {
-    get: operations["getCommonBookingAccountsV1"];
+  '/api/v1/accounts': {
+    get: operations['getCommonBookingAccountsV1'];
   };
-  "/api/v1/accounts/{accountId}": {
-    get: operations["getBookingAccountV1"];
+  '/api/v1/accounts/{accountId}': {
+    get: operations['getBookingAccountV1'];
   };
-  "/api/v1/paymentInstances/{paymentInstanceId}/journalEntries/{journalEntryId}": {
-    delete: operations["deleteJournalEntry"];
+  '/api/v1/paymentInstances/{paymentInstanceId}/journalEntries/{journalEntryId}': {
+    delete: operations['deleteJournalEntry'];
   };
 }
 
@@ -251,7 +251,7 @@ export interface components {
     };
     /** @description A response containing a workspace */
     WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
+      workspace?: components['schemas']['Workspace'];
     };
     /** @description A response containing a message and possibly a list of errors */
     MessageResponse: {
@@ -276,21 +276,21 @@ export interface components {
       uuid?: string;
       firstName: string;
       lastName: string;
-      userSettings?: components["schemas"]["UserSettingsDTO"];
+      userSettings?: components['schemas']['UserSettingsDTO'];
       email: string;
-      userRightsDTO?: components["schemas"]["UserRightsDTO"];
+      userRightsDTO?: components['schemas']['UserRightsDTO'];
       enabled?: boolean;
     };
     UserRightsDTO: {
       /** Format: int64 */
       userId?: number;
-      refObjectRights?: components["schemas"]["RefObjectRightsDTO"][];
-      paymentAccountRights?: components["schemas"]["PaymentAccountRightsDTO"][];
-      roles?: ("ADMIN" | "READ")[];
+      refObjectRights?: components['schemas']['RefObjectRightsDTO'][];
+      paymentAccountRights?: components['schemas']['PaymentAccountRightsDTO'][];
+      roles?: ('ADMIN' | 'READ')[];
     };
     /** @description User's settings data */
     UserSettingsDTO: {
-      widgets?: components["schemas"]["WidgetDTO"][];
+      widgets?: components['schemas']['WidgetDTO'][];
       /** Format: int64 */
       userId?: number;
     };
@@ -312,7 +312,7 @@ export interface components {
       country?: string;
     };
     /** @description Reference object data of the `REF_ENTERPRISE` type. */
-    RefEnterprise: components["schemas"]["RefObjectDTO"] & {
+    RefEnterprise: components['schemas']['RefObjectDTO'] & {
       name?: string;
       formOfOrganisation?: string;
       registeredOffice?: string;
@@ -322,19 +322,19 @@ export interface components {
       consultantNumber?: number;
       /** Format: int32 */
       clientNumber?: number;
-      address?: components["schemas"]["Address"];
+      address?: components['schemas']['Address'];
       inputTaxDeductionQuotas?: { [key: string]: number };
       cashBookIds?: number[];
       bankAccountIds?: number[];
     };
     /** @description Reference object data of the `REF_ESTATE` type. */
-    RefEstate: components["schemas"]["RefObjectDTO"] & {
+    RefEstate: components['schemas']['RefObjectDTO'] & {
       name?: string;
       /** Format: int32 */
       consultantNumber?: number;
       /** Format: int32 */
       clientNumber?: number;
-      address?: components["schemas"]["Address"];
+      address?: components['schemas']['Address'];
       inputTaxDeductionQuotas?: { [key: string]: number };
       bankAccountIds?: number[];
     };
@@ -357,7 +357,7 @@ export interface components {
       nodeType?: string;
     };
     /** @description Reference object data of the `REF_PERSON` type. */
-    RefPerson: components["schemas"]["RefObjectDTO"] & {
+    RefPerson: components['schemas']['RefObjectDTO'] & {
       firstName?: string;
       lastName?: string;
       taxId?: string;
@@ -365,25 +365,25 @@ export interface components {
       consultantNumber?: number;
       /** Format: int32 */
       clientNumber?: number;
-      address?: components["schemas"]["Address"];
+      address?: components['schemas']['Address'];
       cashBookIds?: number[];
       bankAccountIds?: number[];
     };
-    RefRootDTO: components["schemas"]["RefObjectDTO"];
+    RefRootDTO: components['schemas']['RefObjectDTO'];
     RefObjectsResponse: {
       refObjects?: (
-        | components["schemas"]["RefEnterprise"]
-        | components["schemas"]["RefEstate"]
-        | components["schemas"]["RefPerson"]
-        | components["schemas"]["RefRootDTO"]
+        | components['schemas']['RefEnterprise']
+        | components['schemas']['RefEstate']
+        | components['schemas']['RefPerson']
+        | components['schemas']['RefRootDTO']
       )[];
     };
     RefObjectResponse: {
       refObject?:
-        | components["schemas"]["RefEnterprise"]
-        | components["schemas"]["RefEstate"]
-        | components["schemas"]["RefPerson"]
-        | components["schemas"]["RefRootDTO"];
+        | components['schemas']['RefEnterprise']
+        | components['schemas']['RefEstate']
+        | components['schemas']['RefPerson']
+        | components['schemas']['RefRootDTO'];
     };
     CostCenterUpdateDTO: {
       name: string;
@@ -418,8 +418,8 @@ export interface components {
       /** Format: date */
       bookingDate?: string;
       currency: string;
-      debitPositions: components["schemas"]["JournalEntryPositionDTO"][];
-      creditPositions: components["schemas"]["JournalEntryPositionDTO"][];
+      debitPositions: components['schemas']['JournalEntryPositionDTO'][];
+      creditPositions: components['schemas']['JournalEntryPositionDTO'][];
       /** Format: date */
       documentDate: string;
       /** Format: int64 */
@@ -434,35 +434,30 @@ export interface components {
        * @description The source type of the journal entry
        * @enum {string}
        */
-      sourceType:
-        | "UPV"
-        | "MANUAL_BOOKING"
-        | "MATCHING"
-        | "IMPORT"
-        | "TX_ASSIGN";
+      sourceType: 'UPV' | 'MANUAL_BOOKING' | 'MATCHING' | 'IMPORT' | 'TX_ASSIGN';
       status?: string;
       preliminaryVatReturnDate: {
         /** Format: int32 */
         year?: number;
         /** @enum {string} */
         month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+          | 'JANUARY'
+          | 'FEBRUARY'
+          | 'MARCH'
+          | 'APRIL'
+          | 'MAY'
+          | 'JUNE'
+          | 'JULY'
+          | 'AUGUST'
+          | 'SEPTEMBER'
+          | 'OCTOBER'
+          | 'NOVEMBER'
+          | 'DECEMBER';
         /** Format: int32 */
         monthValue?: number;
         leapYear?: boolean;
       };
-      cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
+      cashBookTransactions?: components['schemas']['CashBookTransactionDTO'][];
       bookingNote?: string;
       belegfeld1?: string;
       belegfeld2?: string;
@@ -510,35 +505,35 @@ export interface components {
         year?: number;
         /** @enum {string} */
         month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+          | 'JANUARY'
+          | 'FEBRUARY'
+          | 'MARCH'
+          | 'APRIL'
+          | 'MAY'
+          | 'JUNE'
+          | 'JULY'
+          | 'AUGUST'
+          | 'SEPTEMBER'
+          | 'OCTOBER'
+          | 'NOVEMBER'
+          | 'DECEMBER';
         /** Format: int32 */
         monthValue?: number;
         leapYear?: boolean;
       };
       bookingNote?: string;
       belegfeld2?: string;
-      debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
-      creditPositions?: components["schemas"]["JournalEntryPositionDTO"][];
+      debitPositions?: components['schemas']['JournalEntryPositionDTO'][];
+      creditPositions?: components['schemas']['JournalEntryPositionDTO'][];
       /** @enum {string} */
-      status?: "CREATED" | "REVIEWED" | "EXPORTED" | "IMPORTED";
+      status?: 'CREATED' | 'REVIEWED' | 'EXPORTED' | 'IMPORTED';
       /** Format: double */
       taxDeductionQuota?: number;
     };
     /** @description A data to update journal entries of the payment instance. */
     PaymentInstanceUpdateDTO: {
-      journalEntriesToUpdate?: components["schemas"]["JournalEntryUpdateDTO"][];
-      journalEntriesToCreate?: components["schemas"]["JournalEntryDTO"][];
+      journalEntriesToUpdate?: components['schemas']['JournalEntryUpdateDTO'][];
+      journalEntriesToCreate?: components['schemas']['JournalEntryDTO'][];
     };
     /** @description Data of a matching */
     Matching: {
@@ -548,7 +543,7 @@ export interface components {
        * @description The action to take if a difference between the amount occurs
        * @enum {string}
        */
-      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
+      differenceAction?: 'PARTIAL_PAYMENT' | 'SKONTO' | 'DEFECTIVE_PERFORMANCE';
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -573,22 +568,22 @@ export interface components {
       /** Format: date */
       executionDate?: string;
       /** @enum {string} */
-      type?: "REGULAR" | "SCHEDULED";
+      type?: 'REGULAR' | 'SCHEDULED';
       /** @enum {string} */
       status?:
-        | "CREATED"
-        | "SERVICE_VALIDATED"
-        | "PAYMENT_APPROVED"
-        | "PAYMENT_PENDING"
-        | "PAID"
-        | "PARTIALLY_MATCHED"
-        | "MATCHED";
-      journalEntries?: components["schemas"]["JournalEntryDTO"][];
+        | 'CREATED'
+        | 'SERVICE_VALIDATED'
+        | 'PAYMENT_APPROVED'
+        | 'PAYMENT_PENDING'
+        | 'PAID'
+        | 'PARTIALLY_MATCHED'
+        | 'MATCHED';
+      journalEntries?: components['schemas']['JournalEntryDTO'][];
       totalAmount?: number;
       totalDueAmount?: number;
       currentlyMatchedAmount?: number;
       currentlyUnmatchedAmount?: number;
-      matching?: components["schemas"]["Matching"];
+      matching?: components['schemas']['Matching'];
       partnerCompany?: string;
       partnerId?: number;
       currency?: string;
@@ -604,20 +599,21 @@ export interface components {
       /** Format: date */
       approvedDate?: string;
       paid?: boolean;
+      bankAccountId?: string;
     };
     /** @description A response containing one payment instance */
     PaymentInstanceResponse: {
-      paymentInstance?: components["schemas"]["PaymentInstanceDTO"];
+      paymentInstance?: components['schemas']['PaymentInstanceDTO'];
     };
     /** @description A response containing list of payment instances */
     PaymentInstancesResponse: {
-      paymentInstances?: components["schemas"]["PaymentInstanceDTO"][];
+      paymentInstances?: components['schemas']['PaymentInstanceDTO'][];
     };
     PartnerDTO: {
       /** Format: int64 */
       id?: number;
       /** @enum {string} */
-      type: "CREDITOR" | "DEBTOR";
+      type: 'CREDITOR' | 'DEBTOR';
       company: string;
       name?: string;
       phone1?: string;
@@ -633,7 +629,7 @@ export interface components {
       notes?: string;
       /** Format: int64 */
       bookingAccountId?: number;
-      bankConnections?: components["schemas"]["SimpleBankConnectionDTO"][];
+      bankConnections?: components['schemas']['SimpleBankConnectionDTO'][];
     };
     SimpleBankConnectionDTO: {
       /** Format: int64 */
@@ -649,7 +645,7 @@ export interface components {
     };
     /** @description A response containing one matching */
     MatchingResponse: {
-      matching?: components["schemas"]["Matching"];
+      matching?: components['schemas']['Matching'];
     };
     /** @description Payment data. */
     FinApiPaymentDTO: {
@@ -668,7 +664,7 @@ export interface components {
       /** Format: date-time */
       executionDate?: string;
       submitted?: boolean;
-      bookings?: components["schemas"]["FinApiPaymentDTO"][];
+      bookings?: components['schemas']['FinApiPaymentDTO'][];
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -694,18 +690,18 @@ export interface components {
         year?: number;
         /** @enum {string} */
         month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+          | 'JANUARY'
+          | 'FEBRUARY'
+          | 'MARCH'
+          | 'APRIL'
+          | 'MAY'
+          | 'JUNE'
+          | 'JULY'
+          | 'AUGUST'
+          | 'SEPTEMBER'
+          | 'OCTOBER'
+          | 'NOVEMBER'
+          | 'DECEMBER';
         /** Format: int32 */
         monthValue?: number;
         leapYear?: boolean;
@@ -727,7 +723,7 @@ export interface components {
     };
     /** @description Data that mainly represent accounting events mostly including a receipt or other document */
     InformationUnitDTO: {
-      fileData?: components["schemas"]["S3FileDTO"];
+      fileData?: components['schemas']['S3FileDTO'];
       processingUserIds?: number[];
       description?: string;
       notes?: string;
@@ -735,28 +731,28 @@ export interface components {
       subCategory?: string;
       /** Format: int64 */
       refObjectId?: number;
-      accounting?: components["schemas"]["InformationUnitAccountingDTO"];
-      contract?: components["schemas"]["InformationUnitContractDTO"];
+      accounting?: components['schemas']['InformationUnitAccountingDTO'];
+      contract?: components['schemas']['InformationUnitContractDTO'];
       /** @enum {string} */
       status?:
-        | "MIN_STATUS"
-        | "CREATED"
-        | "UPLOADED"
-        | "PRE_ASCERTAINED"
-        | "PRE_ASCERTAINED_OCR"
-        | "PRE_ASCERTAINED_HAS_PARTNER"
-        | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-        | "ASCERTAINED"
-        | "ASCERTAINED_PAYMENT_INSTANCES"
-        | "ASCERTAINMENT_VALIDATED"
-        | "SERVICE_VALIDATED"
-        | "PAYMENT_APPROVED"
-        | "PAID"
-        | "MATCHED"
-        | "PARTIALLY_MATCHED"
-        | "REVIEWED"
-        | "EXPORTED"
-        | "MAX_STATUS";
+        | 'MIN_STATUS'
+        | 'CREATED'
+        | 'UPLOADED'
+        | 'PRE_ASCERTAINED'
+        | 'PRE_ASCERTAINED_OCR'
+        | 'PRE_ASCERTAINED_HAS_PARTNER'
+        | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+        | 'ASCERTAINED'
+        | 'ASCERTAINED_PAYMENT_INSTANCES'
+        | 'ASCERTAINMENT_VALIDATED'
+        | 'SERVICE_VALIDATED'
+        | 'PAYMENT_APPROVED'
+        | 'PAID'
+        | 'MATCHED'
+        | 'PARTIALLY_MATCHED'
+        | 'REVIEWED'
+        | 'EXPORTED'
+        | 'MAX_STATUS';
       paid?: boolean;
       relevantForTaxes?: boolean;
       paused?: boolean;
@@ -764,18 +760,18 @@ export interface components {
       invoiceNumber?: string;
       /** Format: int64 */
       partnerId?: number;
-      matching?: components["schemas"]["Matching"];
+      matching?: components['schemas']['Matching'];
       /** Format: int64 */
       paymentAccountId?: number;
       /** @enum {string} */
-      paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
-      statusChanges?: components["schemas"]["InformationUnitStatusChangeDTO"][];
+      paymentAccountType?: 'CASH_BOOK' | 'BANK_ACCOUNT';
+      statusChanges?: components['schemas']['InformationUnitStatusChangeDTO'][];
       /** Format: int64 */
       costCenter1Id?: number;
       /** Format: int64 */
       costCenter2Id?: number;
-      lineItems?: components["schemas"]["LineItemDTO"][];
-      executedPayments?: components["schemas"]["FinApiPaymentDTO"][];
+      lineItems?: components['schemas']['LineItemDTO'][];
+      executedPayments?: components['schemas']['FinApiPaymentDTO'][];
       reviewed?: boolean;
       financialAssetId?: number;
       /** Format: int64 */
@@ -797,42 +793,42 @@ export interface components {
       changedBySystemEvent?: boolean;
       /** @enum {string} */
       oldStatus?:
-        | "MIN_STATUS"
-        | "CREATED"
-        | "UPLOADED"
-        | "PRE_ASCERTAINED"
-        | "PRE_ASCERTAINED_OCR"
-        | "PRE_ASCERTAINED_HAS_PARTNER"
-        | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-        | "ASCERTAINED"
-        | "ASCERTAINED_PAYMENT_INSTANCES"
-        | "ASCERTAINMENT_VALIDATED"
-        | "SERVICE_VALIDATED"
-        | "PAYMENT_APPROVED"
-        | "PAID"
-        | "MATCHED"
-        | "REVIEWED"
-        | "EXPORTED"
-        | "MAX_STATUS";
+        | 'MIN_STATUS'
+        | 'CREATED'
+        | 'UPLOADED'
+        | 'PRE_ASCERTAINED'
+        | 'PRE_ASCERTAINED_OCR'
+        | 'PRE_ASCERTAINED_HAS_PARTNER'
+        | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+        | 'ASCERTAINED'
+        | 'ASCERTAINED_PAYMENT_INSTANCES'
+        | 'ASCERTAINMENT_VALIDATED'
+        | 'SERVICE_VALIDATED'
+        | 'PAYMENT_APPROVED'
+        | 'PAID'
+        | 'MATCHED'
+        | 'REVIEWED'
+        | 'EXPORTED'
+        | 'MAX_STATUS';
       /** @enum {string} */
       newStatus?:
-        | "MIN_STATUS"
-        | "CREATED"
-        | "UPLOADED"
-        | "PRE_ASCERTAINED"
-        | "PRE_ASCERTAINED_OCR"
-        | "PRE_ASCERTAINED_HAS_PARTNER"
-        | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-        | "ASCERTAINED"
-        | "ASCERTAINED_PAYMENT_INSTANCES"
-        | "ASCERTAINMENT_VALIDATED"
-        | "SERVICE_VALIDATED"
-        | "PAYMENT_APPROVED"
-        | "PAID"
-        | "MATCHED"
-        | "REVIEWED"
-        | "EXPORTED"
-        | "MAX_STATUS";
+        | 'MIN_STATUS'
+        | 'CREATED'
+        | 'UPLOADED'
+        | 'PRE_ASCERTAINED'
+        | 'PRE_ASCERTAINED_OCR'
+        | 'PRE_ASCERTAINED_HAS_PARTNER'
+        | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+        | 'ASCERTAINED'
+        | 'ASCERTAINED_PAYMENT_INSTANCES'
+        | 'ASCERTAINMENT_VALIDATED'
+        | 'SERVICE_VALIDATED'
+        | 'PAYMENT_APPROVED'
+        | 'PAID'
+        | 'MATCHED'
+        | 'REVIEWED'
+        | 'EXPORTED'
+        | 'MAX_STATUS';
       note?: string;
       /** Format: int64 */
       id?: number;
@@ -852,7 +848,7 @@ export interface components {
       /** Format: date-time */
       updated?: string;
       description?: string;
-      lineItemList?: components["schemas"]["LineItemDTO"][];
+      lineItemList?: components['schemas']['LineItemDTO'][];
     };
     S3FileDTO: {
       /** Format: int64 */
@@ -888,7 +884,7 @@ export interface components {
     };
     /** @description a bank account */
     BankAccountResponse: {
-      bankAccount?: components["schemas"]["FinApiBankAccountDTO"];
+      bankAccount?: components['schemas']['FinApiBankAccountDTO'];
     };
     /** @description data of a bank account as returned by finApi */
     FinApiBankAccountDTO: {
@@ -932,7 +928,7 @@ export interface components {
       firstName: string;
       lastName: string;
       keycloakId?: string;
-      userSettings?: components["schemas"]["UserSettingsDTO"];
+      userSettings?: components['schemas']['UserSettingsDTO'];
       enabled?: boolean;
       processingInformationUnitIds?: number[];
       /** Format: int64 */
@@ -944,7 +940,7 @@ export interface components {
       updated?: string;
     };
     UserResponse: {
-      user?: components["schemas"]["UserDTO"];
+      user?: components['schemas']['UserDTO'];
     };
     /** @description The data needed to create a new transaction assign */
     TransactionAssignCreateDTO: {
@@ -960,14 +956,7 @@ export interface components {
        * @description The tax type for the created journal entry
        * @enum {string}
        */
-      taxType?:
-        | "RC_19"
-        | "IG_ERW_19"
-        | "IG_ERW_7"
-        | "STANDARD_19"
-        | "STANDARD_7"
-        | "CUSTOM"
-        | "NONE";
+      taxType?: 'RC_19' | 'IG_ERW_19' | 'IG_ERW_7' | 'STANDARD_19' | 'STANDARD_7' | 'CUSTOM' | 'NONE';
     };
     /** @description Data of a transaction assign */
     TransactionAssign: {
@@ -985,7 +974,7 @@ export interface components {
     };
     /** @description A response containing a transaction assign */
     TransactionAssignResponse: {
-      transactionAssign?: components["schemas"]["TransactionAssign"];
+      transactionAssign?: components['schemas']['TransactionAssign'];
     };
     JournalEntryImportContainerCreateDTO: {
       /** Format: int64 */
@@ -1001,16 +990,16 @@ export interface components {
       created?: string;
       /** Format: date-time */
       updated?: string;
-      s3File?: components["schemas"]["S3FileDTO"];
+      s3File?: components['schemas']['S3FileDTO'];
       name?: string;
       /** Format: int64 */
       refObjectId?: number;
       /** Format: int64 */
       importMappingId?: number;
-      journalEntries?: components["schemas"]["JournalEntryDTO"][];
+      journalEntries?: components['schemas']['JournalEntryDTO'][];
     };
     JournalEntryImportContainerResponse: {
-      importContainer?: components["schemas"]["JournalEntryImportContainerDTO"];
+      importContainer?: components['schemas']['JournalEntryImportContainerDTO'];
     };
     ImportDataDTO: {
       externalAccountNumbers?: number[];
@@ -1021,7 +1010,7 @@ export interface components {
       s3FileId?: number;
     };
     ImportDataResponse: {
-      importData?: components["schemas"]["ImportDataDTO"];
+      importData?: components['schemas']['ImportDataDTO'];
     };
     BookingAccountMappingDTO: {
       /** Format: int64 */
@@ -1056,8 +1045,8 @@ export interface components {
       name: string;
       /** Format: int64 */
       refObjectId: number;
-      accountMappings: components["schemas"]["BookingAccountMappingDTO"][];
-      costCenterMappings?: components["schemas"]["CostCenterMappingDTO"][];
+      accountMappings: components['schemas']['BookingAccountMappingDTO'][];
+      costCenterMappings?: components['schemas']['CostCenterMappingDTO'][];
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -1067,7 +1056,7 @@ export interface components {
       updated?: string;
     };
     ImportMappingResponse: {
-      importMapping?: components["schemas"]["ImportMappingDTO"];
+      importMapping?: components['schemas']['ImportMappingDTO'];
     };
     CostCenterCreateDTO: {
       name: string;
@@ -1076,16 +1065,11 @@ export interface components {
     };
     CallbackDTO: {
       /** @enum {string} */
-      status?:
-        | "NOT_YET_STARTED"
-        | "IN_PROGRESS"
-        | "WEB_FORM_REQUIRED"
-        | "COMPLETED"
-        | "COMPLETED_WITH_ERROR";
+      status?: 'NOT_YET_STARTED' | 'IN_PROGRESS' | 'WEB_FORM_REQUIRED' | 'COMPLETED' | 'COMPLETED_WITH_ERROR';
     };
-    UpdateBankCallbackDTO: components["schemas"]["CallbackDTO"] & {
+    UpdateBankCallbackDTO: components['schemas']['CallbackDTO'] & {
       taskId?: string;
-      webForm?: components["schemas"]["WebFormDTO"];
+      webForm?: components['schemas']['WebFormDTO'];
     };
     WebFormDTO: {
       id?: string;
@@ -1096,22 +1080,22 @@ export interface components {
       expiresAt?: string;
       /** @enum {string} */
       type?:
-        | "BANK_CONNECTION_IMPORT"
-        | "BANK_CONNECTION_UPDATE"
-        | "PAYMENT_WITH_ACCOUNT_ID"
-        | "STANDALONE_PAYMENT"
-        | "DIRECT_DEBIT_WITH_ACCOUNT_ID"
-        | "STANDING_ORDER";
+        | 'BANK_CONNECTION_IMPORT'
+        | 'BANK_CONNECTION_UPDATE'
+        | 'PAYMENT_WITH_ACCOUNT_ID'
+        | 'STANDALONE_PAYMENT'
+        | 'DIRECT_DEBIT_WITH_ACCOUNT_ID'
+        | 'STANDING_ORDER';
       /** @enum {string} */
       status?:
-        | "NOT_YET_OPENED"
-        | "IN_PROGRESS"
-        | "COMPLETED"
-        | "COMPLETED_WITH_ERROR"
-        | "EXPIRED"
-        | "ABORTED";
+        | 'NOT_YET_OPENED'
+        | 'IN_PROGRESS'
+        | 'COMPLETED'
+        | 'COMPLETED_WITH_ERROR'
+        | 'EXPIRED'
+        | 'ABORTED';
     };
-    WebFormFinalisedCallbackDTO: components["schemas"]["CallbackDTO"] & {
+    WebFormFinalisedCallbackDTO: components['schemas']['CallbackDTO'] & {
       webFormId?: string;
     };
     /** @description A list of payments for a bank account */
@@ -1119,7 +1103,7 @@ export interface components {
       callbackUrlBasePath: string;
       /** Format: int64 */
       finApiBankAccountId: number;
-      positions: components["schemas"]["CreatePaymentPositionDTO"][];
+      positions: components['schemas']['CreatePaymentPositionDTO'][];
       url: string;
     };
     /** @description Data of a position as part of a payment */
@@ -1130,17 +1114,17 @@ export interface components {
     };
     /** @description a payment */
     FinApiPaymentResponse: {
-      payment?: components["schemas"]["FinApiPaymentDTO"];
+      payment?: components['schemas']['FinApiPaymentDTO'];
     };
     /** @description Data to create scheduled payment instance */
     PaymentInstanceCreateScheduledDTO: {
-      createScheduledDTOList: components["schemas"]["PaymentInstanceCreateScheduledDTO"][];
+      createScheduledDTOList: components['schemas']['PaymentInstanceCreateScheduledDTO'][];
     };
     /** @description Data to create regular payment instance */
     PaymentInstanceCreateRegularDTO: {
       /** Format: int64 */
       informationUnitId: number;
-      journalEntries: components["schemas"]["JournalEntryDTO"][];
+      journalEntries: components['schemas']['JournalEntryDTO'][];
     };
     /** @description The data needed to create a new matching */
     MatchingCreateDTO: {
@@ -1150,7 +1134,7 @@ export interface components {
        * @description The action to take if a difference between the amount occurs
        * @enum {string}
        */
-      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
+      differenceAction?: 'PARTIAL_PAYMENT' | 'SKONTO' | 'DEFECTIVE_PERFORMANCE';
     };
     /** @description Data to create an information unit */
     InformationUnitCreateDTO: {
@@ -1162,7 +1146,7 @@ export interface components {
       /** Format: int64 */
       paymentAccountId?: number;
       /** @enum {string} */
-      paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
+      paymentAccountType?: 'CASH_BOOK' | 'BANK_ACCOUNT';
       paid?: boolean;
       attachToFinancialAsset?: boolean;
     };
@@ -1184,10 +1168,10 @@ export interface components {
       userId?: number;
     };
     InformationUnitCommentResponse: {
-      comment?: components["schemas"]["InformationUnitCommentDTO"];
+      comment?: components['schemas']['InformationUnitCommentDTO'];
     };
     S3FileResponse: {
-      file?: components["schemas"]["S3FileDTO"];
+      file?: components['schemas']['S3FileDTO'];
     };
     /** @description Data necessary to create a new cash book transaction */
     CashBookTransactionCreationDTO: {
@@ -1204,24 +1188,24 @@ export interface components {
       webFormUri?: string;
     };
     UsersResponse: {
-      users?: components["schemas"]["UserDTO"][];
+      users?: components['schemas']['UserDTO'][];
     };
     /** @description A response containing many transaction assign */
     TransactionAssignsResponse: {
-      transactionAssigns?: components["schemas"]["TransactionAssign"][];
+      transactionAssigns?: components['schemas']['TransactionAssign'][];
     };
     JournalEntryImportContainersResponse: {
-      importContainers?: components["schemas"]["JournalEntryImportContainerDTO"][];
+      importContainers?: components['schemas']['JournalEntryImportContainerDTO'][];
     };
     ImportMappingsResponse: {
-      importMappings?: components["schemas"]["ImportMappingDTO"][];
+      importMappings?: components['schemas']['ImportMappingDTO'][];
     };
     NodeTypesDTO: {
       nodeTypes?: string[];
     };
     /** @description A response containing a number of matchings */
     MatchingsResponse: {
-      matchings?: components["schemas"]["Matching"][];
+      matchings?: components['schemas']['Matching'][];
     };
     Pageable: {
       /** Format: int32 */
@@ -1231,10 +1215,10 @@ export interface components {
       sort?: string[];
     };
     InformationUnitCommentsResponse: {
-      comments?: components["schemas"]["InformationUnitCommentDTO"][];
+      comments?: components['schemas']['InformationUnitCommentDTO'][];
     };
     S3FilesResponse: {
-      files?: components["schemas"]["S3FileDTO"][];
+      files?: components['schemas']['S3FileDTO'][];
     };
     /** @description data of a bank transaction as returned by finApi */
     FinApiBankTransactionDTO: {
@@ -1249,9 +1233,9 @@ export interface components {
       finApiId?: number;
       /** Format: int64 */
       accountId?: number;
-      counterpart?: components["schemas"]["FinApiPaymentCounterpartDTO"];
-      category?: components["schemas"]["FinApiPaymentCategoryDTO"];
-      labels?: components["schemas"]["FinApiPaymentLabelDTO"][];
+      counterpart?: components['schemas']['FinApiPaymentCounterpartDTO'];
+      category?: components['schemas']['FinApiPaymentCategoryDTO'];
+      labels?: components['schemas']['FinApiPaymentLabelDTO'][];
       /** Format: date-time */
       valueDate?: string;
       /** Format: date-time */
@@ -1281,15 +1265,15 @@ export interface components {
        * @enum {integer}
        */
       status?: 100 | 200 | 300;
-      matching?: components["schemas"]["Matching"];
-      transactionAssign?: components["schemas"]["TransactionAssign"];
+      matching?: components['schemas']['Matching'];
+      transactionAssign?: components['schemas']['TransactionAssign'];
       new?: boolean;
       potentialDuplicate?: boolean;
       adjustingEntry?: boolean;
     };
     /** @description single bank transaction */
     FinApiBankTransactionResponse: {
-      transaction?: components["schemas"]["FinApiBankTransactionDTO"];
+      transaction?: components['schemas']['FinApiBankTransactionDTO'];
     };
     /** @description data of a payment category as returned by finApi */
     FinApiPaymentCategoryDTO: {
@@ -1348,7 +1332,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["WorkspaceResponse"];
+          'application/json': components['schemas']['WorkspaceResponse'];
         };
       };
     };
@@ -1358,19 +1342,19 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["WorkspaceResponse"];
+          'application/json': components['schemas']['WorkspaceResponse'];
         };
       };
       /** Bad Request */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["Workspace"];
+        'application/json': components['schemas']['Workspace'];
       };
     };
   };
@@ -1384,7 +1368,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1399,13 +1383,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UserCreateDTO"];
+        'application/json': components['schemas']['UserCreateDTO'];
       };
     };
   };
@@ -1419,7 +1403,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1429,7 +1413,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1439,13 +1423,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UserRightsDTO"][];
+        'application/json': components['schemas']['UserRightsDTO'][];
       };
     };
   };
@@ -1459,7 +1443,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1474,13 +1458,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UserRightsDTO"];
+        'application/json': components['schemas']['UserRightsDTO'];
       };
     };
   };
@@ -1489,7 +1473,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["RefObjectsResponse"];
+          'application/json': components['schemas']['RefObjectsResponse'];
         };
       };
     };
@@ -1499,17 +1483,17 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["RefObjectsResponse"];
+          'application/json': components['schemas']['RefObjectsResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": (
-          | components["schemas"]["RefEnterprise"]
-          | components["schemas"]["RefEstate"]
-          | components["schemas"]["RefPerson"]
-          | components["schemas"]["RefRootDTO"]
+        'application/json': (
+          | components['schemas']['RefEnterprise']
+          | components['schemas']['RefEstate']
+          | components['schemas']['RefPerson']
+          | components['schemas']['RefRootDTO']
         )[];
       };
     };
@@ -1519,17 +1503,17 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["RefObjectResponse"];
+          'application/json': components['schemas']['RefObjectResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json":
-          | components["schemas"]["RefEnterprise"]
-          | components["schemas"]["RefEstate"]
-          | components["schemas"]["RefPerson"]
-          | components["schemas"]["RefRootDTO"];
+        'application/json':
+          | components['schemas']['RefEnterprise']
+          | components['schemas']['RefEstate']
+          | components['schemas']['RefPerson']
+          | components['schemas']['RefRootDTO'];
       };
     };
   };
@@ -1543,7 +1527,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["RefObjectResponse"];
+          'application/json': components['schemas']['RefObjectResponse'];
         };
       };
     };
@@ -1558,17 +1542,17 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["RefObjectResponse"];
+          'application/json': components['schemas']['RefObjectResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json":
-          | components["schemas"]["RefEnterprise"]
-          | components["schemas"]["RefEstate"]
-          | components["schemas"]["RefPerson"]
-          | components["schemas"]["RefRootDTO"];
+        'application/json':
+          | components['schemas']['RefEnterprise']
+          | components['schemas']['RefEstate']
+          | components['schemas']['RefPerson']
+          | components['schemas']['RefRootDTO'];
       };
     };
   };
@@ -1582,7 +1566,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1598,13 +1582,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CostCenterUpdateDTO"];
+        'application/json': components['schemas']['CostCenterUpdateDTO'];
       };
     };
   };
@@ -1619,7 +1603,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1634,25 +1618,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstanceResponse"];
+          'application/json': components['schemas']['PaymentInstanceResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1667,31 +1651,31 @@ export interface operations {
       /** the payment instance was successfully updated */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstanceResponse"];
+          'application/json': components['schemas']['PaymentInstanceResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["PaymentInstanceUpdateDTO"];
+        'application/json': components['schemas']['PaymentInstanceUpdateDTO'];
       };
     };
   };
@@ -1705,25 +1689,25 @@ export interface operations {
       /** the payment instance was successfully deleted */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1738,25 +1722,25 @@ export interface operations {
       /** the payment instances was successfully validated */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
+          'application/json': components['schemas']['PaymentInstancesResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1771,25 +1755,25 @@ export interface operations {
       /** validation was successfully revoked from the payment instances */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
+          'application/json': components['schemas']['PaymentInstancesResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1804,25 +1788,25 @@ export interface operations {
       /** the payment instances was successfully approved */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
+          'application/json': components['schemas']['PaymentInstancesResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1837,25 +1821,25 @@ export interface operations {
       /** approval was successfully revoked from the payment instances */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
+          'application/json': components['schemas']['PaymentInstancesResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a payment instance couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1870,7 +1854,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1885,13 +1869,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["PartnerDTO"];
+        'application/json': components['schemas']['PartnerDTO'];
       };
     };
   };
@@ -1905,7 +1889,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -1920,13 +1904,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MatchingResponse"];
+          'application/json': components['schemas']['MatchingResponse'];
         };
       };
       /** in case the matching does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -1941,25 +1925,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MatchingResponse"];
+          'application/json': components['schemas']['MatchingResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the matching does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["MatchingUpdateDTO"];
+        'application/json': components['schemas']['MatchingUpdateDTO'];
       };
     };
   };
@@ -1973,19 +1957,19 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MatchingResponse"];
+          'application/json': components['schemas']['MatchingResponse'];
         };
       };
       /** the requested matching is not deletable */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the requested matching could not be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -2000,7 +1984,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2015,13 +1999,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["JournalEntryUpdateDTO"];
+        'application/json': components['schemas']['JournalEntryUpdateDTO'];
       };
     };
   };
@@ -2035,7 +2019,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2050,7 +2034,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2065,13 +2049,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["InformationUnitDTO"];
+        'application/json': components['schemas']['InformationUnitDTO'];
       };
     };
   };
@@ -2085,7 +2069,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2100,7 +2084,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2115,13 +2099,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CashBookDTO"];
+        'application/json': components['schemas']['CashBookDTO'];
       };
     };
   };
@@ -2135,7 +2119,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2150,37 +2134,37 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["BankAccountResponse"];
+          'application/json': components['schemas']['BankAccountResponse'];
         };
       };
       /** Bad Request */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** a reference object or a bank account is not found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["FinApiBankAccountUpdateDTO"];
+        'application/json': components['schemas']['FinApiBankAccountUpdateDTO'];
       };
     };
   };
@@ -2189,7 +2173,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["UsersResponse"];
+          'application/json': components['schemas']['UsersResponse'];
         };
       };
     };
@@ -2199,13 +2183,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["UserResponse"];
+          'application/json': components['schemas']['UserResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UserCreateDTO"];
+        'application/json': components['schemas']['UserCreateDTO'];
       };
     };
   };
@@ -2214,7 +2198,7 @@ export interface operations {
       /** default response */
       default: {
         content: {
-          "application/json": components["schemas"]["TransactionAssignsResponse"];
+          'application/json': components['schemas']['TransactionAssignsResponse'];
         };
       };
     };
@@ -2224,31 +2208,31 @@ export interface operations {
       /** the transaction assign was successfully created */
       201: {
         content: {
-          "application/json": components["schemas"]["TransactionAssignResponse"];
+          'application/json': components['schemas']['TransactionAssignResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is missing the rights to view the information i.e. due to the status */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case a booking account or ref object or transaction couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["TransactionAssignCreateDTO"];
+        'application/json': components['schemas']['TransactionAssignCreateDTO'];
       };
     };
   };
@@ -2257,7 +2241,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2267,13 +2251,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UserSettingsDTO"];
+        'application/json': components['schemas']['UserSettingsDTO'];
       };
     };
   };
@@ -2287,31 +2271,31 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["JournalEntryImportContainersResponse"];
+          'application/json': components['schemas']['JournalEntryImportContainersResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the reference object does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -2326,43 +2310,43 @@ export interface operations {
       /** Created */
       201: {
         content: {
-          "application/json": components["schemas"]["JournalEntryImportContainerResponse"];
+          'application/json': components['schemas']['JournalEntryImportContainerResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case there is no permission to access the method */
       403: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the reference object or import mapping does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["JournalEntryImportContainerCreateDTO"];
+        'application/json': components['schemas']['JournalEntryImportContainerCreateDTO'];
       };
     };
   };
@@ -2376,25 +2360,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["ImportDataResponse"];
+          'application/json': components['schemas']['ImportDataResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": {
+        'application/json': {
           /** Format: binary */
           file: string;
         };
@@ -2411,7 +2395,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2429,7 +2413,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2444,31 +2428,31 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["ImportMappingsResponse"];
+          'application/json': components['schemas']['ImportMappingsResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the reference object does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -2483,37 +2467,37 @@ export interface operations {
       /** Created */
       201: {
         content: {
-          "application/json": components["schemas"]["ImportMappingResponse"];
+          'application/json': components['schemas']['ImportMappingResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the reference object does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["ImportMappingDTO"];
+        'application/json': components['schemas']['ImportMappingDTO'];
       };
     };
   };
@@ -2527,7 +2511,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2542,13 +2526,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CostCenterCreateDTO"];
+        'application/json': components['schemas']['CostCenterCreateDTO'];
       };
     };
   };
@@ -2562,27 +2546,27 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": unknown;
+          'application/json': unknown;
         };
       };
       /** Unauthorized */
       401: {
         content: {
-          "application/json": unknown;
+          'application/json': unknown;
         };
       };
       /** Not Found */
       404: {
         content: {
-          "application/json": unknown;
+          'application/json': unknown;
         };
       };
     };
     requestBody: {
       content: {
-        "application/json":
-          | components["schemas"]["UpdateBankCallbackDTO"]
-          | components["schemas"]["WebFormFinalisedCallbackDTO"];
+        'application/json':
+          | components['schemas']['UpdateBankCallbackDTO']
+          | components['schemas']['WebFormFinalisedCallbackDTO'];
       };
     };
   };
@@ -2596,19 +2580,19 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["FinApiPaymentResponse"];
+          'application/json': components['schemas']['FinApiPaymentResponse'];
         };
       };
       /** Unauthorized */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Not Found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -2618,37 +2602,37 @@ export interface operations {
       /** Created */
       201: {
         content: {
-          "application/json": components["schemas"]["FinApiPaymentResponse"];
+          'application/json': components['schemas']['FinApiPaymentResponse'];
         };
       };
       /** Bad Request */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Unauthorized */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Not Found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CreatePaymentDTO"];
+        'application/json': components['schemas']['CreatePaymentDTO'];
       };
     };
   };
@@ -2657,31 +2641,31 @@ export interface operations {
       /** the payment instances were successfully created */
       201: {
         content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
+          'application/json': components['schemas']['PaymentInstancesResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case an info unit couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["PaymentInstanceCreateScheduledDTO"];
+        'application/json': components['schemas']['PaymentInstanceCreateScheduledDTO'];
       };
     };
   };
@@ -2690,45 +2674,45 @@ export interface operations {
       /** the payment instance was successfully created */
       201: {
         content: {
-          "application/json": components["schemas"]["PaymentInstanceResponse"];
+          'application/json': components['schemas']['PaymentInstanceResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case an info unit couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["PaymentInstanceCreateRegularDTO"];
+        'application/json': components['schemas']['PaymentInstanceCreateRegularDTO'];
       };
     };
   };
   getPartnersV1: {
     parameters: {
       query: {
-        type?: "CREDITOR" | "DEBTOR";
+        type?: 'CREDITOR' | 'DEBTOR';
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2738,13 +2722,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["PartnerDTO"];
+        'application/json': components['schemas']['PartnerDTO'];
       };
     };
   };
@@ -2753,7 +2737,7 @@ export interface operations {
       /** default response */
       default: {
         content: {
-          "application/json": components["schemas"]["MatchingsResponse"];
+          'application/json': components['schemas']['MatchingsResponse'];
         };
       };
     };
@@ -2763,31 +2747,31 @@ export interface operations {
       /** the matching was successfully created */
       201: {
         content: {
-          "application/json": components["schemas"]["MatchingResponse"];
+          'application/json': components['schemas']['MatchingResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access either the bank account owning the transaction or is missing the rights to view the information i.e. due to the status */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case an info unit or transaction couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["MatchingCreateDTO"];
+        'application/json': components['schemas']['MatchingCreateDTO'];
       };
     };
   };
@@ -2801,7 +2785,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2816,13 +2800,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["JournalEntryDTO"];
+        'application/json': components['schemas']['JournalEntryDTO'];
       };
     };
   };
@@ -2830,48 +2814,48 @@ export interface operations {
     parameters: {
       query: {
         minStatus?:
-          | "MIN_STATUS"
-          | "CREATED"
-          | "UPLOADED"
-          | "PRE_ASCERTAINED"
-          | "PRE_ASCERTAINED_OCR"
-          | "PRE_ASCERTAINED_HAS_PARTNER"
-          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-          | "ASCERTAINED"
-          | "ASCERTAINED_PAYMENT_INSTANCES"
-          | "ASCERTAINMENT_VALIDATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAID"
-          | "MATCHED"
-          | "REVIEWED"
-          | "EXPORTED"
-          | "MAX_STATUS";
+          | 'MIN_STATUS'
+          | 'CREATED'
+          | 'UPLOADED'
+          | 'PRE_ASCERTAINED'
+          | 'PRE_ASCERTAINED_OCR'
+          | 'PRE_ASCERTAINED_HAS_PARTNER'
+          | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+          | 'ASCERTAINED'
+          | 'ASCERTAINED_PAYMENT_INSTANCES'
+          | 'ASCERTAINMENT_VALIDATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAID'
+          | 'MATCHED'
+          | 'REVIEWED'
+          | 'EXPORTED'
+          | 'MAX_STATUS';
         maxStatus?:
-          | "MIN_STATUS"
-          | "CREATED"
-          | "UPLOADED"
-          | "PRE_ASCERTAINED"
-          | "PRE_ASCERTAINED_OCR"
-          | "PRE_ASCERTAINED_HAS_PARTNER"
-          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-          | "ASCERTAINED"
-          | "ASCERTAINED_PAYMENT_INSTANCES"
-          | "ASCERTAINMENT_VALIDATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAID"
-          | "MATCHED"
-          | "REVIEWED"
-          | "EXPORTED"
-          | "MAX_STATUS";
+          | 'MIN_STATUS'
+          | 'CREATED'
+          | 'UPLOADED'
+          | 'PRE_ASCERTAINED'
+          | 'PRE_ASCERTAINED_OCR'
+          | 'PRE_ASCERTAINED_HAS_PARTNER'
+          | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+          | 'ASCERTAINED'
+          | 'ASCERTAINED_PAYMENT_INSTANCES'
+          | 'ASCERTAINMENT_VALIDATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAID'
+          | 'MATCHED'
+          | 'REVIEWED'
+          | 'EXPORTED'
+          | 'MAX_STATUS';
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -2881,13 +2865,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["InformationUnitCreateDTO"];
+        'application/json': components['schemas']['InformationUnitCreateDTO'];
       };
     };
   };
@@ -2901,7 +2885,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["InformationUnitCommentsResponse"];
+          'application/json': components['schemas']['InformationUnitCommentsResponse'];
         };
       };
     };
@@ -2916,13 +2900,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["InformationUnitCommentResponse"];
+          'application/json': components['schemas']['InformationUnitCommentResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["InformationUnitCommentInDTO"];
+        'application/json': components['schemas']['InformationUnitCommentInDTO'];
       };
     };
   };
@@ -2931,13 +2915,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["S3FilesResponse"];
+          'application/json': components['schemas']['S3FilesResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -2947,40 +2931,40 @@ export interface operations {
       /** Created */
       201: {
         content: {
-          "application/json": components["schemas"]["S3FileResponse"];
+          'application/json': components['schemas']['S3FileResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the reference object or payment account does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": {
+        'application/json': {
           /** Format: binary */
           file: string;
-          infoUnitCreateDTO?: components["schemas"]["InformationUnitCreateDTO"];
+          infoUnitCreateDTO?: components['schemas']['InformationUnitCreateDTO'];
           source?: string;
         };
       };
@@ -2996,7 +2980,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3006,13 +2990,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CashBookDTO"];
+        'application/json': components['schemas']['CashBookDTO'];
       };
     };
   };
@@ -3022,14 +3006,14 @@ export interface operations {
         cashBookId: number;
       };
       query: {
-        pageable: components["schemas"]["Pageable"];
+        pageable: components['schemas']['Pageable'];
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3044,13 +3028,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CashBookTransactionCreationDTO"];
+        'application/json': components['schemas']['CashBookTransactionCreationDTO'];
       };
     };
   };
@@ -3059,25 +3043,25 @@ export interface operations {
       /** The bank import will start once the user is redirected to the returned url */
       201: {
         content: {
-          "application/json": components["schemas"]["WebFormUrlResponse"];
+          'application/json': components['schemas']['WebFormUrlResponse'];
         };
       };
       /** The bank import couldn't be started due to a bad request (invalid callback url provided) */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["WebForm2RequestWithCallbackDTO"];
+        'application/json': components['schemas']['WebForm2RequestWithCallbackDTO'];
       };
     };
   };
@@ -3091,37 +3075,37 @@ export interface operations {
       /** A background update has been started */
       201: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** The request was invalid (missing user agent or the provided callback url is invalid) */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** The given bank connection was not found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** The user needs to complete the returned web form to authorize the update */
       418: {
         content: {
-          "application/json": components["schemas"]["WebFormUrlResponse"];
+          'application/json': components['schemas']['WebFormUrlResponse'];
         };
       };
       /** Either we or finApi ran into an issue which we can't recover from */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["WebForm2RequestWithCallbackDTO"];
+        'application/json': components['schemas']['WebForm2RequestWithCallbackDTO'];
       };
     };
   };
@@ -3130,7 +3114,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3145,13 +3129,13 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["TransactionAssignResponse"];
+          'application/json': components['schemas']['TransactionAssignResponse'];
         };
       };
       /** the requested transaction assign could not be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3166,19 +3150,19 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the requested transaction assign was already reviewed */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the requested transaction assign could not be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3194,31 +3178,31 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["JournalEntryImportContainerResponse"];
+          'application/json': components['schemas']['JournalEntryImportContainerResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the reference object or import mapping does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3234,37 +3218,37 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case there is no permission to access the method */
       403: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the import mapping or the reference does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3280,37 +3264,37 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": string;
+          'application/json': string;
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case there is no permission to access the method */
       403: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the import mapping or the reference does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3326,7 +3310,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/octet-stream;charset=UTF-8": string;
+          'application/octet-stream;charset=UTF-8': string;
         };
       };
     };
@@ -3342,31 +3326,31 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["ImportMappingResponse"];
+          'application/json': components['schemas']['ImportMappingResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the import mapping or the reference object does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3382,31 +3366,31 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the import mapping or the reference object does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3421,7 +3405,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3441,7 +3425,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3461,7 +3445,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3481,7 +3465,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3491,7 +3475,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["NodeTypesDTO"];
+          'application/json': components['schemas']['NodeTypesDTO'];
         };
       };
     };
@@ -3502,26 +3486,26 @@ export interface operations {
         informationUnitId?: number;
         refObjectId?: number;
         status?:
-          | "CREATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAYMENT_PENDING"
-          | "PAID"
-          | "PARTIALLY_MATCHED"
-          | "MATCHED";
+          | 'CREATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAYMENT_PENDING'
+          | 'PAID'
+          | 'PARTIALLY_MATCHED'
+          | 'MATCHED';
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
+          'application/json': components['schemas']['PaymentInstancesResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3530,14 +3514,14 @@ export interface operations {
     parameters: {
       query: {
         refObjectId: number;
-        pageable: components["schemas"]["Pageable"];
+        pageable: components['schemas']['Pageable'];
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3553,7 +3537,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["InformationUnitCommentResponse"];
+          'application/json': components['schemas']['InformationUnitCommentResponse'];
         };
       };
     };
@@ -3569,7 +3553,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3582,30 +3566,30 @@ export interface operations {
         subCategory?: string;
         refObjectId?: number;
         status?:
-          | "MIN_STATUS"
-          | "CREATED"
-          | "UPLOADED"
-          | "PRE_ASCERTAINED"
-          | "PRE_ASCERTAINED_OCR"
-          | "PRE_ASCERTAINED_HAS_PARTNER"
-          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-          | "ASCERTAINED"
-          | "ASCERTAINED_PAYMENT_INSTANCES"
-          | "ASCERTAINMENT_VALIDATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAID"
-          | "MATCHED"
-          | "REVIEWED"
-          | "EXPORTED"
-          | "MAX_STATUS";
+          | 'MIN_STATUS'
+          | 'CREATED'
+          | 'UPLOADED'
+          | 'PRE_ASCERTAINED'
+          | 'PRE_ASCERTAINED_OCR'
+          | 'PRE_ASCERTAINED_HAS_PARTNER'
+          | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+          | 'ASCERTAINED'
+          | 'ASCERTAINED_PAYMENT_INSTANCES'
+          | 'ASCERTAINMENT_VALIDATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAID'
+          | 'MATCHED'
+          | 'REVIEWED'
+          | 'EXPORTED'
+          | 'MAX_STATUS';
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3614,48 +3598,48 @@ export interface operations {
     parameters: {
       query: {
         minStatus?:
-          | "MIN_STATUS"
-          | "CREATED"
-          | "UPLOADED"
-          | "PRE_ASCERTAINED"
-          | "PRE_ASCERTAINED_OCR"
-          | "PRE_ASCERTAINED_HAS_PARTNER"
-          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-          | "ASCERTAINED"
-          | "ASCERTAINED_PAYMENT_INSTANCES"
-          | "ASCERTAINMENT_VALIDATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAID"
-          | "MATCHED"
-          | "REVIEWED"
-          | "EXPORTED"
-          | "MAX_STATUS";
+          | 'MIN_STATUS'
+          | 'CREATED'
+          | 'UPLOADED'
+          | 'PRE_ASCERTAINED'
+          | 'PRE_ASCERTAINED_OCR'
+          | 'PRE_ASCERTAINED_HAS_PARTNER'
+          | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+          | 'ASCERTAINED'
+          | 'ASCERTAINED_PAYMENT_INSTANCES'
+          | 'ASCERTAINMENT_VALIDATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAID'
+          | 'MATCHED'
+          | 'REVIEWED'
+          | 'EXPORTED'
+          | 'MAX_STATUS';
         maxStatus?:
-          | "MIN_STATUS"
-          | "CREATED"
-          | "UPLOADED"
-          | "PRE_ASCERTAINED"
-          | "PRE_ASCERTAINED_OCR"
-          | "PRE_ASCERTAINED_HAS_PARTNER"
-          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-          | "ASCERTAINED"
-          | "ASCERTAINED_PAYMENT_INSTANCES"
-          | "ASCERTAINMENT_VALIDATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAID"
-          | "MATCHED"
-          | "REVIEWED"
-          | "EXPORTED"
-          | "MAX_STATUS";
+          | 'MIN_STATUS'
+          | 'CREATED'
+          | 'UPLOADED'
+          | 'PRE_ASCERTAINED'
+          | 'PRE_ASCERTAINED_OCR'
+          | 'PRE_ASCERTAINED_HAS_PARTNER'
+          | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+          | 'ASCERTAINED'
+          | 'ASCERTAINED_PAYMENT_INSTANCES'
+          | 'ASCERTAINMENT_VALIDATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAID'
+          | 'MATCHED'
+          | 'REVIEWED'
+          | 'EXPORTED'
+          | 'MAX_STATUS';
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3668,30 +3652,30 @@ export interface operations {
         subCategory?: string;
         refObjectId?: number;
         status?:
-          | "MIN_STATUS"
-          | "CREATED"
-          | "UPLOADED"
-          | "PRE_ASCERTAINED"
-          | "PRE_ASCERTAINED_OCR"
-          | "PRE_ASCERTAINED_HAS_PARTNER"
-          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
-          | "ASCERTAINED"
-          | "ASCERTAINED_PAYMENT_INSTANCES"
-          | "ASCERTAINMENT_VALIDATED"
-          | "SERVICE_VALIDATED"
-          | "PAYMENT_APPROVED"
-          | "PAID"
-          | "MATCHED"
-          | "REVIEWED"
-          | "EXPORTED"
-          | "MAX_STATUS";
+          | 'MIN_STATUS'
+          | 'CREATED'
+          | 'UPLOADED'
+          | 'PRE_ASCERTAINED'
+          | 'PRE_ASCERTAINED_OCR'
+          | 'PRE_ASCERTAINED_HAS_PARTNER'
+          | 'PRE_ASCERTAINED_HAS_PARTNER_OCR'
+          | 'ASCERTAINED'
+          | 'ASCERTAINED_PAYMENT_INSTANCES'
+          | 'ASCERTAINMENT_VALIDATED'
+          | 'SERVICE_VALIDATED'
+          | 'PAYMENT_APPROVED'
+          | 'PAID'
+          | 'MATCHED'
+          | 'REVIEWED'
+          | 'EXPORTED'
+          | 'MAX_STATUS';
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3701,7 +3685,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3716,25 +3700,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["S3FileResponse"];
+          'application/json': components['schemas']['S3FileResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the file does not exists */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3749,25 +3733,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the file does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3782,25 +3766,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": string;
+          'application/json': string;
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the file does not exist */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** Internal Server Error */
       500: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3815,7 +3799,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3826,14 +3810,14 @@ export interface operations {
         bankAccountIds: number[];
         status?: number;
         fromDate?: string;
-        pageable: components["schemas"]["Pageable"];
+        pageable: components['schemas']['Pageable'];
       };
     };
     responses: {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3848,19 +3832,19 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["FinApiBankTransactionResponse"];
+          'application/json': components['schemas']['FinApiBankTransactionResponse'];
         };
       };
       /** the user is not authorized to access the transaction */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the transaction was not found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };
@@ -3870,7 +3854,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3885,7 +3869,7 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          'application/json': components['schemas']['Response'];
         };
       };
     };
@@ -3901,25 +3885,25 @@ export interface operations {
       /** the journal entry was successfully deleted */
       200: {
         content: {
-          "application/json": components["schemas"]["PaymentInstanceResponse"];
+          'application/json': components['schemas']['PaymentInstanceResponse'];
         };
       };
       /** the request was not valid */
       400: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** the user is not authorized to access the reference object or is missing the rights */
       401: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
       /** in case the payment instance or journal entry couldn't be found */
       404: {
         content: {
-          "application/json": components["schemas"]["MessageResponse"];
+          'application/json': components['schemas']['MessageResponse'];
         };
       };
     };

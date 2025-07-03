@@ -47,6 +47,7 @@ export const PAYMENT_INSTANCES_QUERY = gql`
           approvedDate
           approvedByUserId
           paid
+          bankAccountId
           financialAccounting {
             totalDueAmount
             matchedAmount
