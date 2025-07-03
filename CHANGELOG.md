@@ -14,6 +14,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## unreleased
+### Added
+- feat: Tracing can be switched on via an environment variable at the build time
+
+### Fixed
+- fix: Documents: Support BE to display finished important documents [WEB-1639]
+- fix: Document-Assign: Add Frontend Validation to Input [WEB-1622]
+- fix: teal-ui: fix tooltip component [WEB-1601]
+- fix: Workflow: Edit amount of existing position does not work [WEB-1642]
+
 ## [3.63.0] - 2025-06-26
 ### Added
 - feat: Document-Assign: Add "Buchungstext" input field to document-assign modal [WEB-1591]

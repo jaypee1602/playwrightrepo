@@ -88,7 +88,7 @@ export class InfoUnitService {
           };
         });
 
-      let filteredRemovedJournalEntries;
+      let filteredRemovedJournalEntries = [];
       if (journalEntriesToDelete) {
         filteredRemovedJournalEntries = journalEntriesToDelete
           .filter((item) => item.debitPositions[0])
