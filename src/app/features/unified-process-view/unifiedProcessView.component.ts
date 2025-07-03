@@ -311,7 +311,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     const availableInfoUnits = this.informationUnits.filter((iu) => this.selectedInfoUnit?.id !== iu.id);
     this.infoUnitService.save(
       {
-        id: this.selectedInfoUnit?.id,
+        ...this.selectedInfoUnit,
         hiddenOnUpv: true,
       },
       true,

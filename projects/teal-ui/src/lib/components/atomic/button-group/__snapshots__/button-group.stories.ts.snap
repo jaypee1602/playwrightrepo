@@ -12,7 +12,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -38,7 +38,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -71,7 +71,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -99,7 +99,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -125,7 +125,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                    aria-disabled="true"
                    role="button"
-                   class="disabled ghost horizontal medium primary tealui-button"
+                   class="disabled ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -151,7 +151,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                    aria-disabled="true"
                    role="button"
-                   class="disabled ghost horizontal medium primary tealui-button"
+                   class="disabled ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -186,7 +186,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal large primary tealui-button"
+                   class="ghost horizontal icon-only large primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -212,7 +212,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal large primary tealui-button"
+                   class="ghost horizontal icon-only large primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -245,7 +245,7 @@ exports[`Atomic/Button Group LineNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -271,7 +271,7 @@ exports[`Atomic/Button Group LineNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -304,7 +304,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"
@@ -330,7 +330,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
                    disabled="true"
                    aria-disabled="true"
                    role="button"
-                   class="ghost horizontal medium primary tealui-button"
+                   class="ghost horizontal icon-only medium primary tealui-button"
     >
       <ng-icon role="img"
                class="icon leading-icon"

@@ -7,6 +7,6 @@ metadata:
 data:
   {{- range $key, $val := .Values.envVars }}
   {{- if $val }}
-  {{ $key | upper }}: {{ $val }}
+  {{ $key | upper }}: {{ $val | quote }}
   {{- end }}
   {{- end }}

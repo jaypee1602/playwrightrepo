@@ -110,7 +110,7 @@ type Return = unknown;
       </div>
       <div class="tw-max-h-[80%] tw-overflow-y-auto tw-pt-1 tw-pr-4 -tw-mr-2">
         @if ((options$ | async)?.description) {
-          <p class="tw-text-sm tw-font-normal">{{ (options$ | async)?.description }}</p>
+          <p class="tw-text-sm tw-font-normal" [innerHTML]="(options$ | async)?.description"></p>
         } @else {
           <ng-template #modalContent></ng-template>
         }
