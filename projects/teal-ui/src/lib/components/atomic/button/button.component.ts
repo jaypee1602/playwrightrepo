@@ -197,7 +197,7 @@ export class TealUIButtonComponent implements AfterViewInit, OnChanges {
 
   private checkIconOnly() {
     const textEmpty = (this.content?.nativeElement?.innerText ?? '').trim() === '';
-    const childrenEmpty = (this.content?.nativeElement?.childElementCount ?? 0) > 0;
+    const childrenEmpty = (this.content?.nativeElement?.childElementCount ?? 0) === 0;
     this.iconOnly.set(textEmpty && childrenEmpty);
   }
 
