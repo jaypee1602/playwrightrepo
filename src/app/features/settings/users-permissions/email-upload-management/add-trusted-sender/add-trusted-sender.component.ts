@@ -101,11 +101,6 @@ export class AddTrustedSenderComponent {
         type: 'error',
         title: this.translateService.instant('views.emailUpload.errorMessages.alreadyExists'),
       });
-    } else {
-      this.toastNotificationsService.addToast({
-        type: 'error',
-        title: errorMessage,
-      });
     }
   }
 
@@ -116,12 +111,6 @@ export class AddTrustedSenderComponent {
       .subscribe({
         next: (email: string) => {
           this.workspaceEmail.set(email);
-        },
-        error: (err) => {
-          this.toastNotificationsService.addToast({
-            type: 'error',
-            title: err,
-          });
         },
       });
   }

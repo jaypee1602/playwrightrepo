@@ -17,11 +17,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## unreleased
 ### Added
 - feat: Tracing can be switched on via an environment variable at the build time
+- feat: error HANDLING for graphql [WEB-1640]
 
 ### Fixed
 - fix: Documents: Support BE to display finished important documents [WEB-1639]
 - fix: Document-Assign: Add Frontend Validation to Input [WEB-1622]
 - fix: teal-ui: fix tooltip component [WEB-1601]
+- fix: Matching: Matching proposals display already matched items - No error displayed on approval  [WEB-1640]
 - fix: Workflow: Edit amount of existing position does not work [WEB-1642]
 - fix: Fixed payed with column [WEB-1638]
 
