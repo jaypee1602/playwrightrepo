@@ -5,15 +5,12 @@ import {
   HttpHandler,
   HttpRequest,
   HttpErrorResponse,
-  HttpResponse,
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastNotificationsService } from '@teal-ui';
 import { faro } from '@grafana/faro-web-sdk';
-import { ApolloQueryResult } from '@apollo/client/core';
-import { GraphQLError } from 'graphql/error';
 
 const HIDDEN_ERROR_MESSAGES: string[] = [];
 const HIDDEN_WORD_ERROR_MESSAGES: string[] = [];
@@ -29,18 +26,6 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return next.handle(req).pipe(
-      tap((event: HttpEvent<unknown>) => {
-        if (event instanceof HttpResponse) {
-          const body = event.body as ApolloQueryResult<unknown> | null;
-
-          if (body?.errors) {
-            for (const error of body.errors as readonly GraphQLError[]) {
-              faro.api?.pushError(error as Error);
-              this.handleGraphqlError(error);
-            }
-          }
-        }
-      }),
       catchError((error: unknown) => {
         faro.api?.pushError(error as Error);
 
@@ -65,16 +50,6 @@ export class ErrorsInterceptor implements HttpInterceptor {
         message,
       });
     }
-  }
-
-  private handleGraphqlError(error: GraphQLError): void {
-    const title = this.translateService.instant('notifications.fail');
-
-    this.toastNotificationsService.addToast({
-      type: 'error',
-      title,
-      message: error.message,
-    });
   }
 
   private handleUnknownError(): void {

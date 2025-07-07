@@ -7,10 +7,15 @@ import { Router } from '@angular/router';
 import { STORED_TENANT_KEY } from '@app/shared/constants/store.constants';
 import { WorkspaceModel } from '@app/shared/models/workspace.model';
 import { Apollo } from 'apollo-angular';
-import { InMemoryCache } from '@apollo/client/core';
+import { ApolloLink, InMemoryCache } from '@apollo/client/core';
 import { HttpLink } from 'apollo-angular/http';
 import { environment } from '../../../../environments/environment';
 import { routesList } from '@app/shared/constants';
+import { onError } from '@apollo/client/link/error';
+import { GraphQLError } from 'graphql/error';
+import { faro } from '@grafana/faro-web-sdk';
+import { ToastNotificationsService } from '@teal-ui';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
@@ -22,6 +27,8 @@ export class TenantsService {
 
   constructor(
     private storeService: LocalStoreService,
+    private toastNotificationsService: ToastNotificationsService,
+    private translateService: TranslateService,
     private router: Router,
     private apollo: Apollo,
     private httpLink: HttpLink,
@@ -57,11 +64,20 @@ export class TenantsService {
       } else if (tenantList?.length === 1) {
         this.setTenant(tenantList[0], !tenantFromStore);
         this.apollo.removeClient();
+        const httpLink = this.httpLink.create({ uri: environment.api().graphqlApi });
+        const error = onError(({ operation, graphQLErrors }) => {
+          const context = operation.getContext();
+          const hideErrorToast = context.hideErrorToast;
+          if (graphQLErrors && !hideErrorToast) {
+            for (const error of graphQLErrors as readonly GraphQLError[]) {
+              faro.api?.pushError(error as Error);
+              this.handleGraphqlError(error);
+            }
+          }
+        });
         this.apollo.create({
           cache: new InMemoryCache(),
-          link: this.httpLink.create({
-            uri: environment.api().graphqlApi,
-          }),
+          link: ApolloLink.from([error, httpLink]),
         });
         this.hasTenant$.next(true);
         resolveFn();
@@ -72,6 +88,15 @@ export class TenantsService {
       }
     });
   }
+
+  handleGraphqlError = (error: GraphQLError): void => {
+    const title = this.translateService.instant('notifications.fail');
+    this.toastNotificationsService.addToast({
+      type: 'error',
+      title,
+      message: error.message,
+    });
+  };
 
   setTenant(tenant: WorkspaceModel, reload = true): void {
     this.storeService.persist(STORED_TENANT_KEY, tenant.dnsName);

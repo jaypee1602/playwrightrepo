@@ -70,6 +70,9 @@ export class FinancialAssetsService {
     return this.apollo
       .query({
         query: financialAssetsQuery,
+        context: {
+          hideErrorToast: true,
+        },
         fetchPolicy: 'no-cache',
         variables: {
           searchInput: {
