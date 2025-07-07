@@ -139,10 +139,6 @@ export class EmailUploadManagementComponent implements OnInit {
           }
         },
         error: (err) => {
-          this.toastNotificationsService.addToast({
-            type: 'error',
-            title: err,
-          });
           this.isLoading.set(false);
         },
       });
@@ -188,12 +184,6 @@ export class EmailUploadManagementComponent implements OnInit {
         this.toastNotificationsService.addToast({
           type: 'success',
           title: this.translateService.instant('views.emailUpload.successNotifications.removed'),
-        });
-      },
-      error: (err) => {
-        this.toastNotificationsService.addToast({
-          type: 'error',
-          title: err,
         });
       },
     });

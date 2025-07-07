@@ -228,12 +228,6 @@ export class PaymentInstancesGridComponent implements OnInit {
                 ),
               });
             },
-            error: (err) => {
-              this.toastNotificationsService.addToast({
-                type: 'error',
-                title: err,
-              });
-            },
           });
       });
   }
