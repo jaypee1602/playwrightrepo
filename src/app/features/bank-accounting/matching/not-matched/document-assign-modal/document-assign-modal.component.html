@@ -43,6 +43,7 @@
   <div class="document-assign-form tw-bg-white">
     <tealui-select
       formControlName="assignType"
+      [error]="getError('assignType')"
       [placeholder]="'views.matching.documentAssign.clearingAccount' | translate"
       [options]="[
         {
@@ -61,6 +62,7 @@
     ></tealui-select>
     <tealui-input
       formControlName="bookingText"
+      [error]="getError('bookingText')"
       [placeholder]="'journalEntry.bookingNote' | translate"
     ></tealui-input>
   </div>

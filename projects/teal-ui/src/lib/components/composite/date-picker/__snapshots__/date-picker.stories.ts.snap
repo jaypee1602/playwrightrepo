@@ -12,7 +12,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -38,7 +38,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -65,7 +65,7 @@ exports[`Composite/Date Picker Day smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -615,7 +615,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -641,7 +641,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -668,7 +668,7 @@ exports[`Composite/Date Picker DayRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1151,7 +1151,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1177,7 +1177,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -1191,7 +1191,7 @@ exports[`Composite/Date Picker Month smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1375,7 +1375,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1401,7 +1401,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <div class="content">
           2025
@@ -1415,7 +1415,7 @@ exports[`Composite/Date Picker MonthRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1599,7 +1599,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1626,7 +1626,7 @@ exports[`Composite/Date Picker Year smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1810,7 +1810,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -1837,7 +1837,7 @@ exports[`Composite/Date Picker YearRange smoke-test 1`] = `
                      disabled="true"
                      aria-disabled="true"
                      role="button"
-                     class="ghost horizontal medium primary tealui-button"
+                     class="ghost horizontal icon-only medium primary tealui-button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
