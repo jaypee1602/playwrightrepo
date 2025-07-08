@@ -14,12 +14,21 @@ if (!ref) {
     process.exit(1);
 }
 
-const schemaUrl = `https://raw.githubusercontent.com/Digital-Office-24/web-backend-ng/${ref}/app/spring-graphql/src/main/resources/graphql/schema.graphqls?token=${token}`;
+const owner = 'Digital-Office-24';
+const repo = 'web-backend-ng';
+const filePath = 'app/spring-graphql/src/main/resources/graphql/schema.graphqls';
 const schemaFile = 'schema.graphqls';
 
+const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${ref}`;
+
 async function downloadSchema() {
-    console.log(`⬇️  Fetching schema from: ${schemaUrl}`);
-    const res = await fetch(schemaUrl);
+    console.log(`⬇️  Fetching schema via GitHub API from: ${apiUrl}`);
+    const res = await fetch(apiUrl, {
+        headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github.raw'
+        }
+    });
 
     if (!res.ok) {
         console.error(`❌ Failed to fetch schema: ${res.status} ${res.statusText}`);
