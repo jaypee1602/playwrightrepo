@@ -2,6 +2,9 @@ import { generate } from '@graphql-codegen/cli';
 import { writeFileSync } from 'fs';
 import fetch from 'node-fetch';
 
+import { config } from 'dotenv';
+config();
+
 const token = process.env.TOKEN;
 if (!token) {
     console.error('❌ TOKEN is missing in environment variables.');

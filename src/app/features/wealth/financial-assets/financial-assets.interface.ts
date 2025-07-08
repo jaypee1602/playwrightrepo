@@ -2,7 +2,6 @@
 
 import { FinancialAsset, FinancialAssetType, PageOrder, Document } from '@app/shared/graphql.generated';
 import { Paged } from '@app/shared/grapql/graphql-types/pages.type';
-
 import { PageChangedEvent } from '@teal-ui';
 
 export enum FinancialAssetStatus {

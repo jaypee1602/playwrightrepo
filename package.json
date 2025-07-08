@@ -60,6 +60,7 @@
     "currency.js": "^2.0.4",
     "date-fns": "^3.6.0",
     "debounce-decorator": "^1.0.6",
+    "dotenv": "^17.1.0",
     "file-saver": "^2.0.5",
     "filesize": "^10.1.6",
     "graphql": "^16.11.0",

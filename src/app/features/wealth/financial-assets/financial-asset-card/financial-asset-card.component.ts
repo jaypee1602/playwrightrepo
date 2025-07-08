@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, HostBinding, HostListener, input, output } from '@angular/core';
-import { FinancialAssetTypeEnum } from '@app/shared/models';
 import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
 import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 import { SharedModule } from '@app/shared/shared.module';
@@ -14,6 +13,7 @@ import {
 import { FinancialAssetItem } from '../financial-assets.interface';
 import { IconMap } from '../icon-map';
 import { LocalizedNumberPipe } from '@app/shared/pipes/localized-number.pipe';
+import { FinancialAssetType } from '@app/shared/graphql.generated';
 
 @Component({
   standalone: true,
@@ -38,8 +38,8 @@ export class FinancialAssetCardComponent {
   financialAsset = input.required<FinancialAssetItem>();
   active = input<boolean>(false);
 
-  edit = output<number>();
-  documents = output<number>();
+  edit = output<FinancialAssetItem['id']>();
+  documents = output<FinancialAssetItem['id']>();
 
   constructor(
     private readonly translateService: TranslateService,
@@ -100,8 +100,8 @@ export class FinancialAssetCardComponent {
     const hasAcquisitionValue =
       this.financialAsset().acquisitionValue !== undefined && this.financialAsset().acquisitionValue !== null;
     return (
-      type !== FinancialAssetTypeEnum.BANK_ACCOUNT &&
-      type !== FinancialAssetTypeEnum.LOAN &&
+      type !== FinancialAssetType.BankAccount &&
+      type !== FinancialAssetType.Loan &&
       hasMarketValue &&
       hasAcquisitionValue
     );
@@ -110,15 +110,15 @@ export class FinancialAssetCardComponent {
   protected marketTitle = computed(() => {
     const type = this.assetType();
 
-    if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
+    if (type === FinancialAssetType.RetirementProvision) {
       return this.translateService.instant('financialAssets.maturityBenefit');
     }
 
-    if (type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT) {
+    if (type === FinancialAssetType.InvestmentAccount) {
       return this.translateService.instant('financialAssets.portfolioValue');
     }
 
-    if (type === FinancialAssetTypeEnum.BANK_ACCOUNT || type === FinancialAssetTypeEnum.LOAN) {
+    if (type === FinancialAssetType.BankAccount || type === FinancialAssetType.Loan) {
       return this.translateService.instant('financialAssets.saldo');
     }
 
@@ -128,7 +128,7 @@ export class FinancialAssetCardComponent {
   protected marketValue = computed(() => {
     const type = this.assetType();
 
-    if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
+    if (type === FinancialAssetType.RetirementProvision) {
       return this.financialAsset().maturityBenefit;
     }
 
@@ -159,16 +159,16 @@ export class FinancialAssetCardComponent {
     const type = this.assetType();
 
     const isStandard =
-      type === FinancialAssetTypeEnum.VEHICLE ||
-      type === FinancialAssetTypeEnum.JEWELRY ||
-      type === FinancialAssetTypeEnum.YACHT ||
-      type === FinancialAssetTypeEnum.PRECIOUS_METAL ||
-      type === FinancialAssetTypeEnum.ARTWORK ||
-      type === FinancialAssetTypeEnum.OTHER;
+      type === FinancialAssetType.Vehicle ||
+      type === FinancialAssetType.Jewelry ||
+      type === FinancialAssetType.Yacht ||
+      type === FinancialAssetType.PreciousMetal ||
+      type === FinancialAssetType.Artwork ||
+      type === FinancialAssetType.Other;
 
     const result = [];
 
-    if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
+    if (type === FinancialAssetType.RetirementProvision) {
       result.push({
         id: 'purchase price',
         label: this.translateService.instant('financialAssets.maturityBenefit'),
@@ -176,7 +176,7 @@ export class FinancialAssetCardComponent {
       });
     }
 
-    if (type === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
+    if (type === FinancialAssetType.PrivateEquity) {
       result.push({
         id: 'purchase price',
         label: this.translateService.instant('financialAssets.capitalAmount'),
@@ -186,8 +186,8 @@ export class FinancialAssetCardComponent {
 
     if (
       isStandard ||
-      type === FinancialAssetTypeEnum.REAL_ESTATE ||
-      type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT
+      type === FinancialAssetType.RealEstate ||
+      type === FinancialAssetType.InvestmentAccount
     ) {
       result.push({
         id: 'purchase price',
@@ -196,10 +196,10 @@ export class FinancialAssetCardComponent {
       });
     }
 
-    if (type !== FinancialAssetTypeEnum.INVESTMENT_ACCOUNT) {
+    if (type !== FinancialAssetType.InvestmentAccount) {
       const acquisitionDate = this.financialAsset().acquisitionDate;
       const label =
-        isStandard || type === FinancialAssetTypeEnum.REAL_ESTATE
+        isStandard || type === FinancialAssetType.RealEstate
           ? 'financialAssets.purchaseDate'
           : 'financialAssets.startDate';
 
@@ -211,7 +211,7 @@ export class FinancialAssetCardComponent {
         });
       }
 
-      if (type === FinancialAssetTypeEnum.CRYPTO_CURRENCY) {
+      if (type === FinancialAssetType.CryptoCurrency) {
         result.push({
           id: 'token amount',
           label: this.translateService.instant('financialAssets.tokenAmount'),

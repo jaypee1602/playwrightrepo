@@ -61,6 +61,8 @@ src/environments/environment.ts
 
 *.log
 
+.env
+
 # GraphQL
 schema.graphqls
 schema.graphql
