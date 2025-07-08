@@ -27,6 +27,15 @@ Replace `github_pat_xxx` with your **personal GitHub access token (PAT)**.
 **Note:** The generated files are **not committed to Git**, so each developer needs to generate them locally.
 
 🔒 Recommendation: Store your token securely in 1Password and use the CLI:
+
+```bash
+op item create \
+--title "Github" \
+--vault "Employee" \
+--category="API Credential" \
+"pat_token=github_pat_xxx"
+```
+
 ```bash
 TOKEN="$(op read op://Employee/Github/pat_token)" npm run graphql:generate
 ```
