@@ -24,7 +24,13 @@ TOKEN=github_pat_xxx npm run graphql:generate
 
 Replace `github_pat_xxx` with your **personal GitHub access token (PAT)**.
 
-> **Note:** The generated files are **not committed to Git**, so each developer needs to generate them locally.
+**Note:** The generated files are **not committed to Git**, so each developer needs to generate them locally.
+
+🔒 Recommendation: Store your token securely in 1Password and use the CLI:
+```bash
+TOKEN="$(op read op://Employee/Github/pat_token)" npm run graphql:generate
+```
+This keeps the token out of your shell history.
 
 ### 🔑 How to create a GitHub Fine-Grained Personal Access Token
 
@@ -40,7 +46,6 @@ Replace `github_pat_xxx` with your **personal GitHub access token (PAT)**.
 
 🚨 The token need to be **approved by an organization admin** before it becomes active. This process can take a few minutes or longer, depending on availability.
 
-💡 Alternatively, you can store the token in a `.env` file or use a tool – just make sure **it’s never committed to Git**.
 
 ### 📦 Usage of Generated Types
 
