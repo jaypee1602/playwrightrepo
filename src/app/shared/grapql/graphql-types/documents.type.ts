@@ -1,6 +1,9 @@
 import { Categories, InfoUnitStatusString } from '@app/shared/models';
 import { PageInfo, Partner } from '@app/shared/grapql/graphql-types/index';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FileMetadata {
   id: number;
   name: string;
@@ -10,6 +13,9 @@ export interface FileMetadata {
   fingerprint: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface DocumentInterface {
   id: string;
   category: Categories;
@@ -28,6 +34,9 @@ export interface DocumentInterface {
   fileMeta?: FileMetadata;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface FileMetadata {
   id: number;
   name: string;
@@ -37,6 +46,9 @@ export interface FileMetadata {
   fingerprint: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface UpdateDocumentInput {
   id: string;
   category?: DocumentCategory;
@@ -50,16 +62,25 @@ export interface UpdateDocumentInput {
   approved?: boolean;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface DocumentConnection {
   edges: DocumentEdge[];
   pageInfo: PageInfo;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface DocumentEdge {
   node: DocumentInterface;
   cursor: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface DocumentCounts {
   total: number;
   incomingInvoices: number;
@@ -69,6 +90,9 @@ export interface DocumentCounts {
   importantDocuments: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum DocumentCategory {
   UPLOADED = 'UPLOADED',
   INCOMING_INVOICE = 'INCOMING_INVOICE',
@@ -78,6 +102,9 @@ export enum DocumentCategory {
   IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931Invoice {
   seller: EN16931Party;
   buyer: EN16931Party;
@@ -88,12 +115,18 @@ export interface EN16931Invoice {
   taxExemptionNotes: EN16931TaxExemptionNotes[];
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931TaxExemptionNotes {
   productName: string;
   taxExemptionReason: string;
   taxExemptionCode: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931InvoiceTotals {
   netTotal: number;
   tax19PercentTotal: number;
@@ -102,6 +135,9 @@ export interface EN16931InvoiceTotals {
   prePaidTotal: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931InvoiceLineItem {
   name: string;
   description: string;
@@ -113,6 +149,9 @@ export interface EN16931InvoiceLineItem {
   taxTotalAmount: number;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931InvoiceDetails {
   invoiceNumber: string;
   invoiceDate: string;
@@ -121,6 +160,9 @@ export interface EN16931InvoiceDetails {
   currency: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931Party {
   companyName: string;
   personName: string;
@@ -134,18 +176,27 @@ export interface EN16931Party {
   bankDetails: EN16931BankAccount;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931Address {
   street: string;
   postalCode: string;
   city: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface EN16931BankAccount {
   name: string;
   iban: string;
   bic: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum DocumentStatus {
   MIN_STATUS = 'MIN_STATUS',
   CREATED = 'CREATED',

@@ -14,6 +14,53 @@ When setting up the local dev ecosystem, using the `local-dev-deployment` reposi
 - `keycloakClientId` needs to have the value `do24test`
 - `keycloakClientSecret` needs to have the value, that is written into the `.env` file of the `local-dev-deployment` repository, when the `init-deploy.sh` has been called
 
+## 🔧 Local GraphQL Code Generation (REQUIRED)
+
+To generate the TypeScript types for our GraphQL schema **locally**, run the following command:
+
+```bash
+TOKEN=github_pat_xxx npm run graphql:generate
+```
+
+Replace `github_pat_xxx` with your **personal GitHub access token (PAT)**.
+
+> **Note:** The generated files are **not committed to Git**, so each developer needs to generate them locally.
+
+### 🔑 How to create a GitHub Fine-Grained Personal Access Token
+
+1. Go to your GitHub profile → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**  
+   👉 [https://github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens)
+2. Click **Generate new token**
+3. Choose a name and set an expiration date
+4. Under **Resource owner**, select **`Digital-Office-24`**
+5. Under **Repositories**, select **`Digital-Office-24/web-backend-ng`**
+6. Under **Repository permissions**, set `Contents` to **Read-only**
+7. Generate the token and **copy it** – it will only be shown once
+8. Use it in the command above like `TOKEN=...`
+
+🚨 The token need to be **approved by an organization admin** before it becomes active. This process can take a few minutes or longer, depending on availability.
+
+💡 Alternatively, you can store the token in a `.env` file or use a tool – just make sure **it’s never committed to Git**.
+
+### 📦 Usage of Generated Types
+
+From now on, **all GraphQL types** must be imported from:
+
+```ts
+import { } from '@app/shared/graphql.generated';
+```
+
+Please do **not** redefine or duplicate GraphQL types manually. This ensures consistency and full type safety across the project.
+
+You can also extract the type of individual fields using **indexed access types**, for example:
+
+```ts
+type FinancialAssetItem = Pick<FinancialAsset, | 'id' | 'name'>
+type AssetId = FinancialAssetItem["id"];
+```
+
+This helps keep your types in sync with the schema and avoids unnecessary redundancy.
+
 ## Development server
 
 - Run `nvm use` for correct node version if you don't have nvm please install the [package](https://github.com/nvm-sh/nvm#installing-and-updating).

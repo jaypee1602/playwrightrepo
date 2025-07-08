@@ -1,3 +1,6 @@
+/**
+ * @deprecated the method should not be used
+ */
 export interface BankConnectionType {
   id: string;
   name?: string;
@@ -8,6 +11,9 @@ export interface BankConnectionType {
   bankAccounts: BankAccountsType[];
 }
 
+/**
+ * @deprecated the method should not be used
+ */
 export interface BankType {
   id: string;
   name: string;
@@ -20,6 +26,9 @@ export interface BankType {
   icon: string;
 }
 
+/**
+ * @deprecated the method should not be used
+ */
 export interface BankAccountsType {
   id: string;
   connectionId: string;
@@ -45,12 +54,18 @@ export interface BankAccountsType {
   unitName: string;
   bank: BankType;
 }
+/**
+ * @deprecated the method should not be used
+ */
 export interface BankAccountChanges {
   changesPercentage: number;
   changesValue: number;
   interval: string;
 }
 
+/**
+ * @deprecated the method should not be used
+ */
 export interface SimpleBankConnection {
   id: string;
   iban: string;

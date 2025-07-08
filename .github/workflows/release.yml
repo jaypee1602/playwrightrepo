@@ -28,6 +28,11 @@ jobs:
           npm ci --no-audit --no-fund
           npm install --no-audit --no-fund @rollup/rollup-linux-x64-gnu
 
+      - name: Generate GraphQL Schema
+        run: npm run graphql:generate
+        env:
+          TOKEN: ${{ secrets.DEPLOY_KEY }}
+
       - name: Build
         run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production
 

@@ -11,6 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     name: 'Build and Publish'
     steps:
+      - name: Get App Token
+        uses: actions/create-github-app-token@v2
+        id: get-token
+        with:
+          app-id: ${{ vars.CHECKOUT_APP_ID }}
+          private-key: ${{ secrets.CHECKOUT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: web-frontend,web-backend-ng
+      
       - uses: actions/checkout@v4
 
       - name: Use Node.js
@@ -24,6 +33,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm install --no-audit --no-fund @rollup/rollup-linux-x64-gnu
+
+      - name: Generate GraphQL Schema
+        run: npm run graphql:generate
+        env:
+          TOKEN: ${{ steps.get-token.outputs.token }}
 
       - name: Build
         run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production
@@ -137,4 +151,3 @@ jobs:
           SLACK_TITLE: 'Snapshot: new frontend has been deployed'
           SLACK_MESSAGE: A new Frontend is available at https://dev.do24.eu/.
           SLACK_FOOTER: ''
-

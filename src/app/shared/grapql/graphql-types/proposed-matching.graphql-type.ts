@@ -2,6 +2,9 @@ import { PageContext, PageInfo } from './general.type.type';
 import { PaymentInstanceGraphql } from './payment-instance.type';
 import { BankTransaction } from './transaction.type';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface ProposedMatching {
   id: string;
   unitId: string;
@@ -18,6 +21,9 @@ export interface ProposedMatching {
   completed?: boolean;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface ProposedMatchingSearchInput {
   orderBy: string;
   pageContext: PageContext;
@@ -25,16 +31,25 @@ export interface ProposedMatchingSearchInput {
   rejected: boolean;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum ProposedMatchingOrderBy {
   ID,
   CONFIDENCE,
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface ProposedMatchingConnection {
   edges: ProposedMatchingEdge[];
   pageInfo: PageInfo;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface ProposedMatchingEdge {
   node: ProposedMatching;
   cursor: string;

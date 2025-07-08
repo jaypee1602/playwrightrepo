@@ -30,6 +30,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.63.0] - 2025-06-26
 ### Added
 - feat: Document-Assign: Add "Buchungstext" input field to document-assign modal [WEB-1591]
+- feat: Tracing can be switched on via an environment variable at the build time
+- feat: codegen graphql types [WEB-1161]
 
 ### Fixed
 - fix: English Translations on Documents Page …/documents/all_categories [WEB-1567]

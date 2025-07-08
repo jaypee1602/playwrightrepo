@@ -1,16 +1,25 @@
 import { SimpleBankConnection, PageInfo } from '@app/shared/grapql/graphql-types';
 import { PageContext } from '@app/shared/grapql/graphql-types/general.type.type';
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PartnerConnection {
   edges: PartnerEdge[];
   pageInfo: PageInfo;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PartnerEdge {
   node: Partner;
   cursor: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface CreatePartnerInput {
   type: PartnerType;
   company: string;
@@ -34,6 +43,9 @@ interface CreateSimpleBankConnection {
   aliasName: string;
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface Partner {
   id: string;
   bookingAccountId: string;
@@ -54,11 +66,17 @@ export interface Partner {
   bankConnections: SimpleBankConnection[];
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export enum PartnerType {
   CREDITOR = 'CREDITOR',
   DEBTOR = 'DEBTOR',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PartnerSearchInput {
   company: string;
   type: PartnerType;
@@ -71,6 +89,9 @@ enum MatchingOrderBy {
   STATUS = 'STATUS',
 }
 
+/**
+ * @deprecated The method should not be used
+ */
 export interface PaymentCounterpart {
   id?: string;
   name?: string;

@@ -60,3 +60,10 @@ src/environments/environment.ts
 /.vscode
 
 *.log
+
+.env
+
+# GraphQL
+schema.graphqls
+schema.graphql
+/src/app/shared/graphql.generated.ts
