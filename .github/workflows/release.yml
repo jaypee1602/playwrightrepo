@@ -14,6 +14,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Get App Token
+        uses: actions/create-github-app-token@v2
+        id: get-token
+        with:
+          app-id: ${{ vars.CHECKOUT_APP_ID }}
+          private-key: ${{ secrets.CHECKOUT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: web-frontend,web-backend-ng
+
       - uses: actions/checkout@v4
 
       - name: Use Node.js
@@ -31,7 +40,7 @@ jobs:
       - name: Generate GraphQL Schema
         run: npm run graphql:generate
         env:
-          TOKEN: ${{ secrets.DEPLOY_KEY }}
+          TOKEN: ${{ steps.get-token.outputs.token }}
 
       - name: Build
         run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production
@@ -110,6 +119,15 @@ jobs:
       - build
     environment: staging
     steps:
+      - name: Get App Token
+        uses: actions/create-github-app-token@v2
+        id: get-token
+        with:
+          app-id: ${{ vars.CHECKOUT_APP_ID }}
+          private-key: ${{ secrets.CHECKOUT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: k8s-deployment
+
       - name: Checkout Frontend Repo
         uses: actions/checkout@v4
         with:
@@ -118,10 +136,11 @@ jobs:
       - name: Checkout Infra Repo
         uses: actions/checkout@v4
         with:
-          repository: 'Digital-Office-24/k8s-deployment'
-          path: 'k8s-deployment'
+          repository: "Digital-Office-24/k8s-deployment"
+          path: "k8s-deployment"
           submodules: false
-          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          token: ${{ steps.get-token.outputs.token }}
+          persist-credentials: false
 
       - name: 'Prepare kubectl & helm'
         env:
@@ -170,4 +189,3 @@ jobs:
           SLACK_TITLE: 'Release: new frontend has been deployed'
           SLACK_MESSAGE: A new Frontend is available at https://stag.do24.eu/.
           SLACK_FOOTER: ''
-
