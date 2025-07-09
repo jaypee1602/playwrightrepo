@@ -34,6 +34,7 @@ jobs:
           echo "$result" >> result.md
 
       - name: Find Comment
+        if: github.event_name == 'pull_request' && github.event.pull_request.number != ''
         uses: peter-evans/find-comment@v3
         id: fc
         with:
@@ -43,7 +44,7 @@ jobs:
           body-includes: Translation Validation Result
          
       - name: Create comment
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.number != ''
         uses: peter-evans/create-or-update-comment@v4
         id: create_comment
         with:
