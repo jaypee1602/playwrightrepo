@@ -16,6 +16,8 @@ When setting up the local dev ecosystem, using the `local-dev-deployment` reposi
 
 ## 🔧 Local GraphQL Code Generation (REQUIRED)
 
+> 🚨🚨🚨 It does not work with an SSH token or anything else. Use the instructions in this readme. 🚨🚨🚨
+
 To generate the TypeScript types for our GraphQL schema **locally**, run the following command:
 
 ```bash
