@@ -19,6 +19,7 @@ import { FinancialAssetFormComponent } from '../financial-asset-form/financial-a
 import { FinancialAssetCreateItem } from '../financial-assets.interface';
 import { FinancialAssetsService } from '../financial-assets.service';
 import { IconMap } from '../icon-map';
+import { financialAssetsFormConfig } from '../financial-asset-form.config';
 
 @UntilDestroy()
 @Component({
@@ -81,7 +82,10 @@ export class FinancialAssetAddModalComponent {
   async submit() {
     this.submitting.set(true);
 
-    const value = this.form.value as FinancialAssetCreateItem;
+    const value = (await financialAssetsFormConfig(
+      this.asset()?.type,
+      this.checkAssetName.bind(this),
+    ).parseAsync(this.form.value)) as FinancialAssetCreateItem;
 
     const documents_upload = value.documents_upload ?? [];
     const profile_Picture_upload = value.profile_Picture_upload;

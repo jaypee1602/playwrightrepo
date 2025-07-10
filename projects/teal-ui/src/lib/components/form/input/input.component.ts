@@ -75,7 +75,7 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           [attr.pattern]="_pattern()"
           [attr.aria-invalid]="attrAriaInvalid()"
           [attr.aria-errormessage]="attrAriaErrorMessage()"
-          (blur)="formatInput($event)"
+          (blur)="handleBlur($event)"
           (input)="onInput()"
         ></textarea>
       } @else {
@@ -97,9 +97,9 @@ const TEALUI_INPUT_VALUE_ACCESSOR: Provider = {
           [attr.pattern]="_pattern()"
           [attr.aria-invalid]="attrAriaInvalid()"
           [attr.aria-errormessage]="attrAriaErrorMessage()"
-          (blur)="formatInput($event)"
+          (blur)="handleBlur($event)"
           (input)="onInput()"
-          (keydown.enter)="formatInput($event)"
+          (keydown.enter)="handleBlur($event)"
           (keydown.arrowup)="arrowUp($event)"
           (keydown.arrowdown)="arrowDown($event)"
         />
@@ -249,6 +249,9 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
 
   /** Emits when the input value changes. */
   changed = output<string | number>();
+
+  /** Emits  */
+  afterBlur = output<void>();
 
   private _disabled = false;
   // private _touched = false;
@@ -432,6 +435,11 @@ export class TealUIInputComponent implements ControlValueAccessor, AfterViewInit
       this.setInput(this.formatValue(value - this.step()));
       this.changed.emit(value - this.step());
     }
+  }
+
+  handleBlur(e) {
+    this.formatInput(e);
+    this.afterBlur?.emit();
   }
 
   // Format

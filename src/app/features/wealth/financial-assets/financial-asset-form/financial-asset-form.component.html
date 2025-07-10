@@ -67,6 +67,7 @@
           [label]="getLabel('acquisitionValue')"
           [error]="getError('acquisitionValue')"
           [disabled]="submitting()"
+          (afterBlur)="doSyncAcquisitionAndMarketValue()"
         />
       }
 
