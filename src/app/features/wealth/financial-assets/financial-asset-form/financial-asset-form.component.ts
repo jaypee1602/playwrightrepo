@@ -157,6 +157,10 @@ export class FinancialAssetFormComponent implements OnChanges {
   }
 
   doSyncAcquisitionAndMarketValue() {
+    if (!this.syncAcquisitionAndMarketValue()) {
+      return;
+    }
+
     if (this.form.get('acquisitionValue')?.value && this.form.get('marketValue')) {
       this.form.patchValue(
         {
@@ -170,10 +174,6 @@ export class FinancialAssetFormComponent implements OnChanges {
   }
 
   async checkForm() {
-    if (this.syncAcquisitionAndMarketValue()) {
-      this.doSyncAcquisitionAndMarketValue();
-    }
-
     const dirty = this.form.dirty;
     const errors = await this.validateForm();
 
