@@ -30,9 +30,9 @@ npx playwright install
 
 Environment Variables
 Create a .env file in the project root:
-BASE_URL=https://dev.do24.eu
-E2E_USERNAME=your.username@example.com
-E2E_PASSWORD=yourSecretPassword
+AUTH_URL=https://dev.do24.eu
+VALID_USERNAME=your.username@example.com
+VALID_PASSWORD=yourSecretPassword
 HEADLESS=true
 
 Project structure:
