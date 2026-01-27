@@ -1,31 +1,33 @@
-// pages/loginPage.ts
-import { Page, Locator } from '@playwright/test';
-
+import { Page } from '@playwright/test';
+import { t } from '../utils/translations';
 
 export class LoginPage {
-  readonly page: Page;
-  readonly usernameInput: Locator;
-  readonly passwordInput: Locator;
-  readonly signInButton: Locator;
-  readonly errorMessage: Locator;
+  constructor(public page: Page) {}
 
-  constructor(page: Page) {
-    this.page = page;
-    this.usernameInput = page.getByRole('textbox', { name: 'Username or email' });
-    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
-    this.signInButton = page.getByRole('button', { name: 'Sign In' });
-
-    // Adjust selector to whatever Keycloak error message shows
-    this.errorMessage = page.locator('.kc-feedback-text');
-  }
-
+  // Navigate to login page
   async goto() {
-    await this.page.goto(process.env.AUTH_URL || 'https://stag.do24.eu');
+    await this.page.setViewportSize({ width: 1600, height: 900 });
+    await this.page.goto(process.env.AUTH_URL || 'http://localhost:8080');
   }
 
+  // Login with username + password
   async login(username: string, password: string) {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.signInButton.click();
+    if (!username || !password) {
+      throw new Error('LoginPage.login() requires username and password!');
+    }
+    const usernameInput = this.page.getByRole('textbox', { name: t.username });
+    await usernameInput.waitFor({ state: 'visible', timeout: 5000 });
+    await usernameInput.fill(username);
+
+    const passwordInput = this.page.getByRole('textbox', { name: t.password });
+    await passwordInput.waitFor({ state: 'visible', timeout: 5000 });
+    await passwordInput.fill(password);
+
+    const signInButton = this.page.getByRole('button', { name: t.signIn });
+    await signInButton.waitFor({ state: 'visible', timeout: 5000 });
+    await signInButton.click();
+
+    // Wait until dashboard or main page is loaded
+    await this.page.waitForLoadState('networkidle');
   }
 }

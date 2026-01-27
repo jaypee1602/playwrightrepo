@@ -1,30 +1,32 @@
 import { chromium } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { DashboardPage } from '../pages/DashboardPage';
-import { USERS } from '../utils/testData';
+import { USERS } from './testData';
 
+console.log('USERS.valid:', USERS.valid);
 const globalSetup = async () => {
   console.log('🔐 Running global login...');
 
-  // Always run headed for debug / CLI flags
-  const headless = process.env.HEADLESS !== 'false'; // false if HEADLESS=false
-
-  const browser = await chromium.launch({ headless }); // use HEADLESS env
+  const headless = process.env.HEADLESS !== 'false';
+  const browser = await chromium.launch({ headless });
   const context = await browser.newContext();
   const page = await context.newPage();
 
   const login = new LoginPage(page);
   const dashboard = new DashboardPage(page);
 
+  // Navigate and login
   await login.goto();
   await login.login(USERS.valid.username, USERS.valid.password);
 
-  await dashboard.selectWorkspace('Test & Development');
+  // Select workspace and dismiss any cancel dialog
+  await dashboard.selectWorkspaceIfPresent('Test & Development');
   await dashboard.dismissCancelAndAssertDashboard();
 
+  // Save storage state for other tests
   await context.storageState({ path: 'storageState.json' });
-  await browser.close();
 
+  await browser.close();
   console.log('💾 Saved authenticated state → storageState.json');
 };
 

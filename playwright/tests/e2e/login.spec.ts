@@ -1,37 +1,42 @@
 import { test, expect } from '@playwright/test';
+import { t } from '../utils/translations';
 
 test.describe('Login HappyFlow', () => {
 
   test('should successfully login with valid credentials', async ({ page }) => {
-    // Navigate to login page
     await page.goto(process.env.AUTH_URL!);
 
-    // Happy flow login
-    await page.getByRole('textbox', { name: 'Username or email' })
+    await page.getByRole('textbox', { name: t.username })
       .fill(process.env.VALID_USERNAME!);
+
     await page.locator('#password').fill(process.env.VALID_PASSWORD!);
-    await page.getByRole('button', { name: 'Sign In' }).click();
-    await page.getByRole('combobox', { name: 'Workspace' })
+
+    await page.getByRole('button', { name: t.signIn }).click();
+
+    await page.getByRole('combobox', { name: t.workspace })
       .locator('span')
       .click();
-    await page.getByText('Test & Development').click();
-    await page.getByRole('button', { name: 'Auswahl speichern' }).click();
-    await page.getByRole('button', { name: 'Abbrechen' }).click();
-    await expect(page.locator('do-dashboard .dashboard-header h1')).toBeVisible();
 
+    await page.getByText(t.testWorkspace).click();
+
+    await page.getByRole('button', { name: t.saveSelection }).click();
+    await page.getByRole('button', { name: t.cancel }).click();
+
+    await expect(page.locator('do-dashboard .dashboard-header h1')).toBeVisible();
   });
 
   test('should show an error on invalid credentials', async ({ page }) => {
-    // Navigate to login page
     await page.goto(process.env.BASE_URL);
 
-    // Wrong password and username
-    await page.getByRole('textbox', { name: 'Username or email' })
+    await page.getByRole('textbox', { name: t.username })
       .fill('invalid@domain.com');
-    await page.getByRole('textbox', { name: 'Password' })
+
+    await page.getByRole('textbox', { name: t.password })
       .fill('wrongpassword');
-    await page.getByRole('button', { name: 'Sign In' }).click();
-    await expect(page.getByText('Invalid username or password')).toBeVisible();
+
+    await page.getByRole('button', { name: t.signIn }).click();
+
+    await expect(page.getByText(t.invalidCredentials)).toBeVisible();
   });
 
 });

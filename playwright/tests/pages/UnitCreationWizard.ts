@@ -1,49 +1,61 @@
-// pages/UnitCreationWizard.ts
+import { DashboardPage } from './DashboardPage';
 import { Page } from '@playwright/test';
+import { t } from '../utils/translations';
 
 type UnitType = 'company' | 'person' | 'estate';
 type UserData = { lastName: string; firstName: string; email: string };
 
 export class UnitCreationWizard {
-  constructor(public page: Page) {}
+  readonly page: Page;
+  readonly dashboardPage: DashboardPage;
 
-  // ---------- Wizard Start ----------
+  constructor(page: Page) {
+    this.page = page;
+    this.dashboardPage = new DashboardPage(page);
+  }
+
   async startWizard() {
-    const quickStart = this.page.getByRole('button', { name: 'Jetzt loslegen' });
+    const startUnitCreation = this.page.getByText(t.startUnitCreation, { exact: true });
+    const createStructure = this.page.getByRole('button', {
+      name: t.createStructure,
+    });
 
+    // ⏱ Give the dialog a short chance to appear (first-time flow)
     try {
-      // Wait briefly for quick start button
-      await quickStart.waitFor({ state: 'visible', timeout: 2000 });
-      await quickStart.click();
+      await startUnitCreation.waitFor({ state: 'visible', timeout: 2000 });
+      await startUnitCreation.scrollIntoViewIfNeeded();
+      await startUnitCreation.click();
       return;
-    } catch (e) {
-      // Not visible → use fallback
+    } catch {
+      // Dialog did not appear → normal flow
     }
 
-    // Fallback: open via navigation menu
-    await this.page.getByRole('banner').getByText(/^T$/).click();
-    await this.page.getByRole('link', { name: 'Struktur anlegen' }).click();
+    // Click "create structure"
+    await createStructure.waitFor({ state: 'visible', timeout: 5000 });
+    await createStructure.scrollIntoViewIfNeeded();
+    await createStructure.click();
 
-    // Ensure quickStart is visible here
-    await quickStart.waitFor({ state: 'visible' });
-    await quickStart.click();
+    // Now startUnitCreation MUST appear
+    await startUnitCreation.waitFor({ state: 'visible', timeout: 5000 });
+    await startUnitCreation.scrollIntoViewIfNeeded();
+    await startUnitCreation.click();
   }
 
-  async selectUnitType(type: UnitType) {
-    const map = {
-      company: 'Unternehmen',
-      person: 'Person',
-      estate: 'Immobilie'
-    };
+    async selectUnitType(type: UnitType) {
+      const map = {
+        company: t.companyButton,
+        person: 'Person',
+        estate: t.propertyUnit
+      };
 
-    await this.page.getByRole('button', { name: map[type] }).click();
-  }
+      await this.page.getByRole('button', { name: map[type] }).click();
+    }
 
   // ---------- Fill Unit Details ----------
   async fillUnitDetails(data: any, type: UnitType) {
     switch (type) {
       case 'company':
-        await this.page.getByRole('textbox', { name: 'Firmenname' }).fill(data.companyName);
+        await this.page.locator('input[formcontrolname="name"]').fill(data.companyName);
         await this.clickNext();
         await this.clickNext();
         break;
@@ -51,9 +63,9 @@ export class UnitCreationWizard {
       case 'person':
         await this.page.getByRole('textbox', { name: 'Vorname' }).fill(data.firstName);
         await this.page.getByRole('textbox', { name: 'Nachname' }).fill(data.lastName);
-        if (data.birthDate) {
-          await this.page.getByRole('textbox', { name: 'Geburtsdatum' }).fill(data.birthDate);
-        }
+        // if (data.birthDate) {
+        //   await this.page.getByRole('textbox', { name: 'Geburtsdatum' }).fill(data.birthDate);
+        // }
         await this.clickNext();
         break;
 
@@ -129,4 +141,13 @@ export class UnitCreationWizard {
   async finish() {
     await this.page.getByRole('button', { name: 'Fertig' }).click();
   }
+
+  // ---------- Generic data-cy click ----------
+  async clickByDataCy(dataCy: string) {
+    await this.page.locator(`[data-cy="${dataCy}"]`).click();
+}
+
+  async clickButtonByText(name: string) {
+    await this.page.getByRole('button', { name }).click();
+}
 }

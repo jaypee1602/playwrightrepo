@@ -1,7 +1,8 @@
 export const USERS = {
   valid: {
-    username: process.env.VALID_USERNAME!,
-    password: process.env.VALID_PASSWORD!,
+  username: 'test+blue@do24.eu',
+  //password: 'dgc_svc_bJvNma4_AB',   // develop
+  password: 'blue',
   },
   invalid: {
     username: 'invalid@domain.com',
@@ -10,11 +11,9 @@ export const USERS = {
 };
 
 export const companyUnit = {
-  username: 'test@do24.eu',
-  //password: 'dgc_svc_bJvNma4_AB',   // develop
-  password: 'dgc_svc_bJvNma4_AB',
   workspace: 'Test QA & Partner',
-  
+  userUnit: 'Test User',
+  Property: 'Test Property',
   companyName: 'Test Unternehmen',
 
   finApiUser: 'demo',

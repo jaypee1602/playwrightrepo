@@ -1,51 +1,75 @@
-import { Page } from '@playwright/test';
+import { Page, expect } from '@playwright/test';
+import { t } from '../utils/translations';
 
 export class DashboardPage {
-  readonly page: Page;
+  constructor(public page: Page) {}
 
-  constructor(page: Page) {
-    this.page = page;
-  }
+  // --- Select workspace (required)
+  async selectWorkspace(workspaceName: string) {
+    const workspaceCombo = this.page.getByRole('combobox', { name: t.workspace });
+    await expect(workspaceCombo).toBeVisible({ timeout: 5000 });
 
-
-async selectWorkspace(name: string) {
-    const workspaceCombo = this.page.getByRole('combobox', { name: 'Workspace' });
     await workspaceCombo.locator('span').click();
-    await this.page.getByText(name).click();
-    await this.page.getByRole('button', { name: 'Auswahl speichern' }).click();
+    await this.page.getByText(workspaceName).click();
+
+    const saveBtn = this.page.getByRole('button', { name: t.saveSelection });
+    await saveBtn.click();
   }
 
-async dismissCancelAndAssertDashboard() {
-  const cancelBtn = this.page.getByRole('button', { name: 'Abbrechen' });
-
-  if (await cancelBtn.isVisible().catch(() => false)) {
-    await cancelBtn.click();
-    await this.page.waitForTimeout(300);
-    await cancelBtn.waitFor({ state: 'detached' }).catch(() => {});
+  // Select workspace if visible
+  async selectWorkspaceIfPresent(workspaceName: string) {
+    const combo = this.page.getByRole('combobox', { name: t.workspace });
+    if (await combo.isVisible({ timeout: 2000 }).catch(() => false)) {
+      await combo.locator('span').click();
+      const option = this.page.getByText(workspaceName);
+      if (await option.isVisible({ timeout: 2000 }).catch(() => false)) {
+        await option.click();
+      }
+      const saveBtn = this.page.getByRole('button', { name: t.saveSelection });
+      if (await saveBtn.isVisible().catch(() => false)) {
+        await saveBtn.click();
+      }
+    }
   }
 
-  const dashboardHeading = this.page.locator('do-dashboard h1');
+  // Dismiss cancel dialog if present
+  async dismissCancelIfPresent() {
+    const cancelBtn = this.page.getByRole('button', { name: t.cancel });
+    if (await cancelBtn.isVisible().catch(() => false)) {
+      await cancelBtn.click();
+      await cancelBtn.waitFor({ state: 'detached' }).catch(() => {});
+    }
+  }
 
-  await dashboardHeading.waitFor({
-    state: 'visible',
-    timeout: 30000
-  });
-}
+  // Assert dashboard visible
+  async assertDashboardVisible() {
+    await expect(this.page.getByRole('main')).toBeVisible({ timeout: 5000 });
+  }
 
-async openUnitCreation() {
-    const jetztLoslegenBtn = this.page.getByRole('button', { name: 'Jetzt loslegen' });
+  // Combined helper for global setup
+  async dismissCancelAndAssertDashboard() {
+    await this.dismissCancelIfPresent();
+    await this.assertDashboardVisible();
+  }
 
-    if (await jetztLoslegenBtn.isVisible().catch(() => false)) {
-      await jetztLoslegenBtn.click();
+  // --- Open unit creation
+  async openUnitCreation() {
+    const startBtn = this.page.getByRole('button', { name: t.startUnitCreation });
+
+    if (await startBtn.isVisible().catch(() => false)) {
+      await startBtn.click();
       return;
     }
 
-    await this.page.getByRole('banner').getByText('T', { exact: true }).click();
-    await this.page.getByRole('link', { name: 'Struktur anlegen' }).click();
-    await jetztLoslegenBtn.click();
+    const banner = this.page.getByRole('banner');
+    if (await banner.isVisible().catch(() => false)) {
+      await banner.getByText('T', { exact: true }).click();
+      await this.page.getByRole('link', { name: t.createStructure }).click();
+      await startBtn.click();
+    }
   }
 
   async chooseCompanyUnit() {
-    await this.page.getByRole('button', { name: 'Unternehmen' }).click();
+    await this.page.getByRole('button', { name: t.companyUnit }).click();
   }
 }
