@@ -2,15 +2,28 @@
   "name": "do24-playwright",
   "version": "1.0.0",
   "scripts": {
-    "test:e2e": "playwright test",
-    "test:e2e:headed": "cross-env HEADLESS=false playwright test --headed",
-    "test:e2e:debug": "cross-env HEADLESS=false playwright test --debug"
+    "test": "cucumber-js",
+    "test:headed": "cross-env HEADLESS=false npm test",
+    "test:smoke": "cucumber-js --profile smoke",
+    "test:login": "cucumber-js tests/features/**/*.feature --require-module ts-node/register --require tests/step_definitions/**/*.ts --require tests/support/hooks/**/*.ts --format progress-bar --tags '@login'",
+    "test:upload": "cucumber-js tests/features/**/*.feature --require-module ts-node/register --require tests/step_definitions/**/*.ts --require tests/support/hooks/**/*.ts --format progress-bar --tags '@upload'",
+    "test:unit-creation": "cucumber-js tests/features/**/*.feature --require-module ts-node/register --require tests/step_definitions/**/*.ts --require tests/support/hooks/**/*.ts --format progress-bar --tags '@unit-creation'",
+    "demo": "cross-env HEADLESS=false cucumber-js tests/features/demo-presentation.feature --require-module ts-node/register --require tests/step_definitions/**/*.ts --require tests/support/hooks/**/*.ts --require tests/support/custom-world.ts --format progress-bar --format html:reports/cucumber-report.html --format json:reports/cucumber-report.json --tags '@smoke and @demo'",
+    "demo:all": "cross-env HEADLESS=true cucumber-js tests/features/demo-presentation.feature --require-module ts-node/register --require tests/step_definitions/**/*.ts --require tests/support/hooks/**/*.ts --require tests/support/custom-world.ts --format progress-bar --format html:reports/cucumber-report.html --format json:reports/cucumber-report.json",
+    "codegen": "playwright codegen",
+    "trace": "playwright show-trace",
+    "debug": "cross-env PWDEBUG=1 cucumber-js tests/features/**/*.feature --require-module ts-node/register --require tests/step_definitions/**/*.ts --require tests/support/hooks/**/*.ts --require tests/support/custom-world.ts"
   },
   "dependencies": {
+    "@cucumber/cucumber": "^10.3.1",
     "@playwright/test": "^1.44.0",
-    "dotenv": "^16.3.1"
+    "dotenv": "^16.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
   },
   "devDependencies": {
-    "cross-env": "^10.1.0"
+    "@cucumber/html-formatter": "^21.0.0",
+    "@types/node": "^20.11.5",
+    "cross-env": "^7.0.3"
   }
 }

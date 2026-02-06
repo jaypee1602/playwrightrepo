@@ -34,6 +34,6 @@ module.exports = {
       'progress-bar',
       '@cucumber/pretty-formatter'
     ],
-    tags: '@smoke'
+    tags: '@smoke',
   }
 };
