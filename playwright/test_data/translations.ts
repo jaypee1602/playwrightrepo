@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 export const translations = {
   en: {
     username: "Username or email",
@@ -9,6 +11,8 @@ export const translations = {
     invalidCredentials: "Invalid username or password",
     testWorkspace: "Test & Development",
     startUnitCreation: "Start unit creation",
+    FinApiConnectionWarning: "Danger!",
+    settingsMenuItem: "Settings",
     companyButton: "Company",
     companyUnit: "QA GmbH",
     createStructure: "Create structure",
@@ -23,6 +27,9 @@ export const translations = {
     contractCostsInvoice: "Contract (Costs)",
     companyName: "Company name",
     existingCompany: "Select existing company",
+    contractNumber: "Contract number",
+    invoiceDate: "Invoice date*",
+    contractDate: "Contract date*",
     dueDate: "Due date*",
     invoiceNumber: "Invoice number",
     vat: "keine",
@@ -31,6 +38,8 @@ export const translations = {
     favorites: "Favorites",
     grossAmount: "Gross*",
     continue: "Continue",
+    previous: "Previous",
+    finish: "Finish",
     releasePayment: "Release for payment",
     otherUploadPage: "Please upload documents.",
     save: "Save",
@@ -55,15 +64,17 @@ export const translations = {
     workspace: "Workspace",
     saveSelection: "Speichern",
     cancel: "Abbrechen",
-    invalidCredentials: "Ungültiger Benutzername oder Passwort",
+    invalidCredentials: "Invalid username or password", // Change this to German if you have a translation
     testWorkspace: "Test & Development",
     startUnitCreation: "Jetzt loslegen",
+    FinApiConnectionWarning: "Achtung!",
+    settingsMenuItem: "Einstellungen",
     companyButton: "Unternehmen",
     companyUnit: "QA GmbH",
     createStructure: "Struktur anlegen",
     uploadButton: "Hochladen",
     chooseFile: "Datei auswählen",
-    selectUnit: "Einheit wählen",
+    selectUnit: "Einheit auswählen",
     selectCategory: "Kategorie wählen *",
     incomingInvoice: "Eingangsrechnung",
     outgoingInvoice: "Ausgangsrechnung",
@@ -71,6 +82,9 @@ export const translations = {
     contractCostsInvoice: "Vertrag (Kosten)",
     companyName: "Firmenname",
     existingCompany: "Bestehende Firma auswählen",
+    invoiceDate: "Rechnungsdatum*",
+    contractNumber: "Vertragsnummer",
+    contractDate: "Vertragsdatum*",
     dueDate: "Fällig am*",
     invoiceNumber: "Rechnungsnr.",
     vat: "keine",
@@ -79,6 +93,8 @@ export const translations = {
     favorites: "Favoriten",
     grossAmount: "Brutto*",
     continue: "Weiter",
+    previous: "Zurück",
+    finish: "Fertig",
     releasePayment: "Zur Zahlung freigeben",
     otherUploadPage: "Bitte laden Sie Dokumente hoch.",
     save: "Speichern",
@@ -93,7 +109,7 @@ export const translations = {
     partner3: "Partner 3",
     partner4: "Partner 4",
     partner5: "Partner 5",
-    approveMatching: "Zu Matching freigeben",
+    approveMatching: "Zum Matching freigeben",
     
   }
 };

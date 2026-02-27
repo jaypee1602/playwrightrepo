@@ -8,9 +8,15 @@ playwright-report/
 playwright/test-results/
 playwright/reports/
 
-# Report files
-*.html
-*.json
+# Report files (specific paths only)
+reports/**/*.html
+reports/**/*.json
+test-results/**/*.html
+test-results/**/*.json
+playwright/reports/**/*.html
+playwright/reports/**/*.json
+playwright/test-results/**/*.html
+playwright/test-results/**/*.json
 
 # Environment
 .env

@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 export const USERS = {
     valid: {
         email: process.env.VALID_USERNAME || 'valid@example.com',

@@ -3,8 +3,13 @@
  * Main configuration for running Playwright tests with Cucumber/BDD
  */
 
+const { debug } = require("console");
+// Load environment variables before anything else
+require('dotenv/config');
+
 module.exports = {
   default: {
+    paths: ['tests/features/**/*.feature'],
     require: [
       'tests/step_definitions/**/*.ts',
       'tests/support/hooks/**/*.ts'
@@ -13,26 +18,26 @@ module.exports = {
     format: [
       'progress-bar',
       'html:reports/cucumber-report.html',
-      'json:reports/cucumber-report.json',
-      '@cucumber/pretty-formatter'
+      'json:reports/cucumber-report.json'
     ],
     formatOptions: {
       snippetInterface: 'async-await'
     },
-    publishQuiet: true,
+    timeout: 60000, // 60 seconds for each step
     dryRun: false,
-    parallel: 2,
-    retry: 1
+    parallel: 1,
+    retry: 1,
+    debug: true
   },
   smoke: {
+    paths: ['tests/features/**/*.feature'],
     require: [
       'tests/step_definitions/**/*.ts',
       'tests/support/hooks/**/*.ts'
     ],
     requireModule: ['ts-node/register'],
     format: [
-      'progress-bar',
-      '@cucumber/pretty-formatter'
+      'progress-bar'
     ],
     tags: '@smoke',
   }

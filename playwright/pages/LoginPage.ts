@@ -45,13 +45,22 @@ export class LoginPage {
     }
 
     async dismissModalIfVisible() {
-        const cancelButton = this.page.getByRole('button', { name: t.cancel });
         try {
-            if (await cancelButton.isVisible({ timeout: CONSTANTS.TIMEOUTS.SHORT })) {
-                await cancelButton.click();
-            }
-        } catch {
-            // Modal not visible, continue
+            // Try to find the modal warning text (without exact match for flexibility)
+            const modalwarning = this.page.getByText(t.FinApiConnectionWarning);
+            
+            // Wait for modal to be visible first
+            await modalwarning.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.LONG });
+            
+            // Click cancel button
+            const cancelButton = this.page.getByRole('button', { name: t.cancel });
+            await cancelButton.click();
+            
+            // Wait for modal to disappear
+            await modalwarning.waitFor({ state: 'hidden', timeout: CONSTANTS.TIMEOUTS.SHORT });
+        } catch (error) {
+            // Modal not visible or already dismissed, continue
+            console.log('⚠️ Modal not found or already dismissed');
         }
     }
 

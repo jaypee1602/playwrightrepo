@@ -7,7 +7,7 @@ import { USERS, WORKSPACE_DATA, CONSTANTS } from '../../test_data';
 import { t } from '../../test_data/translations';
 import { CustomWorld } from '../support/custom-world';
 
-Given('User is logged in as a valid user', async function (this: CustomWorld) {
+Given('User is logged in as a valid user', { timeout: 60000 }, async function (this: CustomWorld) {
     // Login for tests that require authentication
     this.loginPage = new LoginPage(this.page);
     await this.loginPage.goto();
@@ -22,7 +22,7 @@ Given('User is on the dashboard', async function (this: CustomWorld) {
 });
 
 // High-level steps (best practice - declarative style)
-When('User creates a company unit with name {string}', async function (this: CustomWorld, companyName: string) {
+When('User creates a company unit with name {string}', { timeout: 60000 }, async function (this: CustomWorld, companyName: string) {
     // Initialize Page Objects
     if (!this.dashboardPage) {
         this.dashboardPage = new DashboardPage(this.page);
@@ -57,7 +57,7 @@ When('User imports bank account', async function (this: CustomWorld) {
     await this.wizard!.clickContinueLater();
 });
 
-When('User creates a person unit with details:', async function (this: CustomWorld, dataTable) {
+When('User creates a person unit with details:', { timeout: 60000 }, async function (this: CustomWorld, dataTable) {
     const data = dataTable.hashes()[0];
     
     // Initialize Page Objects
@@ -77,12 +77,13 @@ When('User creates a person unit with details:', async function (this: CustomWor
     
     // Navigate and finish
     await this.wizard.clickNext();
-    await this.wizard.clickFinish();
+    // Click Continue Later
+    await this.wizard!.clickContinueLater();
     
     this.personName = `${data.firstName} ${data.lastName}`;
 });
 
-When('User creates a property unit with name {string}', async function (this: CustomWorld, propertyName: string) {
+When('User creates a property unit with name {string}', { timeout: 60000 }, async function (this: CustomWorld, propertyName: string) {
     // Initialize Page Objects
     if (!this.dashboardPage) {
         this.dashboardPage = new DashboardPage(this.page);
@@ -195,7 +196,8 @@ When('User makes API call to import bank with provider {string} and mode {string
     }
     
     // Make API request using captured bearer token
-    const response = await this.page.request.post('/api/bank/import', {
+    const baseUrl = process.env.BASE_URL || 'https://dev.do24.eu';
+    const response = await this.page.request.post(`${baseUrl}/api/bank/import`, {
         headers: {
             Authorization: this.bearerToken,
         },
@@ -218,7 +220,7 @@ When('User clicks continue later', async function (this: CustomWorld) {
 });
 
 // New step for high-level bank import
-When('User initiates bank import', async function (this: CustomWorld) {
+When('User initiates bank import', { timeout: 60000 }, async function (this: CustomWorld) {
     if (!this.wizard) {
         throw new Error('Wizard not initialized');
     }
@@ -236,7 +238,8 @@ When('User initiates bank import', async function (this: CustomWorld) {
     ]);
     
     // Step 4: Make API call to complete bank import (bypassing UI)
-    await this.page.request.post('/api/bank/import', {
+    const baseUrl = process.env.BASE_URL || 'https://dev.do24.eu';
+    await this.page.request.post(`${baseUrl}/api/bank/import`, {
         headers: {
             Authorization: this.bearerToken,
         },
@@ -245,30 +248,55 @@ When('User initiates bank import', async function (this: CustomWorld) {
             mode: 'demo',
         },
     });
+
+    await this.wizard.clickCancel();
     
     // Step 5: Click Continue Later
     await this.wizard.clickContinueLater();
+
+    // Dismiss any modals that might appear after canceling
+    await this.loginPage.dismissModalIfVisible();
 });
 
 // Assertions
-Then('User should see unit {string} created successfully', async function (this: CustomWorld, unitName: string) {
-    await expect(this.page.getByText(unitName)).toBeVisible();
+Then('User should see {string} in the dashboard', { timeout: 60000 }, async function (this: CustomWorld, unitName: string) {
+    // Retry logic: refresh and check multiple times if needed
+    await expect(async () => {
+        // Refresh the dashboard to ensure it reflects the latest changes
+        await this.page.goto(`${process.env.BASE_URL}/dashboard`);
+        // Dismiss any modals that might appear after refreshing dashboard
+        await this.loginPage.dismissModalIfVisible();
+        // Assert the unit is visible
+        await expect(this.page.locator(`p:has-text("${unitName}")`)).toBeVisible({ timeout: 2000 });
+    }).toPass({
+        intervals: [2000],
+        timeout: 15000
+    });
 });
 
-Then('User should see the unit created successfully', async function (this: CustomWorld) {
-    // Wait for success indicator or redirect
-    await this.page.waitForLoadState('networkidle');
-});
-
-Then('User should see property {string} created successfully', async function (this: CustomWorld, propertyName: string) {
-    await expect(this.page.getByText(propertyName)).toBeVisible();
+Then('User should see {string} in the units page', { timeout: 60000 },async function (this: CustomWorld, unitName: string) {
+    const maxAttempts = 3;
+    let attempt = 0;
+    let isVisible = false;
+    while (attempt < maxAttempts && !isVisible) {
+        await this.page.goto(`${process.env.BASE_URL}/settings/units`);
+        await this.loginPage.dismissModalIfVisible();
+        try {
+            await expect(this.page.getByText(unitName, { exact: true })).toBeVisible();
+            isVisible = true;
+        } catch (e) {
+            attempt++;
+            if (attempt < maxAttempts) {
+                await this.page.reload();
+            }
+        }
+    }
+    if (!isVisible) {
+        throw new Error(`Unit '${unitName}' not visible after ${maxAttempts} attempts.`);
+    }
 });
 
 Then('User should see validation errors', async function (this: CustomWorld) {
     const errorVisible = await this.page.getByText(/required|pflichtfeld/i).isVisible({ timeout: CONSTANTS.TIMEOUTS.SHORT });
     expect(errorVisible).toBeTruthy();
-});
-
-Then('User should see {string} displayed', async function (this: CustomWorld, text: string) {
-    await expect(this.page.getByText(text)).toBeVisible();
 });

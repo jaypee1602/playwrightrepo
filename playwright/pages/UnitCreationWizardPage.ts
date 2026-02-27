@@ -56,19 +56,43 @@ export class UnitCreationWizardPage {
         await this.webActions.clickByDataCy('button_wizard-continue-later');
     }
 
+    async clickCancel() {
+        await this.page.getByRole('button', { name: 'Cancel' }).click();
+    }
+
     // Person Unit Methods
     async fillPersonDetails(firstName: string, lastName: string, birthDate?: string) {
-        await this.page.getByRole('textbox', { name: 'Vorname' }).fill(firstName);
-        await this.page.getByRole('textbox', { name: 'Nachname' }).fill(lastName);
+        // Wait for page to be stable before interacting
+        await this.page.waitForLoadState('domcontentloaded');
+        
+        const firstNameField = this.page.getByRole('textbox', { name: 'Vorname' });
+        await firstNameField.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        await firstNameField.waitFor({ state: 'attached', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        await firstNameField.click(); // Ensure focus
+        await firstNameField.fill(firstName);
+        
+        const lastNameField = this.page.getByRole('textbox', { name: 'Nachname' });
+        await lastNameField.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        await lastNameField.waitFor({ state: 'attached', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        await lastNameField.click(); // Ensure focus
+        await lastNameField.fill(lastName);
+        
         // Birth date - commented out as in original
         // if (birthDate) {
-        //     await this.page.getByRole('textbox', { name: 'Geburtsdatum' }).fill(birthDate);
+        //     const birthDateField = this.page.getByRole('textbox', { name: 'Geburtsdatum' });
+        //     await birthDateField.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        //     await birthDateField.waitFor({ state: 'attached', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        //     await birthDateField.click();
+        //     await this.page.waitForTimeout(300);
+        //     await birthDateField.fill(birthDate);
         // }
     }
 
     // Property Unit Methods
     async fillPropertyName(propertyName: string) {
-        await this.page.getByRole('textbox').fill(propertyName);
+        // Wait for page to be stable before interacting
+        await this.page.waitForLoadState('domcontentloaded');
+        await this.page.getByLabel('Name', { exact: true }).fill(propertyName);
     }
 
     async clickContinue() {
@@ -81,15 +105,17 @@ export class UnitCreationWizardPage {
 
     // Navigation Methods
     async clickNext() {
-        await this.webActions.clickButton('Weiter', false);
+        const continueButton = this.page.getByRole('button', { name: t.continue, exact: true });
+        await continueButton.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        await continueButton.click();
     }
 
     async clickPrevious() {
-        await this.webActions.clickButton('Zurück', false);
+        await this.webActions.clickButton(t.previous, false);
     }
 
     async clickFinish() {
-        await this.webActions.clickButton('Fertig', false);
+        await this.webActions.clickButton(t.finish, false);
     }
 
     // Bank Import & FinAPI Methods

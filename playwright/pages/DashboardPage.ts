@@ -29,15 +29,18 @@ export class DashboardPage {
             await startUnitCreation.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.SHORT });
             await startUnitCreation.scrollIntoViewIfNeeded();
             await startUnitCreation.click();
+
+            // Click "create structure"
+            await createStructure.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+            await createStructure.scrollIntoViewIfNeeded();
+            await createStructure.click();
             return;
         } catch {
             // Dialog did not appear → normal flow
+            await this.page.locator(DASHBOARD_PAGE_LOCATORS.avatarMenuTrigger).click();
+            await this.page.getByText(t.settingsMenuItem, { exact: true }).last().click();
+            await this.page.getByText(t.createStructure, { exact: true }).click();
         }
-
-        // Click "create structure"
-        await createStructure.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
-        await createStructure.scrollIntoViewIfNeeded();
-        await createStructure.click();
 
         // Now startUnitCreation MUST appear
         await startUnitCreation.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });

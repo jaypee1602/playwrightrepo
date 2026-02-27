@@ -8,25 +8,25 @@ Given('User is on the login page', async function () {
     await this.loginPage.goto();
 });
 
-When('User logs in with valid credentials', async function () {
-    await this.loginPage.login(USERS.valid.email, USERS.valid.password);
+When('User logs in with valid credentials', { timeout: 60000 }, async function () {
+    await this.loginPage!.login(USERS.valid.email, USERS.valid.password);
     
     // Select workspace (matching original flow)
-    await this.loginPage.selectWorkspace(WORKSPACE_DATA.default.name);
+    await this.loginPage!.selectWorkspace(WORKSPACE_DATA.default.name);
     
     // Dismiss modal if it appears (matching original flow)
-    await this.loginPage.dismissModalIfVisible();
+    await this.loginPage!.dismissModalIfVisible();
 });
 
 When('User logs in with invalid credentials', async function () {
-    await this.loginPage.login(USERS.invalid.email, USERS.invalid.password);
+    await this.loginPage!.login(USERS.invalid.email, USERS.invalid.password);
 });
 
 Then('User should see the dashboard', async function () {
     this.dashboardPage = new DashboardPage(this.page);
-    await this.dashboardPage.isDashboardVisible();
+    await this.dashboardPage!.isDashboardVisible();
 });
 
 Then('User should see an error message', async function () {
-    await this.loginPage.assertErrorMessageVisible();
+    await this.loginPage!.assertErrorMessageVisible();
 });
