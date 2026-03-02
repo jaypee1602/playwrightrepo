@@ -1,0 +1,38 @@
+# Node modules
+node_modules/
+
+# Test results
+test-results/
+reports/
+playwright-report/
+playwright/test-results/
+playwright/reports/
+
+# Report files (specific paths only)
+reports/**/*.html
+reports/**/*.json
+test-results/**/*.html
+test-results/**/*.json
+playwright/reports/**/*.html
+playwright/reports/**/*.json
+playwright/test-results/**/*.html
+playwright/test-results/**/*.json
+
+# Environment
+.env
+storageState.json
+playwright/storageState.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
