@@ -11,6 +11,7 @@ module.exports = {
   default: {
     paths: ['tests/features/**/*.feature'],
     require: [
+      'tests/support/custom-world.ts',
       'tests/step_definitions/**/*.ts',
       'tests/support/hooks/**/*.ts'
     ],
@@ -32,6 +33,7 @@ module.exports = {
   smoke: {
     paths: ['tests/features/**/*.feature'],
     require: [
+      'tests/support/custom-world.ts',
       'tests/step_definitions/**/*.ts',
       'tests/support/hooks/**/*.ts'
     ],

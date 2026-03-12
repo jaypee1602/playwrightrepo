@@ -2,8 +2,11 @@ import { Page, expect } from '@playwright/test';
 import { WebActions } from '../libraries/WebActions';
 import { t } from '../test_data/translations';
 import { CONSTANTS } from '../test_data/constants';
+import { UNIT_CREATION_DATA } from '../test_data/unit_creation';
+import { UNIT_CREATION_LOCATORS } from '../locators/unit_creation_locators';
+import { uris } from '../config/pages';
 
-type UnitType = 'company' | 'person' | 'estate';
+type UnitType = typeof UNIT_CREATION_DATA.unit_types.company | typeof UNIT_CREATION_DATA.unit_types.person | typeof UNIT_CREATION_DATA.unit_types.estate;
 
 export class UnitCreationWizardPage {
     readonly page: Page;
@@ -48,16 +51,63 @@ export class UnitCreationWizardPage {
         await this.webActions.clickButton('Bankkonten importieren', true);
     }
 
-    async captureBearerToken(): Promise<string> {
-        return await this.webActions.captureBearerToken();
+    async selectBank(MainBankName: string, bankName: string) {
+        await this.page.getByText(MainBankName, { exact: true }).click();
+        await this.page.getByText(bankName, { exact: true }).click();
     }
 
-    async clickContinueLater() {
-        await this.webActions.clickByDataCy('button_wizard-continue-later');
+    async loginToBank(bankId: string, pin: string) {
+        await this.page.getByRole('textbox', { name: 'Onlinebanking-ID' }).fill(bankId);
+        await this.page.getByRole('textbox', { name: 'PIN' }).fill(pin);
+        await this.page.locator(UNIT_CREATION_LOCATORS.submitCredentials).click();
+        await this.page.waitForLoadState('networkidle');
+
+        await this.page.getByRole('combobox', { name: 'TAN device' }).selectOption({ label: 'Demo Decoupled Auth' });
+        await this.page.locator(UNIT_CREATION_LOCATORS.submitTsp).click();
+        await this.page.locator(UNIT_CREATION_LOCATORS.submitTan).click();
     }
 
-    async clickCancel() {
-        await this.page.getByRole('button', { name: 'Cancel' }).click();
+    async selectBankAccount(is_multiple: boolean = false) {
+        if (is_multiple) {
+            await expect(async () => {
+                try {
+                    await this.page.waitForTimeout(CONSTANTS.TIMEOUTS.SHORT);
+                    await this.page.locator(UNIT_CREATION_LOCATORS.dropdownPlaceholder).click({ timeout: CONSTANTS.TIMEOUTS.EXTRA_SHORT });
+                } catch {
+                    // Dropdown not ready yet, retry clickNext first
+                    await this.clickNext();
+                    throw new Error('Retrying after clickNext');
+                }
+            }).toPass({
+                intervals: [CONSTANTS.TIMEOUTS.EXTRA_SHORT],
+                timeout: CONSTANTS.TIMEOUTS.MEDIUM
+            });
+            await this.page.locator(UNIT_CREATION_LOCATORS.dropdownOption).nth(2).click();
+            await this.page.keyboard.press('Escape');
+            await this.clickNext();
+        } else {
+            await this.page.locator(UNIT_CREATION_LOCATORS.dropdownPlaceholder).click();
+            await this.page.getByRole('option').click();
+            await this.page.keyboard.press('Escape');
+            await this.clickNext();
+        }
+    }
+
+    async clickReady() {
+        await this.page.getByRole('button', { name: t.ready }).click();
+    }
+
+    async selectUser(email: string) {
+        await this.page.locator(UNIT_CREATION_LOCATORS.dropdownPlaceholder).click();
+        await this.page.getByText(email, { exact: true }).click();
+        await this.page.keyboard.press('Escape');
+        await this.clickNext();
+    }
+
+    async verifyImportedBank(companyName: string) {
+        await this.page.goto(`${process.env.BASE_URL}${uris.bankAccounts}`);
+        const row = this.page.locator('tr', { has: this.page.getByText(companyName, { exact: false }) });
+        await expect(row.locator('td').nth(0)).toHaveText(UNIT_CREATION_DATA.bank_account_info.account_name);
     }
 
     // Person Unit Methods
@@ -95,93 +145,26 @@ export class UnitCreationWizardPage {
         await this.page.getByLabel('Name', { exact: true }).fill(propertyName);
     }
 
-    async clickContinue() {
-        await this.page.getByRole('button', { name: t.continue, exact: true }).click();
-    }
+    async clickContinue(lang?: string) {
+        const continueButton = lang === 'en'
+            ? this.page.getByRole('button', { name: "Continue", exact: true })
+            : this.page.getByRole('button', { name: t.continue, exact: true });
 
-    async clickFinishLater() {
-        await this.page.getByRole('button', { name: t.finishLater }).click();
-    }
-
-    // Navigation Methods
-    async clickNext() {
-        const continueButton = this.page.getByRole('button', { name: t.continue, exact: true });
         await continueButton.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
         await continueButton.click();
     }
 
-    async clickPrevious() {
-        await this.webActions.clickButton(t.previous, false);
+    async clickToYourBankButton() {
+        await this.page.getByRole('button', { name: t.toyourbank }).click();
     }
 
-    async clickFinish() {
-        await this.webActions.clickButton(t.finish, false);
-    }
+    // Navigation Methods
+    async clickNext(lang?: string) {
+        const continueButton = lang === 'en'
+            ? this.page.getByRole('button', { name: "Continue", exact: true })
+            : this.page.getByRole('button', { name: t.continue, exact: true });
 
-    // Bank Import & FinAPI Methods
-    async completeFinApiFlow(username: string, password: string) {
-        // Wait for FinAPI iframe or popup to appear
-        const finApiFrame = this.page.frameLocator('iframe[name*="finapi"], iframe[src*="finapi"]').first();
-        
-        // Fill credentials in FinAPI interface
-        await finApiFrame.getByLabel(/username|benutzername/i).fill(username);
-        await finApiFrame.getByLabel(/password|passwort/i).fill(password);
-        
-        // Submit the form
-        await finApiFrame.getByRole('button', { name: /login|anmelden|submit/i }).click();
-        
-        // Wait for authentication to complete
-        await this.page.waitForLoadState('networkidle');
-    }
-
-    async selectImportedBankAccount(accountName: string) {
-        // Wait for bank accounts list to appear
-        await this.page.waitForSelector(`text=${accountName}`, { timeout: CONSTANTS.TIMEOUTS.MEDIUM });
-        
-        // Select the account (could be checkbox, radio, or clickable row)
-        const accountElement = this.page.getByText(accountName);
-        await accountElement.click();
-        
-        // Confirm selection if needed
-        const confirmButton = this.page.getByRole('button', { name: /select|auswählen|confirm|bestätigen/i });
-        if (await confirmButton.isVisible({ timeout: CONSTANTS.TIMEOUTS.SHORT })) {
-            await confirmButton.click();
-        }
-        
-        await this.clickNext();
-    }
-
-    // User Management Methods
-    async addUnitUser(userData: { firstName: string; lastName: string; email: string }) {
-        // Click add user button
-        await this.page.getByRole('button', { name: /add user|benutzer hinzufügen/i }).click();
-        
-        // Fill user details
-        await this.page.getByLabel(/first name|vorname/i).fill(userData.firstName);
-        await this.page.getByLabel(/last name|nachname/i).fill(userData.lastName);
-        await this.page.getByLabel(/email|e-mail/i).fill(userData.email);
-        
-        // Save/confirm user
-        await this.page.getByRole('button', { name: /save|speichern|add|hinzufügen/i }).click();
-    }
-
-    async assignBankToUser(bankAccountName: string) {
-        // Find the user row and assign bank account
-        await this.page.getByRole('button', { name: /assign|zuweisen/i }).click();
-        
-        // Select the bank account from dropdown or list
-        await this.page.getByText(bankAccountName).click();
-        
-        // Confirm assignment
-        const confirmButton = this.page.getByRole('button', { name: /confirm|bestätigen|ok/i });
-        if (await confirmButton.isVisible({ timeout: CONSTANTS.TIMEOUTS.SHORT })) {
-            await confirmButton.click();
-        }
-        
-        await this.clickNext();
-    }
-
-    async waitForSuccessMessage() {
-        await this.webActions.waitForText('Unit created successfully', 10000);
+        await continueButton.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+        await continueButton.click();
     }
 }

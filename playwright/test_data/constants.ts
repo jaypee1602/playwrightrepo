@@ -1,5 +1,6 @@
 export const CONSTANTS = {
     TIMEOUTS: {
+        EXTRA_SHORT: 2000,
         SHORT: 5000,
         MEDIUM: 10000,
         LONG: 30000,
@@ -11,5 +12,9 @@ export const CONSTANTS = {
     },
     FILE_SIZES: {
         MAX_UPLOAD_MB: 10
+    },
+    LANGUAGES: {
+        ENGLISH: 'en',
+        GERMAN: 'de',
     }
 };
