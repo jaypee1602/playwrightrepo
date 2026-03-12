@@ -26,12 +26,12 @@ export class DashboardPage {
 
         // ⏱ Give the dialog a short chance to appear (first-time flow)
         try {
-            await startUnitCreation.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.SHORT });
+            await startUnitCreation.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.EXTRA_SHORT });
             await startUnitCreation.scrollIntoViewIfNeeded();
             await startUnitCreation.click();
 
             // Click "create structure"
-            await createStructure.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.MEDIUM });
+            await createStructure.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.EXTRA_SHORT });
             await createStructure.scrollIntoViewIfNeeded();
             await createStructure.click();
             return;

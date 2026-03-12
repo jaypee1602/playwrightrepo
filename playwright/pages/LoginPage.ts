@@ -50,7 +50,7 @@ export class LoginPage {
             const modalwarning = this.page.getByText(t.FinApiConnectionWarning);
             
             // Wait for modal to be visible first
-            await modalwarning.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.LONG });
+            await modalwarning.waitFor({ state: 'visible', timeout: CONSTANTS.TIMEOUTS.SHORT });
             
             // Click cancel button
             const cancelButton = this.page.getByRole('button', { name: t.cancel });

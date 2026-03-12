@@ -3,9 +3,12 @@ import { Page, Browser, BrowserContext } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { UnitCreationWizardPage } from '../../pages/UnitCreationWizardPage';
+import { PaymentMethodsPage } from '../../pages/PaymentMethods';
 import { WebActions } from '../../libraries/WebActions';
+import { UploadDocumentsPage } from '../../pages/UploadDocumentsPage';
+import { MatchingPage } from '../../pages/Matching';
 
-export interface CustomWorld extends World {
+export class CustomWorldClass extends World {
     page: Page;
     browser?: Browser;
     context?: BrowserContext;
@@ -13,13 +16,16 @@ export interface CustomWorld extends World {
     // Page Objects
     loginPage?: LoginPage;
     dashboardPage?: DashboardPage;
+    paymentMethodsPage?: PaymentMethodsPage;
+    uploadPage?: UploadDocumentsPage;
     wizard?: UnitCreationWizardPage;
-    
+    matchingPage?: MatchingPage;
+
     // Libraries
     webActions?: WebActions;
     
     // Test Data
-    companyName?: string;
+    unitName?: string;
     personName?: string;
     propertyName?: string;
     bearerToken?: string;
@@ -29,29 +35,16 @@ export interface CustomWorld extends World {
         lastName: string;
         email: string;
     };
-}
-
-export class CustomWorldClass extends World implements CustomWorld {
-    page!: Page;
-    browser?: Browser;
-    context?: BrowserContext;
-    
-    loginPage?: LoginPage;
-    dashboardPage?: DashboardPage;
-    wizard?: UnitCreationWizardPage;
-    
-    webActions?: WebActions;
-    
-    companyName?: string;
-    personName?: string;
-    propertyName?: string;
-    bearerToken?: string;
-    selectedBankAccount?: string;
-    unitUser?: {
-        firstName: string;
-        lastName: string;
-        email: string;
-    };
+    partnerName?: string;
+    dueDate?: string;
+    paymentReference?: string;
+    grossAmount?: string;
+    categoryText?: string;
+    bankAccount?: string;
+    amount?: string;
+    bankTransactionName?: string;
+    bankAccountForAssignment?: string;
+    amountForAssignment?: string;
 
     constructor(options: IWorldOptions) {
         super(options);

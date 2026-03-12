@@ -24,7 +24,6 @@ storageState.json
 playwright/storageState.json
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo

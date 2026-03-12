@@ -1,0 +1,83 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Cucumber Tests",
+      "program": "${workspaceFolder}/playwright/node_modules/@cucumber/cucumber/bin/cucumber-js",
+      "args": [
+        "tests/features/**/*.feature",
+        "--require-module", "ts-node/register",
+        "--require", "tests/step_definitions/**/*.ts",
+        "--require", "tests/support/hooks/**/*.ts",
+        "--format", "progress-bar"
+      ],
+      "cwd": "${workspaceFolder}/playwright",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "HEADLESS": "false"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Current Feature",
+      "program": "${workspaceFolder}/playwright/node_modules/@cucumber/cucumber/bin/cucumber-js",
+      "args": [
+        "${file}",
+        "--require-module", "ts-node/register",
+        "--require", "tests/step_definitions/**/*.ts",
+        "--require", "tests/support/hooks/**/*.ts",
+        "--format", "progress-bar"
+      ],
+      "cwd": "${workspaceFolder}/playwright",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "HEADLESS": "false"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Login Tests",
+      "program": "${workspaceFolder}/playwright/node_modules/@cucumber/cucumber/bin/cucumber-js",
+      "args": [
+        "tests/features/**/*.feature",
+        "--require-module", "ts-node/register",
+        "--require", "tests/step_definitions/**/*.ts",
+        "--require", "tests/support/hooks/**/*.ts",
+        "--format", "progress-bar",
+        "--tags", "@login"
+      ],
+      "cwd": "${workspaceFolder}/playwright",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "HEADLESS": "false"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug tests",
+      "program": "${workspaceFolder}/playwright/node_modules/@cucumber/cucumber/bin/cucumber-js",
+      "args": [
+        "tests/features/**/*.feature",
+        "--require-module", "ts-node/register",
+        "--require", "tests/step_definitions/**/*.ts",
+        "--require", "tests/support/hooks/**/*.ts",
+        "--format", "progress-bar",
+        "--tags", "@debug"
+      ],
+      "cwd": "${workspaceFolder}/playwright",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "env": {
+        "HEADLESS": "false"
+      }
+    }
+  ]
+}

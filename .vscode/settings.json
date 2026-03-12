@@ -1,0 +1,9 @@
+{
+  "cucumber.glue": [
+    "playwright/tests/step_definitions/**/*.ts",
+    "playwright/tests/support/**/*.ts"
+  ],
+  "cucumber.features": [
+    "playwright/tests/features/**/*.feature"
+  ]
+}
